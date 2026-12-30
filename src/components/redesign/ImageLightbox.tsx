@@ -1,0 +1,161 @@
+"use client";
+
+import { useEffect } from "react";
+import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
+import type { GalleryPhoto } from "@/data/portal-en-data";
+
+interface ImageLightboxProps {
+  photos: GalleryPhoto[];
+  currentIndex: number;
+  albumHref?: string;
+  lastUpdated?: string;
+  onClose: () => void;
+  onChangeIndex: (nextIndex: number) => void;
+}
+
+export function ImageLightbox({
+  photos,
+  currentIndex,
+  albumHref,
+  lastUpdated,
+  onClose,
+  onChangeIndex,
+}: ImageLightboxProps) {
+  const photo = photos[currentIndex];
+  const hasMultiple = photos.length > 1;
+
+  useEffect(() => {
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+      if (hasMultiple && e.key === "ArrowRight") {
+        onChangeIndex((currentIndex + 1) % photos.length);
+      }
+      if (hasMultiple && e.key === "ArrowLeft") {
+        onChangeIndex((currentIndex - 1 + photos.length) % photos.length);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", onKeyDown);
+    };
+  }, [currentIndex, hasMultiple, onChangeIndex, onClose, photos.length]);
+
+  if (!photo) return null;
+
+  return (
+    <div
+      role="dialog"
+      aria-modal="true"
+      aria-label={`${photo.albumTitle} photo viewer`}
+      className="fixed inset-0 z-[100] bg-[#071d38]/92 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6"
+      onClick={onClose}
+    >
+      {/* Top Bar */}
+      <div
+        className="max-w-[1200px] w-full mx-auto flex items-center justify-between gap-4 text-white"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <div className="min-w-0">
+          <p className="font-heading text-[18px] sm:text-[20px] font-bold tracking-[-0.02em] m-0 truncate !text-white">
+            {photo.albumTitle}
+          </p>
+          <p className="text-[13px] text-white/80 m-0 mt-0.5">
+            Photo {currentIndex + 1} of {photos.length}
+            {lastUpdated ? ` · Updated ${lastUpdated}` : ""}
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          {albumHref && (
+            <a
+              href={albumHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[12px] bg-white/10 hover:bg-white/20 text-white text-[13px] font-medium no-underline transition-colors"
+            >
+              <span>Original Page</span>
+              <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          )}
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close photo viewer"
+            className="w-10 h-10 rounded-[12px] bg-white/15 hover:bg-white/25 text-white border-0 inline-flex items-center justify-center cursor-pointer transition-colors"
+          >
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+      </div>
+
+      {/* Main Image Frame */}
+      <div
+        className="relative max-w-[1160px] w-full mx-auto flex-1 flex items-center justify-center my-4 min-h-0"
+        onClick={(e) => e.stopPropagation()}
+      >
+        {hasMultiple && (
+          <button
+            type="button"
+            onClick={() =>
+              onChangeIndex((currentIndex - 1 + photos.length) % photos.length)
+            }
+            aria-label="Previous photo"
+            className="absolute left-0 sm:left-2 z-10 w-11 h-11 rounded-[12px] bg-white/15 hover:bg-[#abd37a] hover:text-[#18260d] text-white border border-white/20 inline-flex items-center justify-center cursor-pointer transition-colors"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+        )}
+
+        <img
+          src={photo.src}
+          alt={photo.alt}
+          className="max-h-full max-w-[calc(100%-3rem)] sm:max-w-[calc(100%-8rem)] rounded-[16px] object-contain shadow-2xl bg-black/20"
+        />
+
+        {hasMultiple && (
+          <button
+            type="button"
+            onClick={() => onChangeIndex((currentIndex + 1) % photos.length)}
+            aria-label="Next photo"
+            className="absolute right-0 sm:right-2 z-10 w-11 h-11 rounded-[12px] bg-white/15 hover:bg-[#abd37a] hover:text-[#18260d] text-white border border-white/20 inline-flex items-center justify-center cursor-pointer transition-colors"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
+        )}
+      </div>
+
+      {/* Thumbnail Strip */}
+      {hasMultiple && (
+        <div
+          className="max-w-[1000px] w-full mx-auto flex items-center justify-center gap-2 overflow-x-auto pb-1"
+          onClick={(e) => e.stopPropagation()}
+        >
+          {photos.map((thumb, idx) => (
+            <button
+              key={`${thumb.src}-${idx}`}
+              type="button"
+              onClick={() => onChangeIndex(idx)}
+              aria-label={`View photo ${idx + 1}: ${thumb.alt}`}
+              className={`w-16 h-12 rounded-[10px] overflow-hidden border-2 shrink-0 cursor-pointer p-0 transition-all ${
+                idx === currentIndex
+                  ? "border-[#abd37a] opacity-100 scale-105"
+                  : "border-transparent opacity-55 hover:opacity-90"
+              }`}
+            >
+              <img
+                src={thumb.src}
+                alt=""
+                className="w-full h-full object-cover block"
+              />
+            </button>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

@@ -10,64 +10,221 @@
 }
 
 :root {
-  --color-primary-bg: #00A63E;
-  --color-primary-light: #2DAB5B;
-  --color-primary-dark: #008532;
-  --color-primary-text: #ffffff;
-  --color-secondary-bg: #0C3576;
-  --color-secondary-light: #4A7AB5;
-  --color-secondary-dark: #082850;
-  --color-secondary-text: #ffffff;
-  --color-danger-text: #dc3545;
-  --color-link-normal: #1568b2;
-  --color-link-dark: #1b81dd;
-  --color-normal-bg: #ffffff;
-  --color-normal-light: #f0f0f0;
-  --color-normal-dark: #e0e0e0;
-  --color-normal-text: #000000;
-  --color-border-normal: #d0d0d0;
-  --color-border-dark: #909090;
-  --background-primary-color: #ffffff;
-  --background-secondary-color: #C2D7EC;
-  --radius-small: 4px;
-  --radius-medium: 8px;
-  --radius-large: 16px;
-  --shadow-small: 0px 2px 4px rgba(0, 0, 0, 0.1);
-  --shadow-medium: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  --shadow-large: 0px 8px 16px rgba(0, 0, 0, 0.1);
+  /* Beady.ai Design System Tokens */
+  --bg-page: #ffffff;
+  --bg-subtle: #f5f6f3;
+  --bg-surface: #fafafa;
+  --bg-nested: #fafbf8;
+  --bg-banner-dark: #071d38;
+  --bg-banner-light: #edf0ed;
+
+  /* Tinted Pastel Surfaces */
+  --tint-sage: #edf3e7;
+  --tint-sage-soft: #f4f9ec;
+  --tint-sage-strong: #e7f2d5;
+  --tint-sage-icon: #eaf3dc;
+  --tint-sky: #e3f0fe;
+  --tint-sand: #f6f0e4;
+  --tint-slate: #f1f3f5;
+
+  /* Text Tokens */
+  --text-main: #0a0a0a;
+  --text-brand: #18260d;
+  --text-muted: #525252;
+  --text-subtle: #6b7066;
+  --text-placeholder: #999999;
+
+  /* Accent & Semantic Tokens */
+  --accent-green: #abd37a;
+  --accent-green-hover: #cfe6b0;
+  --accent-green-soft: #e7f2d5;
+  --accent-blue: #076cea;
+  --accent-red: #e5484d;
+  --accent-red-text: #b42318;
+  --accent-red-bg: #fbe3e4;
+  --accent-amber-bg: #fbefd6;
+  --accent-amber-text: #8a5a00;
+
+  /* Borders & Hairlines */
+  --border-default: #e5e5e5;
+  --border-sage: #e1e5dc;
+  --border-card: #eceee8;
+  --border-sage-card: #ddebc8;
+  --border-divider: rgba(10, 10, 10, 0.1);
+
+  /* Radii */
+  --radius-control: 12px;
+  --radius-md: 16px;
+  --radius-pastel: 18px;
+  --radius-card: 24px;
+  --radius-panel: 26px;
+
+  /* Typography */
+  --font-heading: "Satoshi", var(--font-inter), "NotoSansBengali-Regular", system-ui, sans-serif;
+  --font-body: var(--font-inter), "NotoSansBengali-Regular", system-ui, sans-serif;
+
+  /* Shadows */
+  --shadow-btn: 0 1px 0.5px 0.05px rgba(29, 41, 61, 0.02);
+  --shadow-header: 0 6px 20px rgba(0, 0, 0, 0.08);
+  --shadow-dropdown: 0 12px 32px -4px rgba(10, 10, 10, 0.08), 0 4px 12px rgba(10, 10, 10, 0.03);
+  --shadow-card-hover: -12px 12px 42px 0px rgba(132, 132, 132, 0.18);
 }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background-color: #f3f3f3;
-  color: #000000;
-  font-family: "NotoSansBengali-Regular", Arial, Helvetica, sans-serif;
-  line-height: 1.2;
+@theme inline {
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
 }
 
-.portal-blue-backdrop {
-  background-color: var(--background-secondary-color);
-  background-image: url("/images/site/bg.png");
-  background-repeat: repeat;
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #c2cbb5 #f5f6f3;
+  }
+
+  html,
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: var(--bg-page);
+    color: var(--text-main);
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  /* Single slim themed scrollbar (Chromium / Safari / Edge) */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f5f6f3;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #c2cbb5;
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #8ea86e;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  .font-heading {
+    font-family: var(--font-heading);
+    color: var(--text-brand);
+  }
 }
 
-/* Accessibility helper classes */
+/* Signature Beady.ai Buttons */
+.beady-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 10px 20px;
+  border-radius: var(--radius-control);
+  border: 2px solid var(--accent-green);
+  background-color: var(--accent-green);
+  color: var(--text-brand);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.beady-btn-primary:hover {
+  background-color: var(--accent-green-soft);
+  border-color: var(--accent-green-soft);
+}
+
+.beady-btn-primary:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+.beady-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 48px;
+  padding: 10px 20px;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--border-default);
+  background-color: var(--bg-surface);
+  color: var(--text-brand);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.4;
+  box-shadow: var(--shadow-btn);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.beady-btn-secondary:hover {
+  background-color: #eeeeee;
+}
+
+.beady-btn-secondary:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 2px;
+}
+
+/* Global accessible focus ring */
+*:focus-visible {
+  outline: 2px solid var(--accent-green);
+  outline-offset: 2px;
+}
+
+/* Accessibility widget helper classes */
 body.a11y-highlight-links a {
-  outline: 2px solid #ff9800 !important;
-  background-color: #fff8e1 !important;
+  outline: 2px solid #076cea !important;
+  outline-offset: 1px;
+  background-color: #e3f0fe !important;
 }
 
 body.a11y-highlight-headings h1,
 body.a11y-highlight-headings h2,
 body.a11y-highlight-headings h3,
 body.a11y-highlight-headings h4 {
-  outline: 2px solid #0C3576 !important;
-  background-color: #e8f0fe !important;
+  outline: 2px solid #18260d !important;
+  background-color: #edf3e7 !important;
 }
 
 body.a11y-big-cursor,
 body.a11y-big-cursor * {
   cursor: pointer !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }

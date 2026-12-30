@@ -1,31 +1,35 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import { PortalHeader } from "@/components/portal/PortalHeader";
-import { SiteCountStrip } from "@/components/portal/SiteCountStrip";
-import { PhotoGalleriesClient } from "@/components/portal/PhotoGalleriesClient";
-import { PortalFooter } from "@/components/portal/PortalFooter";
-import { FloatingWidgets } from "@/components/portal/FloatingWidgets";
+import { SiteHeader } from "@/components/redesign/SiteHeader";
+import { SiteFooter } from "@/components/redesign/SiteFooter";
+import { AccessibilityDrawer } from "@/components/redesign/AccessibilityDrawer";
+import { PhotoGalleryClient } from "@/components/redesign/PhotoGalleryClient";
+import { ScrollProgressBar } from "@/components/redesign/ScrollProgressBar";
 
 export const metadata: Metadata = {
-  title: "ফটোগ্যালারি | বাংলাদেশ জাতীয় তথ্য বাতায়ন",
+  title: "Photo Gallery | Bangladesh National Portal",
   description:
-    "ফটোগ্যালারি - বাংলাদেশ জাতীয় তথ্য বাতায়ন | Bangladesh National Portal",
+    "Photo Gallery — authentic photography albums from the Bangladesh National Portal.",
 };
 
 export default function PhotoGalleriesPage() {
   return (
-    <div className="min-h-screen flex flex-col bg-[#f3f3f3]">
-      <PortalHeader />
-      <SiteCountStrip />
-
-      {/* Main Container on #C2D7EC Backdrop (No Sidebars) */}
-      <main className="portal-blue-backdrop flex-1 w-full py-6 px-4">
-        <div className="max-w-[1332px] mx-auto">
-          <PhotoGalleriesClient />
-        </div>
+    <div className="min-h-screen flex flex-col bg-white">
+      <ScrollProgressBar />
+      <SiteHeader />
+      <main className="flex-1 w-full">
+        <Suspense
+          fallback={
+            <div className="max-w-[1320px] mx-auto px-5 py-20 text-[#525252]">
+              Loading photo gallery...
+            </div>
+          }
+        >
+          <PhotoGalleryClient />
+        </Suspense>
       </main>
-
-      <PortalFooter />
-      <FloatingWidgets />
+      <SiteFooter />
+      <AccessibilityDrawer />
     </div>
   );
 }
