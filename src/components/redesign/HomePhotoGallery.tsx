@@ -58,8 +58,9 @@ export function HomePhotoGallery() {
           <div className="flex items-center gap-2">
             <button
               type="button"
+              aria-pressed={tab === "photo"}
               onClick={() => setTab("photo")}
-              className={`h-10 px-5 rounded-full text-[14px] font-medium border cursor-pointer transition-all duration-200 ${
+              className={`min-h-11 px-5 py-2 rounded-full text-[14px] font-medium border cursor-pointer transition-all duration-200 ${
                 tab === "photo"
                   ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_4px_12px_-2px_rgba(24,38,13,0.2)]"
                   : "bg-[#fafafa] text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d]"
@@ -69,8 +70,9 @@ export function HomePhotoGallery() {
             </button>
             <button
               type="button"
+              aria-pressed={tab === "video"}
               onClick={() => setTab("video")}
-              className={`h-10 px-5 rounded-full text-[14px] font-medium border cursor-pointer transition-all duration-200 ${
+              className={`min-h-11 px-5 py-2 rounded-full text-[14px] font-medium border cursor-pointer transition-all duration-200 ${
                 tab === "video"
                   ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_4px_12px_-2px_rgba(24,38,13,0.2)]"
                   : "bg-[#fafafa] text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d]"
@@ -134,7 +136,7 @@ export function HomePhotoGallery() {
                 type="button"
                 onClick={() => setVideoId(null)}
                 aria-label={t("Close video")}
-                className="absolute right-3 top-3 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white border-0 inline-flex items-center justify-center cursor-pointer"
+                className="absolute right-3 top-3 z-10 w-11 h-11 rounded-full bg-black/70 hover:bg-black text-white border-0 inline-flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>

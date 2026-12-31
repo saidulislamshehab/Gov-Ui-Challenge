@@ -7,7 +7,7 @@ import { useLanguage } from "@/components/redesign/LanguageProvider";
 export function SiteFooter() {
   const { t, portalMeta } = useLanguage();
   return (
-    <footer className="w-full bg-white border-t border-[#eceee8] pt-3 pb-10">
+    <footer className="site-footer w-full bg-white border-t border-[#eceee8] pt-3 pb-10">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         {/* Official Bangladesh Heritage Footer Illustration Strip */}
         <div

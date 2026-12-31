@@ -80,7 +80,7 @@ export function ImageLightbox({
         onClick={(e) => e.stopPropagation()}
       >
         <div className="min-w-0">
-          <p className="font-heading text-[18px] sm:text-[20px] font-bold tracking-[-0.02em] m-0 truncate !text-white">
+          <p className="font-heading text-[18px] sm:text-[20px] font-bold tracking-[-0.02em] m-0 break-words leading-snug !text-white">
             {content(photo.albumTitle)}
           </p>
           <p className="text-[13px] text-white/80 m-0 mt-0.5">
@@ -100,7 +100,7 @@ export function ImageLightbox({
               href={albumHref}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[12px] bg-white/10 hover:bg-white/20 text-white text-[13px] font-medium no-underline transition-colors"
+              className="hidden sm:inline-flex min-h-11 items-center gap-1.5 px-3.5 py-2 rounded-[12px] bg-white/10 hover:bg-white/20 text-white text-[13px] font-medium no-underline transition-colors"
             >
               <span>{t("Original Page")}</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />

@@ -80,6 +80,7 @@
     scroll-behavior: smooth;
     scrollbar-width: thin;
     scrollbar-color: #c2cbb5 #f5f6f3;
+    scroll-padding-top: 8rem;
   }
 
   html,
@@ -91,10 +92,6 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-  }
-
-  body {
-    overflow-x: clip;
   }
 
   /* Single slim themed scrollbar (Chromium / Safari / Edge) */
@@ -131,6 +128,7 @@
   html[lang="bn"] body {
     font-family: "NotoSansBengali-Regular", var(--font-inter), system-ui, sans-serif;
     letter-spacing: normal;
+    line-height: 1.6;
   }
 
   html[lang="bn"] h1,
@@ -173,10 +171,6 @@
   border-color: var(--accent-green-soft);
 }
 
-.beady-btn-primary:focus-visible {
-  outline: none;
-}
-
 .beady-btn-secondary {
   display: inline-flex;
   align-items: center;
@@ -202,19 +196,42 @@
   background-color: #eeeeee;
 }
 
-.beady-btn-secondary:focus-visible {
-  outline: none;
+*:focus-visible {
+  outline: 3px solid var(--accent-blue);
+  outline-offset: 3px;
 }
 
-/* Remove default focus outlines across elements */
-button:focus,
-button:focus-visible,
-a:focus,
-a:focus-visible,
-div:focus,
-div:focus-visible,
-*:focus-visible {
-  outline: none;
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  transform: translateY(calc(-100% - 1rem));
+  border: 2px solid var(--accent-blue);
+  border-radius: 0.75rem;
+  background: white;
+  color: var(--text-brand);
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: var(--shadow-dropdown);
+  transition: transform 0.18s ease-out;
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+.site-footer a {
+  display: flex;
+  min-height: 44px;
+  align-items: center;
+}
+
+@media (max-width: 767px) {
+  html {
+    scroll-padding-top: 9rem;
+  }
 }
 
 /* Accessibility widget helper classes */

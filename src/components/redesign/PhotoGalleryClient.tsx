@@ -163,11 +163,12 @@ export function PhotoGalleryClient() {
             >
               <button
                 type="button"
+                aria-pressed={view === "albums"}
                 onClick={() => {
                   setView("albums");
                   setCurrentPage(1);
                 }}
-                className={`inline-flex items-center gap-2 h-[38px] px-4 rounded-[20px] text-[14px] font-medium border-0 cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-[20px] text-[14px] font-medium border-0 cursor-pointer transition-colors ${
                   view === "albums"
                     ? "bg-white text-[#18260d]"
                     : "bg-transparent text-[#525252] hover:text-[#18260d]"
@@ -190,11 +191,12 @@ export function PhotoGalleryClient() {
               </button>
               <button
                 type="button"
+                aria-pressed={view === "photos"}
                 onClick={() => {
                   setView("photos");
                   setCurrentPage(1);
                 }}
-                className={`inline-flex items-center gap-2 h-[38px] px-4 rounded-[20px] text-[14px] font-medium border-0 cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-2 min-h-11 px-4 py-2 rounded-[20px] text-[14px] font-medium border-0 cursor-pointer transition-colors ${
                   view === "photos"
                     ? "bg-white text-[#18260d]"
                     : "bg-transparent text-[#525252] hover:text-[#18260d]"
@@ -235,7 +237,7 @@ export function PhotoGalleryClient() {
                   href={stat.href}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`flex flex-col sm:flex-row sm:flex-wrap items-center sm:items-baseline justify-center gap-0.5 sm:gap-x-2 sm:gap-y-0.5 px-2.5 py-2 sm:py-1.5 min-w-0 text-center no-underline group ${
+                  className={`flex min-h-11 flex-col sm:flex-row sm:flex-wrap items-center sm:items-baseline justify-center gap-0.5 sm:gap-x-2 sm:gap-y-0.5 px-2.5 py-2 sm:py-1.5 min-w-0 text-center no-underline group ${
                     isLastOdd ? "col-span-2 sm:col-span-1" : ""
                   } ${idx > 0 ? "lg:border-l lg:border-black/[0.08]" : ""}`}
                 >
@@ -266,7 +268,7 @@ export function PhotoGalleryClient() {
                 borderRadius={20}
               >
                 <div
-                  className="relative flex items-center w-full h-[42px] rounded-[20px] px-[13px] gap-[10px]"
+                  className="relative flex items-center w-full h-11 rounded-[20px] px-[13px] gap-[10px]"
                   style={{
                     background: "#ffffff",
                     boxShadow:
@@ -290,7 +292,7 @@ export function PhotoGalleryClient() {
                     }}
                     placeholder={t("Search")}
                     aria-label={t("Search photo gallery")}
-                    className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
+                    className="w-full h-full bg-transparent border-0 text-[16px] leading-[20px] text-[#18260d] placeholder:text-[#6b7066]"
                   />
                 </div>
               </BorderBeam>
@@ -307,7 +309,7 @@ export function PhotoGalleryClient() {
                     setOrderBy(e.target.value);
                     setCurrentPage(1);
                   }}
-                  className="h-[40px] sm:h-[42px] px-2.5 sm:px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[13px] sm:text-[14px] text-[#18260d] font-medium focus:outline-none focus-visible:outline-none cursor-pointer min-w-0 max-w-[140px] sm:max-w-none"
+                  className="h-11 px-2.5 sm:px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[13px] sm:text-[14px] text-[#18260d] font-medium cursor-pointer min-w-0 max-w-[140px] sm:max-w-none"
                   style={{
                     boxShadow:
                       "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
@@ -330,7 +332,7 @@ export function PhotoGalleryClient() {
                       setPageSize(e.target.value);
                       setCurrentPage(1);
                     }}
-                    className="h-[40px] sm:h-[42px] px-2.5 sm:px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[13px] sm:text-[14px] text-[#18260d] font-medium focus:outline-none focus-visible:outline-none cursor-pointer"
+                    className="h-11 px-2.5 sm:px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[13px] sm:text-[14px] text-[#18260d] font-medium cursor-pointer"
                     style={{
                       boxShadow:
                         "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
@@ -385,7 +387,7 @@ export function PhotoGalleryClient() {
 
                   <div className="pt-4 px-1 pb-1 flex flex-col flex-1 justify-between gap-4">
                     <div className="min-w-0">
-                      <h2 className="font-heading text-[20px] font-bold tracking-[-0.02em] text-[#18260d] m-0 leading-[1.2] truncate">
+                      <h2 className="font-heading text-[20px] font-bold tracking-[-0.02em] text-[#18260d] m-0 leading-[1.3] break-words">
                         {content(album.title)}
                       </h2>
                       <p className="text-[12.5px] text-[#6b7066] m-0 mt-1 inline-flex items-center gap-1.5">
@@ -398,7 +400,7 @@ export function PhotoGalleryClient() {
                       <button
                         type="button"
                         onClick={() => openAlbum(album)}
-                        className="h-9 px-4 rounded-full bg-[#abd37a] hover:bg-[#cfe6b0] text-[#18260d] text-[13px] font-medium border-0 cursor-pointer transition-colors"
+                        className="min-h-11 px-4 py-2 rounded-full bg-[#abd37a] hover:bg-[#cfe6b0] text-[#18260d] text-[13px] font-medium border-0 cursor-pointer transition-colors"
                       >
                         {t("View")}
                       </button>
@@ -406,7 +408,7 @@ export function PhotoGalleryClient() {
                         href={album.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-[13px] font-medium text-[#525252] hover:text-[#18260d] no-underline transition-colors"
+                        className="inline-flex min-h-11 items-center gap-1 px-2 text-[13px] font-medium text-[#525252] hover:text-[#18260d] no-underline transition-colors"
                       >
                         <span>{t("Source")}</span>
                         <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -436,7 +438,7 @@ export function PhotoGalleryClient() {
                     />
                   </div>
                   <div className="pt-2.5 px-1 pb-0.5 flex items-center justify-between gap-2">
-                    <span className="text-[13.5px] font-semibold text-[#18260d] truncate">
+                    <span className="min-w-0 flex-1 text-[13.5px] font-semibold text-[#18260d] break-words">
                       {content(photo.albumTitle)}
                     </span>
                     <span className="text-[12px] text-[#6b7066] shrink-0">
@@ -456,7 +458,7 @@ export function PhotoGalleryClient() {
                   type="button"
                   disabled={safePage <= 1}
                   onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
-                  className={`h-9 px-4 rounded-full text-[13.5px] font-medium border-0 transition-colors ${
+                  className={`h-11 px-4 rounded-full text-[13.5px] font-medium border-0 transition-colors ${
                     safePage <= 1
                       ? "bg-[#e8ebe4] text-[#9aa195] cursor-not-allowed"
                       : "bg-white hover:bg-[#edf3e7] text-[#18260d] cursor-pointer"
@@ -471,7 +473,7 @@ export function PhotoGalleryClient() {
                     type="button"
                     aria-current={page === safePage ? "page" : undefined}
                     onClick={() => setCurrentPage(page)}
-                    className={`inline-flex items-center justify-center w-9 h-9 rounded-full text-[14px] font-semibold border-0 cursor-pointer transition-colors ${
+                    className={`inline-flex items-center justify-center min-w-11 h-11 rounded-full text-[14px] font-semibold border-0 cursor-pointer transition-colors ${
                       page === safePage
                         ? "bg-[#18260d] text-white"
                         : "bg-white hover:bg-[#edf3e7] text-[#18260d]"
@@ -488,7 +490,7 @@ export function PhotoGalleryClient() {
                   onClick={() =>
                     setCurrentPage((p) => Math.min(totalPages, p + 1))
                   }
-                  className={`h-9 px-4 rounded-full text-[13.5px] font-medium border-0 transition-colors ${
+                  className={`h-11 px-4 rounded-full text-[13.5px] font-medium border-0 transition-colors ${
                     safePage >= totalPages
                       ? "bg-[#e8ebe4] text-[#9aa195] cursor-not-allowed"
                       : "bg-white hover:bg-[#edf3e7] text-[#18260d] cursor-pointer"

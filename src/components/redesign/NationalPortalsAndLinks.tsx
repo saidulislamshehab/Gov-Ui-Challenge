@@ -78,7 +78,7 @@ function CascadingSelect({
         id={id}
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="w-full h-[44px] pl-4 pr-10 appearance-none rounded-full bg-white text-[#18260d] text-[14px] font-medium border-0 focus:outline-none focus-visible:outline-none cursor-pointer transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_rgba(24,38,13,0.22)]"
+        className="w-full h-11 pl-4 pr-10 appearance-none rounded-full bg-white text-[#18260d] text-[14px] font-medium border-0 cursor-pointer transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_rgba(24,38,13,0.22)]"
         style={{
           boxShadow: "inset 0 0 0 1px rgba(24,38,13,0.12)",
         }}
@@ -220,7 +220,7 @@ export function NationalPortalsAndLinks() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-white hover:bg-[#edf3e7] border-0 text-[12px] font-medium text-[#525252] hover:text-[#18260d] cursor-pointer transition-colors"
+                    className="inline-flex min-h-11 items-center gap-1 px-3 py-2 rounded-full bg-white hover:bg-[#edf3e7] border-0 text-[12px] font-medium text-[#525252] hover:text-[#18260d] cursor-pointer transition-colors"
                   >
                     <RotateCcw className="w-3 h-3" aria-hidden="true" />
                     <span>{t("Reset")}</span>
@@ -329,7 +329,7 @@ export function NationalPortalsAndLinks() {
                         alt=""
                         className="w-7 h-7 object-contain shrink-0 transition-transform duration-300 group-hover:scale-110"
                       />
-                      <span className="font-heading text-[14px] font-semibold tracking-[-0.015em] text-[#18260d] leading-[1.25] truncate">
+                      <span className="min-w-0 flex-1 whitespace-normal break-words font-heading text-[14px] font-semibold tracking-[-0.015em] text-[#18260d] leading-[1.35]">
                         {content(link.label)}
                       </span>
                     </div>
@@ -358,11 +358,12 @@ export function NationalPortalsAndLinks() {
                       <button
                         key={f.id}
                         type="button"
+                        aria-pressed={active}
                         onClick={() => {
                           setCategory(f.id);
                           setExpanded(false);
                         }}
-                        className={`h-8 px-3 rounded-full text-[12.5px] font-medium border-0 cursor-pointer transition-all duration-200 active:scale-[0.97] ${
+                        className={`min-h-11 min-w-11 justify-center px-3 py-2 rounded-full text-[12.5px] font-medium border-0 cursor-pointer transition-all duration-200 active:scale-[0.97] ${
                           active
                             ? "bg-[#18260d] text-white shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
                             : "bg-white text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
@@ -403,7 +404,7 @@ export function NationalPortalsAndLinks() {
                 <button
                   type="button"
                   onClick={() => setExpanded((prev) => !prev)}
-                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-white hover:bg-[#edf3e7] border-0 text-[#18260d] text-[13.5px] font-medium shadow-[0_2px_8px_rgba(24,38,13,0.03)] cursor-pointer transition-all duration-200 active:scale-[0.97]"
+                  className="inline-flex min-h-11 items-center justify-center gap-2 px-5 py-2 rounded-full bg-white hover:bg-[#edf3e7] border-0 text-[#18260d] text-[13.5px] font-medium shadow-[0_2px_8px_rgba(24,38,13,0.03)] cursor-pointer transition-all duration-200 active:scale-[0.97]"
                 >
                   {expanded ? (
                     <>
