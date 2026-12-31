@@ -288,8 +288,7 @@ const InteractiveBentoGallery: React.FC<InteractiveBentoGalleryProps> = ({
   description,
 }) => {
   const [selectedItem, setSelectedItem] = useState<MediaItemType | null>(null);
-  const [items, setItems] = useState(mediaItems);
-  const [isDragging, setIsDragging] = useState(false);
+  const items = mediaItems;
 
   return (
     <div className="w-full">
@@ -319,7 +318,7 @@ const InteractiveBentoGallery: React.FC<InteractiveBentoGalleryProps> = ({
       )}
 
       <motion.div
-        className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 grid-flow-dense gap-3.5 auto-rows-[110px] sm:auto-rows-[120px] md:auto-rows-[140px]"
+        className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 grid-flow-dense gap-4 sm:gap-3.5 auto-rows-auto sm:auto-rows-[120px] md:auto-rows-[140px]"
         initial="hidden"
         animate="visible"
         variants={{
@@ -333,9 +332,8 @@ const InteractiveBentoGallery: React.FC<InteractiveBentoGalleryProps> = ({
         {items.map((item, index) => (
           <motion.div
             key={item.id}
-            layout
-            className={`group relative overflow-hidden rounded-[24px] cursor-grab active:cursor-grabbing ${item.span}`}
-            onClick={() => !isDragging && setSelectedItem(item)}
+            className={`group relative overflow-hidden rounded-[28px] sm:rounded-[24px] aspect-[4/3] sm:aspect-auto cursor-pointer select-none ${item.span}`}
+            onClick={() => setSelectedItem(item)}
             variants={{
               hidden: { y: 32, scale: 0.94, opacity: 0 },
               visible: {
@@ -351,30 +349,11 @@ const InteractiveBentoGallery: React.FC<InteractiveBentoGalleryProps> = ({
               },
             }}
             whileHover={{ scale: 1.015 }}
-            drag
-            dragConstraints={{ left: 0, right: 0, top: 0, bottom: 0 }}
-            dragElastic={0.45}
-            onDragStart={() => setIsDragging(true)}
-            onDragEnd={(_, info) => {
-              setIsDragging(false);
-              const moveDistance = info.offset.x + info.offset.y;
-              if (Math.abs(moveDistance) > 60) {
-                const newItems = [...items];
-                const draggedItem = newItems[index];
-                const targetIndex =
-                  moveDistance > 0
-                    ? Math.min(index + 1, items.length - 1)
-                    : Math.max(index - 1, 0);
-                newItems.splice(index, 1);
-                newItems.splice(targetIndex, 0, draggedItem);
-                setItems(newItems);
-              }
-            }}
           >
             <MediaItem
               item={item}
               className="w-full h-full object-cover"
-              onClick={() => !isDragging && setSelectedItem(item)}
+              onClick={() => setSelectedItem(item)}
             />
           </motion.div>
         ))}

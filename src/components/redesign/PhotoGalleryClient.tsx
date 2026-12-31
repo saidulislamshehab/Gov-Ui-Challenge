@@ -181,24 +181,27 @@ export function PhotoGalleryClient() {
             aria-label="Portal statistics"
             className="rounded-[28px] bg-[#f5f6f3] py-4 px-2 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-3"
           >
-            {SITE_STATS.map((stat, idx) => (
-              <a
-                key={stat.label}
-                href={stat.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5 px-2.5 py-1.5 min-w-0 text-center no-underline group ${
-                  idx > 0 ? "lg:border-l lg:border-black/[0.08]" : ""
-                }`}
-              >
-                <span className="font-heading text-[20px] sm:text-[24px] font-bold tracking-[-0.03em] text-[#18260d] group-hover:text-[#2e4a17] transition-colors leading-none">
-                  {stat.count}
-                </span>
-                <span className="text-[11.5px] sm:text-[12px] text-[#525252] leading-tight">
-                  {stat.label}
-                </span>
-              </a>
-            ))}
+            {SITE_STATS.map((stat, idx) => {
+              const isLastOdd = idx === SITE_STATS.length - 1;
+              return (
+                <a
+                  key={stat.label}
+                  href={stat.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`flex flex-col sm:flex-row sm:flex-wrap items-center sm:items-baseline justify-center gap-0.5 sm:gap-x-2 sm:gap-y-0.5 px-2.5 py-2 sm:py-1.5 min-w-0 text-center no-underline group ${
+                    isLastOdd ? "col-span-2 sm:col-span-1" : ""
+                  } ${idx > 0 ? "lg:border-l lg:border-black/[0.08]" : ""}`}
+                >
+                  <span className="font-heading text-[22px] sm:text-[24px] font-bold tracking-[-0.03em] text-[#18260d] group-hover:text-[#2e4a17] transition-colors leading-none">
+                    {stat.count}
+                  </span>
+                  <span className="text-[11.5px] sm:text-[12px] text-[#525252] leading-tight">
+                    {stat.label}
+                  </span>
+                </a>
+              );
+            })}
           </div>
         </div>
       </section>
@@ -244,15 +247,15 @@ export function PhotoGalleryClient() {
               </BorderBeam>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3 text-[14px] text-[#18260d]">
-              <label className="inline-flex items-center gap-2">
-                <span className="text-[#525252]">Order by</span>
+            <div className="flex flex-nowrap items-center justify-between sm:justify-end gap-2 sm:gap-3 text-[13px] sm:text-[14px] text-[#18260d] w-full md:w-auto">
+              <label className="inline-flex items-center gap-1.5 sm:gap-2 min-w-0 shrink">
+                <span className="text-[#525252] whitespace-nowrap">Order by</span>
                 <select
                   id="orderBySelect"
                   name="orderBy"
                   value={orderBy}
                   onChange={(e) => setOrderBy(e.target.value)}
-                  className="h-[42px] px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[14px] text-[#18260d] font-medium focus:outline-none focus-visible:outline-none cursor-pointer"
+                  className="h-[40px] sm:h-[42px] px-2.5 sm:px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[13px] sm:text-[14px] text-[#18260d] font-medium focus:outline-none focus-visible:outline-none cursor-pointer min-w-0 max-w-[140px] sm:max-w-none"
                   style={{
                     boxShadow:
                       "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
@@ -265,14 +268,14 @@ export function PhotoGalleryClient() {
               </label>
 
               {view === "albums" && (
-                <label className="inline-flex items-center gap-2">
-                  <span className="text-[#525252]">Page items</span>
+                <label className="inline-flex items-center gap-1.5 sm:gap-2 shrink-0">
+                  <span className="text-[#525252] whitespace-nowrap">Page items</span>
                   <select
                     id="pageSizeSelect"
                     name="pageSize"
                     value={pageSize}
                     onChange={(e) => setPageSize(e.target.value)}
-                    className="h-[42px] px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[14px] text-[#18260d] font-medium focus:outline-none focus-visible:outline-none cursor-pointer"
+                    className="h-[40px] sm:h-[42px] px-2.5 sm:px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[13px] sm:text-[14px] text-[#18260d] font-medium focus:outline-none focus-visible:outline-none cursor-pointer"
                     style={{
                       boxShadow:
                         "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",

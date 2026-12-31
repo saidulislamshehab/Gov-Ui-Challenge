@@ -24,16 +24,16 @@ export function HeroSection() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="relative -mx-4 sm:mx-0 rounded-none sm:rounded-[28px] overflow-hidden aspect-[16/9] sm:aspect-auto sm:h-[400px] lg:h-[520px] bg-white">
+          <div className="relative -mx-4 sm:mx-0 rounded-none sm:rounded-[28px] overflow-hidden aspect-[4/3] sm:aspect-auto sm:h-[400px] lg:h-[500px] bg-white">
             {HERO_BANNERS.map((slide, idx) => {
               const isActive = idx === active;
               const media = (
-                <>
+                <div className="w-full h-full flex items-center justify-center">
                   <img
                     src={slide.image}
                     alt={slide.alt}
-                    className={`w-full h-full object-contain sm:object-cover block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isActive ? "scale-[1.06] sm:scale-100 sm:group-hover:scale-[1.015]" : "scale-[1.08] sm:scale-[1.03]"
+                    className={`max-w-full max-h-full w-full h-full object-contain sm:object-cover object-center block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive ? "sm:scale-100 sm:group-hover:scale-[1.015]" : "sm:scale-[1.03]"
                     }`}
                   />
                   <span className="hidden sm:inline-flex absolute right-4 bottom-4 items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md text-[#18260d] text-[13px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 group-hover:bg-[#abd37a]">
@@ -42,12 +42,11 @@ export function HeroSection() {
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     )}
                   </span>
-                </>
+                </div>
               );
 
-              const layerClass = `absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
-              }`;
+              const layerClass = `absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+                }`;
 
               return slide.href ? (
                 <a
@@ -83,11 +82,10 @@ export function HeroSection() {
                   onClick={() => setActive(idx)}
                   aria-label={`View highlight: ${slide.title}`}
                   aria-current={idx === active ? "true" : undefined}
-                  className={`h-8 px-3.5 rounded-full text-[12.5px] font-medium border-0 cursor-pointer transition-all duration-300 ease-out active:scale-[0.97] ${
-                    idx === active
-                      ? "bg-[#18260d] text-white shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
-                      : "bg-[#f5f6f3] text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
-                  }`}
+                  className={`h-8 px-3.5 rounded-full text-[12.5px] font-medium border-0 cursor-pointer transition-all duration-300 ease-out active:scale-[0.97] ${idx === active
+                    ? "bg-[#18260d] text-white shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
+                    : "bg-[#f5f6f3] text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
+                    }`}
                 >
                   {slide.title}
                 </button>
@@ -134,9 +132,8 @@ export function HeroSection() {
                 href={stat.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`group flex flex-col items-center sm:items-start justify-center sm:justify-start text-center sm:text-left px-3 py-4 sm:py-0 sm:px-4 lg:px-5 rounded-[20px] sm:rounded-none bg-[#f5f6f3] sm:bg-transparent min-w-0 no-underline ${
-                  isLastOdd ? "col-span-2 sm:col-span-1" : ""
-                } ${idx > 0 ? "lg:border-l border-[#e1e5dc]" : "lg:pl-0"}`}
+                className={`group flex flex-col items-center sm:items-start justify-center sm:justify-start text-center sm:text-left px-3 py-4 sm:py-0 sm:px-4 lg:px-5 rounded-[20px] sm:rounded-none bg-[#f5f6f3] sm:bg-transparent min-w-0 no-underline ${isLastOdd ? "col-span-2 sm:col-span-1" : ""
+                  } ${idx > 0 ? "lg:border-l border-[#e1e5dc]" : "lg:pl-0"}`}
               >
                 <span className="font-heading text-[26px] sm:text-[34px] font-bold tracking-[-0.03em] text-[#18260d] group-hover:text-[#2e4a17] transition-colors leading-none">
                   {stat.count}
