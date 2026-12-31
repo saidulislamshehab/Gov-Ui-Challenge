@@ -7,18 +7,22 @@ import {
   Check,
   ChevronDown,
   Globe,
+  Home,
   Menu,
   Search,
   X,
 } from "lucide-react";
+import { BorderBeam } from "@/components/ui/border-beam-search";
 import { NAV_ITEMS, PORTAL_META, type NavItem } from "@/data/portal-en-data";
 
-const PRIMARY_DESKTOP_NAV = NAV_ITEMS.slice(0, 7);
-const OVERFLOW_DESKTOP_NAV = NAV_ITEMS.slice(7);
+const PRIMARY_DESKTOP_NAV = NAV_ITEMS;
+const OVERFLOW_DESKTOP_NAV: NavItem[] = [];
 
 export function SiteHeader() {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
+  const [hideUpper, setHideUpper] = useState(false);
+  const [upperHeight, setUpperHeight] = useState(66);
   const [searchValue, setSearchValue] = useState("");
   const [langOpen, setLangOpen] = useState(false);
   const [langNotice, setLangNotice] = useState<string | null>(null);
@@ -28,9 +32,36 @@ export function SiteHeader() {
 
   const langRef = useRef<HTMLDivElement>(null);
   const navRef = useRef<HTMLDivElement>(null);
+  const upperRef = useRef<HTMLDivElement>(null);
+  const lastScrollYRef = useRef(0);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const measureUpper = () => {
+      if (upperRef.current) {
+        setUpperHeight(upperRef.current.offsetHeight);
+      }
+    };
+    measureUpper();
+    window.addEventListener("resize", measureUpper, { passive: true });
+    return () => window.removeEventListener("resize", measureUpper);
+  }, []);
+
+  useEffect(() => {
+    const onScroll = () => {
+      const currentY = window.scrollY;
+      setScrolled(currentY > 12);
+
+      const delta = currentY - lastScrollYRef.current;
+      if (currentY < 80) {
+        setHideUpper(false);
+      } else if (delta > 6) {
+        setHideUpper(true);
+        setLangOpen(false);
+      } else if (delta < -6) {
+        setHideUpper(false);
+      }
+      lastScrollYRef.current = currentY;
+    };
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
@@ -83,65 +114,78 @@ export function SiteHeader() {
     return false;
   };
 
+  const shouldHideUpper = hideUpper && !mobileOpen && !langOpen;
+
   return (
     <header
-      className={`sticky top-0 z-40 w-full bg-white transition-shadow duration-250 ${
-        scrolled
-          ? "shadow-[0_6px_20px_rgba(0,0,0,0.08)]"
-          : "border-b border-[#eceee8]"
-      }`}
+      className={`sticky top-0 z-40 w-full transition-[transform,background-color,box-shadow,border-color] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] will-change-transform ${scrolled
+        ? "bg-white/75 backdrop-blur-xl backdrop-saturate-150 border-b border-black/[0.06] shadow-[0_8px_32px_rgba(24,38,13,0.08)]"
+        : "bg-white border-b border-[#eceee8]"
+        } ${shouldHideUpper ? "lg:-translate-y-[var(--upper-nav-h)]" : "translate-y-0"}`}
+      style={{
+        ["--upper-nav-h" as string]: `${upperHeight}px`,
+      }}
     >
       {/* Level 1: Identity (Left) + Rounded Search & Language Dropdown (Right) */}
-      <div className="max-w-[1320px] mx-auto px-3 sm:px-6 lg:px-5 py-3 flex items-center justify-between gap-2 sm:gap-4 min-w-0">
+      <div
+        ref={upperRef}
+        className={`max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4 min-w-0 transition-opacity duration-250 ease-out ${
+          shouldHideUpper ? "lg:opacity-0 lg:pointer-events-none" : "opacity-100"
+        }`}
+      >
         {/* Government Identity */}
         <Link
           href="/"
           className="flex items-center gap-2.5 sm:gap-3 no-underline min-w-0 flex-1 md:flex-none group focus-visible:rounded-xl"
         >
-          <div className="w-9 h-9 sm:w-11 sm:h-11 rounded-[10px] sm:rounded-[12px] bg-[#edf3e7] border border-[#ddebc8] flex items-center justify-center shrink-0">
-            <img
-              src="/images/site/logo.png"
-              alt="Government emblem of Bangladesh"
-              className="w-6 h-6 sm:w-8 sm:h-8 object-contain"
-            />
-          </div>
-          <div className="flex flex-col min-w-0">
-            <span className="font-heading text-[15px] sm:text-[19px] font-bold tracking-[-0.03em] text-[#18260d] leading-[1.15] truncate group-hover:text-[#076cea] transition-colors">
-              {PORTAL_META.siteTitle}
-            </span>
-            <span className="text-[12px] text-[#525252] leading-[1.3] hidden sm:block truncate">
-              {PORTAL_META.siteSubtitle}
-            </span>
-          </div>
+          <img
+            src="/images/site/logo.png"
+            alt="Government emblem of Bangladesh"
+            className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
+          />
+          <span className="font-heading text-[15px] sm:text-[19px] font-bold tracking-[-0.03em] text-[#18260d] leading-[1.15] truncate group-hover:text-[#076cea] transition-colors">
+            {PORTAL_META.siteTitle}
+          </span>
         </Link>
 
         {/* Right Controls: Search Bar + EN/BN Dropdown + Mobile Menu Trigger */}
         <div className="flex items-center gap-2 sm:gap-3 shrink-0 md:flex-1 md:justify-end md:max-w-[520px]">
-          <form
-            onSubmit={handleSearch}
-            role="search"
-            className="hidden md:flex items-center relative flex-1 max-w-[380px]"
-          >
-            <Search
-              className="w-4 h-4 text-[#6b7066] absolute left-4 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              name="key"
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              placeholder={PORTAL_META.searchPlaceholder}
-              aria-label="Search Bangladesh National Portal"
-              className="w-full h-[46px] pl-11 pr-24 rounded-[12px] bg-[#fafafa] border border-[#e5e5e5] text-[14px] text-[#0a0a0a] placeholder:text-[#999999] shadow-[0_1px_0.5px_rgba(29,41,61,0.02)] transition-colors focus:bg-white focus:border-[#a1a1a1] focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="absolute right-1.5 h-[34px] px-3.5 rounded-[8px] bg-[#abd37a] hover:bg-[#e7f2d5] text-[#18260d] text-[13px] font-medium border-0 cursor-pointer transition-colors"
+          <div className="hidden md:block flex-1 max-w-[366px]">
+            <BorderBeam
+              size="line"
+              theme="light"
+              colorVariant="colorful"
+              duration={3.1}
+              borderRadius={20}
             >
-              Search
-            </button>
-          </form>
+              <form
+                onSubmit={handleSearch}
+                role="search"
+                className="relative flex items-center w-full h-[42px] rounded-[20px] px-[13px] gap-[10px]"
+                style={{
+                  background: "#ffffff",
+                  boxShadow:
+                    "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+                  fontFamily: "system-ui, -apple-system, sans-serif",
+                }}
+              >
+                <Search
+                  className="w-5 h-5 shrink-0 text-[#6b7066] pointer-events-none"
+                  style={{ opacity: 0.7 }}
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  name="key"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                  placeholder="Search"
+                  aria-label="Search Bangladesh National Portal"
+                  className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
+                />
+              </form>
+            </BorderBeam>
+          </div>
 
           {/* Language Dropdown */}
           <div ref={langRef} className="relative shrink-0">
@@ -151,7 +195,11 @@ export function SiteHeader() {
               aria-haspopup="listbox"
               aria-expanded={langOpen}
               aria-label="Select language"
-              className="h-[40px] sm:h-[46px] px-2.5 sm:px-3.5 rounded-[10px] sm:rounded-[12px] bg-white hover:bg-[#fafafa] border border-[#e5e5e5] text-[#18260d] text-[13px] sm:text-[14px] font-semibold tracking-[0.02em] inline-flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors shadow-[0_1px_0.5px_rgba(29,41,61,0.02)]"
+              className="h-[40px] sm:h-[42px] px-3 sm:px-3.5 rounded-[20px] bg-white hover:bg-[#fafafa] border-0 text-[#18260d] text-[13px] sm:text-[14px] font-semibold tracking-[0.02em] inline-flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors"
+              style={{
+                boxShadow:
+                  "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+              }}
             >
               <Globe
                 className="w-4 h-4 text-[#525252] hidden sm:block"
@@ -159,9 +207,8 @@ export function SiteHeader() {
               />
               <span>EN</span>
               <ChevronDown
-                className={`w-3.5 h-3.5 text-[#525252] transition-transform duration-200 ${
-                  langOpen ? "rotate-180" : ""
-                }`}
+                className={`w-3.5 h-3.5 text-[#525252] transition-transform duration-200 ${langOpen ? "rotate-180" : ""
+                  }`}
                 aria-hidden="true"
               />
             </button>
@@ -222,7 +269,7 @@ export function SiteHeader() {
 
       {/* Honest EN/BN Switch Notice Banner (only shown if user clicks BN) */}
       {langNotice && (
-        <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5 pb-2">
+        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pb-2">
           <div
             role="status"
             className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-[12px] bg-[#f6f0e4] border border-[#e8dcc2] text-[13px] text-[#5c4a2a]"
@@ -243,9 +290,15 @@ export function SiteHeader() {
       {/* Level 2: Primary Navigation (Desktop — compact single line with More menu) */}
       <div
         ref={navRef}
-        className="hidden lg:block border-t border-[#eceee8] bg-white"
+        className={`hidden lg:block transition-[border-color,background-color] duration-300 ${
+          scrolled
+            ? shouldHideUpper
+              ? "bg-transparent border-t border-transparent"
+              : "bg-transparent border-t border-black/[0.06]"
+            : "bg-white border-t border-[#eceee8]"
+        }`}
       >
-        <div className="max-w-[1320px] mx-auto px-5">
+        <div className="max-w-[1600px] mx-auto px-8">
           <nav
             aria-label="Primary navigation"
             className="flex items-center justify-between gap-3 h-[48px]"
@@ -272,30 +325,32 @@ export function SiteHeader() {
                           )
                         }
                         aria-expanded={isOpen}
-                        className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none border-0 bg-transparent cursor-pointer transition-colors whitespace-nowrap ${
-                          isOpen
-                            ? "text-[#076cea] bg-[#f5f6f3]"
-                            : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
-                        }`}
+                        className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none border-0 bg-transparent cursor-pointer transition-colors whitespace-nowrap ${isOpen
+                          ? "text-[#076cea] bg-[#f5f6f3]"
+                          : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
+                          }`}
                       >
                         <span>{item.label}</span>
                         <ChevronDown
-                          className={`w-3.5 h-3.5 text-[#6b7066] transition-transform duration-200 ${
-                            isOpen ? "rotate-180 text-[#076cea]" : ""
-                          }`}
+                          className={`w-3.5 h-3.5 text-[#6b7066] transition-transform duration-200 ${isOpen ? "rotate-180 text-[#076cea]" : ""
+                            }`}
                           aria-hidden="true"
                         />
                       </button>
                     ) : item.isInternal ? (
                       <Link
                         href={item.href}
-                        className={`inline-flex items-center px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none no-underline transition-colors whitespace-nowrap ${
-                          active
-                            ? "bg-[#edf3e7] text-[#18260d] font-semibold"
-                            : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
-                        }`}
+                        aria-label={item.id === "home" ? "Home" : undefined}
+                        className={`inline-flex items-center px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none no-underline transition-colors whitespace-nowrap ${active
+                          ? "bg-[#edf3e7] text-[#18260d] font-semibold"
+                          : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
+                          }`}
                       >
-                        {item.label}
+                        {item.id === "home" ? (
+                          <Home className="w-4 h-4" aria-hidden="true" />
+                        ) : (
+                          item.label
+                        )}
                       </Link>
                     ) : (
                       <a
@@ -346,6 +401,7 @@ export function SiteHeader() {
               })}
 
               {/* More Dropdown for remaining official links */}
+              {OVERFLOW_DESKTOP_NAV.length > 0 && (
               <li
                 className="relative"
                 onMouseEnter={() => setOpenMenuId("more")}
@@ -357,17 +413,15 @@ export function SiteHeader() {
                     setOpenMenuId((prev) => (prev === "more" ? null : "more"))
                   }
                   aria-expanded={openMenuId === "more"}
-                  className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none border-0 bg-transparent cursor-pointer transition-colors whitespace-nowrap ${
-                    openMenuId === "more"
-                      ? "text-[#076cea] bg-[#f5f6f3]"
-                      : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
-                  }`}
+                  className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none border-0 bg-transparent cursor-pointer transition-colors whitespace-nowrap ${openMenuId === "more"
+                    ? "text-[#076cea] bg-[#f5f6f3]"
+                    : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
+                    }`}
                 >
                   <span>More</span>
                   <ChevronDown
-                    className={`w-3.5 h-3.5 text-[#6b7066] transition-transform duration-200 ${
-                      openMenuId === "more" ? "rotate-180 text-[#076cea]" : ""
-                    }`}
+                    className={`w-3.5 h-3.5 text-[#6b7066] transition-transform duration-200 ${openMenuId === "more" ? "rotate-180 text-[#076cea]" : ""
+                      }`}
                     aria-hidden="true"
                   />
                 </button>
@@ -406,15 +460,15 @@ export function SiteHeader() {
                   </div>
                 )}
               </li>
+              )}
             </ul>
 
             <Link
               href="/pages/photo-galleries"
-              className={`inline-flex items-center px-3.5 py-1.5 rounded-[10px] text-[13px] font-semibold no-underline transition-colors whitespace-nowrap shrink-0 ${
-                pathname === "/pages/photo-galleries"
-                  ? "bg-[#abd37a] text-[#18260d]"
-                  : "bg-[#f5f6f3] text-[#18260d] hover:bg-[#edf3e7]"
-              }`}
+              className={`inline-flex items-center px-4 py-2 rounded-[20px] text-[13px] font-semibold no-underline transition-colors whitespace-nowrap shrink-0 ${pathname === "/pages/photo-galleries"
+                ? "bg-[#abd37a] text-[#18260d]"
+                : "bg-[#f5f6f3] text-[#18260d] hover:bg-[#edf3e7]"
+                }`}
             >
               Photo Gallery
             </Link>
@@ -425,26 +479,41 @@ export function SiteHeader() {
       {/* Mobile Navigation Drawer */}
       {mobileOpen && (
         <div className="lg:hidden border-t border-[#eceee8] bg-white max-h-[80vh] overflow-y-auto px-4 py-4 shadow-[0_12px_32px_rgba(0,0,0,0.08)]">
-          <form onSubmit={handleSearch} role="search" className="mb-4 relative">
-            <Search
-              className="w-4 h-4 text-[#6b7066] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={searchValue}
-              onChange={(e) => setSearchValue(e.target.value)}
-              placeholder={PORTAL_META.searchPlaceholder}
-              aria-label="Search Bangladesh National Portal"
-              className="w-full h-[44px] pl-10 pr-20 rounded-[12px] bg-[#fafafa] border border-[#e5e5e5] text-[14px] text-[#0a0a0a] focus:bg-white focus:border-[#a1a1a1] focus:outline-none"
-            />
-            <button
-              type="submit"
-              className="absolute right-1.5 top-1/2 -translate-y-1/2 h-[32px] px-3 rounded-[8px] bg-[#abd37a] text-[#18260d] text-[13px] font-medium border-0 cursor-pointer"
+          <div className="mb-4">
+            <BorderBeam
+              size="line"
+              theme="light"
+              colorVariant="colorful"
+              duration={3.1}
+              borderRadius={20}
             >
-              Search
-            </button>
-          </form>
+              <form
+                onSubmit={handleSearch}
+                role="search"
+                className="relative flex items-center w-full h-[42px] rounded-[20px] px-[13px] gap-[10px]"
+                style={{
+                  background: "#ffffff",
+                  boxShadow:
+                    "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+                  fontFamily: "system-ui, -apple-system, sans-serif",
+                }}
+              >
+                <Search
+                  className="w-5 h-5 shrink-0 text-[#6b7066] pointer-events-none"
+                  style={{ opacity: 0.7 }}
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={searchValue}
+                  onChange={(e) => setSearchValue(e.target.value)}
+                  placeholder="Search"
+                  aria-label="Search Bangladesh National Portal"
+                  className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
+                />
+              </form>
+            </BorderBeam>
+          </div>
 
           <ul className="flex flex-col gap-1 list-none m-0 p-0">
             {NAV_ITEMS.map((item) => {
@@ -469,9 +538,8 @@ export function SiteHeader() {
                       >
                         <span>{item.label}</span>
                         <ChevronDown
-                          className={`w-4 h-4 transition-transform ${
-                            expanded ? "rotate-180" : ""
-                          }`}
+                          className={`w-4 h-4 transition-transform ${expanded ? "rotate-180" : ""
+                            }`}
                         />
                       </button>
                       {expanded && item.columns && (

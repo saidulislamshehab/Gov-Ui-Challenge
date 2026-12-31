@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import { BorderBeam } from "@/components/ui/border-beam-search";
 import { ArrowDown, ArrowUp, ArrowUpRight, Building2, Search } from "lucide-react";
 import {
   ALL_ESERVICES_EN,
@@ -54,119 +55,132 @@ export function GovernmentServices() {
       className="w-full bg-[#f5f6f3] py-16 sm:py-20 lg:py-24"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
-        {/* Section Heading Row */}
-        <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
-          <div className="max-w-[680px]">
-            <p className="text-[12.5px] font-semibold tracking-[0.1em] uppercase text-[#076cea] m-0 mb-3">
-              Service Discovery
-            </p>
-            <h2 className="font-heading text-[32px] sm:text-[44px] lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.1] text-[#18260d] m-0">
-              Government Services
-            </h2>
-            <p className="text-[15.5px] sm:text-[16.5px] text-[#525252] leading-[1.55] m-0 mt-3">
-              Browse citizen e-services, mobile services, and ministry service
-              directories directly linked to the official portal.
-            </p>
+        {/* Section Heading */}
+        <div className="mb-7">
+          <h2 className="font-heading text-[32px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.03em] leading-[1.1] text-[#18260d] m-0">
+            Government Services
+          </h2>
+        </div>
+
+        {/* Unified Filter Tabs (Left) + Search Bar (Right) */}
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-9">
+          <div
+            role="tablist"
+            aria-label="Government service categories"
+            className="flex flex-wrap items-center gap-2"
+          >
+            {SERVICE_TABS.map((tab) => {
+              const active = tab.id === activeTab;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => {
+                    setActiveTab(tab.id);
+                    setExpanded(false);
+                  }}
+                  className={`h-10 px-4 rounded-full text-[13.5px] font-medium border cursor-pointer transition-all duration-250 ease-out active:scale-[0.97] ${
+                    active
+                      ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_4px_14px_-2px_rgba(24,38,13,0.22)]"
+                      : "bg-white text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d] hover:border-[#ddebc8]"
+                  }`}
+                >
+                  {tab.label}
+                  <span
+                    className={`ml-2 text-[12px] ${
+                      active ? "text-[#abd37a]" : "text-[#6b7066]"
+                    }`}
+                  >
+                    {tab.items.length}
+                  </span>
+                </button>
+              );
+            })}
           </div>
 
           {/* Local Filter Input */}
-          <div className="relative w-full lg:w-[300px] shrink-0">
-            <Search
-              className="w-4 h-4 text-[#6b7066] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-              aria-hidden="true"
-            />
-            <input
-              type="search"
-              value={filterQuery}
-              onChange={(e) => setFilterQuery(e.target.value)}
-              placeholder={`Filter ${currentTab.label.toLowerCase()}...`}
-              aria-label={`Filter ${currentTab.label}`}
-              className="w-full h-[46px] pl-10 pr-4 rounded-[12px] bg-white border border-[#e5e5e5] text-[14px] text-[#0a0a0a] placeholder:text-[#999999] focus:border-[#a1a1a1] focus:outline-none"
-            />
-          </div>
-        </div>
-
-        {/* Tab Switcher */}
-        <div
-          role="tablist"
-          aria-label="Government service categories"
-          className="flex flex-wrap items-center gap-2 mb-8"
-        >
-          {SERVICE_TABS.map((tab) => {
-            const active = tab.id === activeTab;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => {
-                  setActiveTab(tab.id);
-                  setExpanded(false);
+          <div className="w-full lg:w-[290px] shrink-0">
+            <BorderBeam
+              size="line"
+              theme="light"
+              colorVariant="colorful"
+              duration={3.1}
+              borderRadius={20}
+            >
+              <div
+                className="relative flex items-center w-full h-[42px] rounded-[20px] px-[13px] gap-[10px]"
+                style={{
+                  background: "#ffffff",
+                  boxShadow:
+                    "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+                  fontFamily: "system-ui, -apple-system, sans-serif",
                 }}
-                className={`h-10 px-4 rounded-[12px] text-[14px] font-medium border cursor-pointer transition-colors ${
-                  active
-                    ? "bg-[#18260d] text-white border-[#18260d]"
-                    : "bg-white text-[#525252] border-[#e5e5e5] hover:bg-[#edf3e7] hover:text-[#18260d]"
-                }`}
               >
-                {tab.label}
-                <span
-                  className={`ml-2 text-[12px] ${
-                    active ? "text-[#abd37a]" : "text-[#6b7066]"
-                  }`}
-                >
-                  {tab.items.length}
-                </span>
-              </button>
-            );
-          })}
+                <Search
+                  className="w-5 h-5 shrink-0 text-[#6b7066] pointer-events-none"
+                  style={{ opacity: 0.7 }}
+                  aria-hidden="true"
+                />
+                <input
+                  type="search"
+                  value={filterQuery}
+                  onChange={(e) => setFilterQuery(e.target.value)}
+                  placeholder={`Filter ${currentTab.label.toLowerCase()}...`}
+                  aria-label={`Filter ${currentTab.label}`}
+                  className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
+                />
+              </div>
+            </BorderBeam>
+          </div>
         </div>
 
         {/* Grid */}
         {visible.length === 0 ? (
-          <div className="rounded-[24px] bg-white border border-[#e5e5e5] p-12 text-center">
+          <div className="rounded-[28px] bg-white border border-black/[0.06] p-12 text-center shadow-[0_2px_12px_rgba(24,38,13,0.03)]">
             <p className="text-[15px] text-[#525252] m-0">
               No services match &ldquo;{filterQuery}&rdquo; in {currentTab.label}.
             </p>
           </div>
         ) : isOfficeTab ? (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {visible.map((item) => (
               <a
                 key={`${item.title}-${item.href}`}
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 px-5 py-4 rounded-[18px] bg-white border border-[#eceee8] hover:border-[#abd37a] hover:shadow-[-8px_8px_28px_rgba(132,132,132,0.12)] no-underline transition-all"
+                className="group flex items-center justify-between gap-3 px-5 py-4 rounded-[24px] bg-white border border-black/[0.06] shadow-[0_2px_10px_rgba(24,38,13,0.025)] hover:border-[#abd37a] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
               >
-                <span className="flex items-center gap-3 min-w-0">
-                  <span className="w-9 h-9 rounded-[10px] bg-[#eaf3dc] text-[#18260d] inline-flex items-center justify-center shrink-0">
-                    <Building2 className="w-4 h-4" aria-hidden="true" />
-                  </span>
-                  <span className="text-[14px] font-medium text-[#18260d] leading-[1.35]">
+                <span className="flex items-center gap-3.5 min-w-0">
+                  <Building2
+                    className="w-6 h-6 text-[#18260d] shrink-0 transition-transform duration-300 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
+                  <span className="text-[14.5px] font-medium text-[#18260d] leading-[1.35]">
                     {item.title}
                   </span>
                 </span>
                 <ArrowUpRight
-                  className="w-4 h-4 text-[#6b7066] group-hover:text-[#076cea] shrink-0 transition-colors"
+                  className="w-4 h-4 text-[#999999] group-hover:text-[#076cea] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all duration-300"
                   aria-hidden="true"
                 />
               </a>
             ))}
           </div>
         ) : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 sm:gap-5">
             {visible.map((item) => (
               <a
                 key={`${activeTab}-${item.title}-${item.href}`}
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between gap-5 p-5 rounded-[22px] bg-white border border-[#eceee8] hover:border-[#abd37a] hover:shadow-[-10px_10px_32px_rgba(132,132,132,0.14)] no-underline transition-all"
+                className="group flex flex-col justify-between gap-5 p-6 rounded-[28px] bg-white border border-black/[0.06] shadow-[0_2px_10px_rgba(24,38,13,0.025)] hover:border-[#abd37a] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-14px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <div className="w-12 h-12 rounded-[12px] bg-[#eaf3dc] border border-[#ddebc8] flex items-center justify-center shrink-0 p-2">
+                  <div className="w-14 h-14 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
                     {item.icon && (
                       <img
                         src={item.icon}
@@ -176,12 +190,12 @@ export function GovernmentServices() {
                     )}
                   </div>
                   <ArrowUpRight
-                    className="w-4 h-4 text-[#999999] group-hover:text-[#076cea] transition-colors shrink-0"
+                    className="w-4 h-4 text-[#999999] group-hover:text-[#076cea] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all duration-300 shrink-0"
                     aria-hidden="true"
                   />
                 </div>
 
-                <h3 className="font-heading text-[16px] font-bold tracking-[-0.02em] leading-[1.25] text-[#18260d] m-0">
+                <h3 className="font-heading text-[16.5px] font-bold tracking-[-0.02em] leading-[1.25] text-[#18260d] m-0 group-hover:text-[#076cea] transition-colors duration-200">
                   {item.title}
                 </h3>
               </a>
@@ -195,7 +209,7 @@ export function GovernmentServices() {
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
-              className="beady-btn-secondary"
+              className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.1] hover:border-[#ddebc8] text-[#18260d] text-[14.5px] font-medium shadow-[0_2px_10px_rgba(24,38,13,0.04)] cursor-pointer transition-all duration-250 ease-out active:scale-[0.97]"
             >
               {expanded ? (
                 <>

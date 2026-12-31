@@ -53,8 +53,8 @@
   --border-divider: rgba(10, 10, 10, 0.1);
 
   /* Radii */
-  --radius-control: 12px;
-  --radius-md: 16px;
+  --radius-control: 20px;
+  --radius-md: 18px;
   --radius-pastel: 18px;
   --radius-card: 24px;
   --radius-panel: 26px;
@@ -191,7 +191,7 @@
 }
 
 /* Global accessible focus ring */
-*:focus-visible {
+*:focus-visible:not(input[type="search"]):not(select) {
   outline: 2px solid var(--accent-green);
   outline-offset: 2px;
 }

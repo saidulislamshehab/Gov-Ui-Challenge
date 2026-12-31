@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
+import { BorderBeam } from "@/components/ui/border-beam-search";
 import { useSearchParams } from "next/navigation";
 import {
   ArrowUpRight,
@@ -123,15 +124,28 @@ export function PhotoGalleryClient() {
             </div>
 
             {/* View Switcher */}
-            <div className="flex items-center gap-2 bg-[#f5f6f3] p-1.5 rounded-[14px] border border-[#eceee8] shrink-0 self-start lg:self-auto">
+            <div
+              className="flex items-center gap-1.5 bg-[#f5f6f3] p-1.5 rounded-[24px] shrink-0 self-start lg:self-auto"
+              style={{
+                boxShadow: "inset 0 0 0 1px rgba(24,38,13,0.08)",
+              }}
+            >
               <button
                 type="button"
                 onClick={() => setView("albums")}
-                className={`inline-flex items-center gap-2 h-10 px-4 rounded-[10px] text-[14px] font-medium border-0 cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-2 h-[38px] px-4 rounded-[20px] text-[14px] font-medium border-0 cursor-pointer transition-colors ${
                   view === "albums"
-                    ? "bg-white text-[#18260d] shadow-sm"
+                    ? "bg-white text-[#18260d]"
                     : "bg-transparent text-[#525252] hover:text-[#18260d]"
                 }`}
+                style={
+                  view === "albums"
+                    ? {
+                        boxShadow:
+                          "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+                      }
+                    : undefined
+                }
               >
                 <Layers className="w-4 h-4" aria-hidden="true" />
                 <span>Albums ({GALLERY_ALBUMS_EN.length})</span>
@@ -139,11 +153,19 @@ export function PhotoGalleryClient() {
               <button
                 type="button"
                 onClick={() => setView("photos")}
-                className={`inline-flex items-center gap-2 h-10 px-4 rounded-[10px] text-[14px] font-medium border-0 cursor-pointer transition-colors ${
+                className={`inline-flex items-center gap-2 h-[38px] px-4 rounded-[20px] text-[14px] font-medium border-0 cursor-pointer transition-colors ${
                   view === "photos"
-                    ? "bg-white text-[#18260d] shadow-sm"
+                    ? "bg-white text-[#18260d]"
                     : "bg-transparent text-[#525252] hover:text-[#18260d]"
                 }`}
+                style={
+                  view === "photos"
+                    ? {
+                        boxShadow:
+                          "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+                      }
+                    : undefined
+                }
               >
                 <Grid3x3 className="w-4 h-4" aria-hidden="true" />
                 <span>All Photos ({ALL_GALLERY_PHOTOS_EN.length})</span>
@@ -158,21 +180,40 @@ export function PhotoGalleryClient() {
         <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
           {/* Controls Bar */}
           <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            <div className="relative w-full md:w-[320px]">
-              <Search
-                className="w-4 h-4 text-[#6b7066] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"
-                aria-hidden="true"
-              />
-              <input
-                type="search"
-                id="search"
-                name="search"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search"
-                aria-label="Search photo gallery"
-                className="w-full h-[46px] pl-10 pr-4 rounded-[12px] bg-white border border-[#e5e5e5] text-[14px] text-[#0a0a0a] placeholder:text-[#999999] focus:border-[#a1a1a1] focus:outline-none"
-              />
+            <div className="w-full md:w-[320px]">
+              <BorderBeam
+                size="line"
+                theme="light"
+                colorVariant="colorful"
+                duration={3.1}
+                borderRadius={20}
+              >
+                <div
+                  className="relative flex items-center w-full h-[42px] rounded-[20px] px-[13px] gap-[10px]"
+                  style={{
+                    background: "#ffffff",
+                    boxShadow:
+                      "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+                    fontFamily: "system-ui, -apple-system, sans-serif",
+                  }}
+                >
+                  <Search
+                    className="w-5 h-5 shrink-0 text-[#6b7066] pointer-events-none"
+                    style={{ opacity: 0.7 }}
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="search"
+                    id="search"
+                    name="search"
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder="Search"
+                    aria-label="Search photo gallery"
+                    className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
+                  />
+                </div>
+              </BorderBeam>
             </div>
 
             <div className="flex flex-wrap items-center gap-3 text-[14px] text-[#18260d]">
@@ -183,7 +224,11 @@ export function PhotoGalleryClient() {
                   name="orderBy"
                   value={orderBy}
                   onChange={(e) => setOrderBy(e.target.value)}
-                  className="h-[46px] px-3 py-0 leading-normal rounded-[12px] bg-white border border-[#e5e5e5] text-[14px] text-[#18260d] font-medium focus:outline-none"
+                  className="h-[42px] px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[14px] text-[#18260d] font-medium focus:outline-none focus-visible:outline-none cursor-pointer"
+                  style={{
+                    boxShadow:
+                      "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+                  }}
                 >
                   <option value="-1">Default</option>
                   <option value="title_en">Title</option>
@@ -199,7 +244,11 @@ export function PhotoGalleryClient() {
                     name="pageSize"
                     value={pageSize}
                     onChange={(e) => setPageSize(e.target.value)}
-                    className="h-[46px] px-3 py-0 leading-normal rounded-[12px] bg-white border border-[#e5e5e5] text-[14px] text-[#18260d] font-medium focus:outline-none"
+                    className="h-[42px] px-4 py-0 leading-normal rounded-[20px] bg-white border-0 text-[14px] text-[#18260d] font-medium focus:outline-none focus-visible:outline-none cursor-pointer"
+                    style={{
+                      boxShadow:
+                        "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+                    }}
                   >
                     <option value="10">10</option>
                     <option value="20">20</option>

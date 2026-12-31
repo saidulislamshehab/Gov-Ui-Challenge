@@ -17,51 +17,66 @@ export function HeroSection() {
     return () => clearInterval(timer);
   }, [paused]);
 
-  const current = HERO_BANNERS[active];
-
   return (
     <section className="w-full bg-white pt-6 sm:pt-8 pb-12 sm:pb-16">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         {/* 1. Official Portal Highlights Carousel (directly after navbar) */}
         <div
-          className="rounded-[24px] border border-[#e5e5e5] bg-[#f5f6f3] p-2.5 sm:p-3.5"
+          className="rounded-[32px] border border-[#e5e5e5]/80 bg-[#f5f6f3] p-2.5 sm:p-3.5 shadow-[0_12px_40px_-16px_rgba(24,38,13,0.08)]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="relative rounded-[18px] overflow-hidden bg-white border border-[#eceee8]">
-            {current.href ? (
-              <a
-                href={current.href}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="block relative group"
-              >
-                <img
-                  src={current.image}
-                  alt={current.alt}
-                  className="w-full h-[210px] sm:h-[320px] lg:h-[420px] object-cover block"
-                />
-                <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[10px] bg-white/95 text-[#18260d] text-[13px] font-medium shadow-sm border border-[#e5e5e5] opacity-95 group-hover:bg-[#abd37a] transition-colors">
-                  <span>{current.title}</span>
-                  <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
-                </span>
-              </a>
-            ) : (
-              <div className="relative">
-                <img
-                  src={current.image}
-                  alt={current.alt}
-                  className="w-full h-[210px] sm:h-[320px] lg:h-[420px] object-cover block"
-                />
-                <span className="absolute right-4 bottom-4 inline-flex items-center px-3.5 py-2 rounded-[10px] bg-white/95 text-[#18260d] text-[13px] font-medium shadow-sm border border-[#e5e5e5]">
-                  {current.title}
-                </span>
-              </div>
-            )}
+          <div className="relative rounded-[24px] overflow-hidden bg-white border border-black/[0.05] h-[210px] sm:h-[320px] lg:h-[420px]">
+            {HERO_BANNERS.map((slide, idx) => {
+              const isActive = idx === active;
+              const media = (
+                <>
+                  <img
+                    src={slide.image}
+                    alt={slide.alt}
+                    className={`w-full h-full object-cover block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive ? "scale-100 group-hover:scale-[1.015]" : "scale-[1.03]"
+                    }`}
+                  />
+                  <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md text-[#18260d] text-[13px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] border border-white/80 transition-all duration-300 group-hover:bg-[#abd37a] group-hover:border-[#abd37a]">
+                    <span>{slide.title}</span>
+                    {slide.href && (
+                      <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                    )}
+                  </span>
+                </>
+              );
+
+              const layerClass = `absolute inset-0 transition-opacity duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                isActive ? "opacity-100 z-10" : "opacity-0 z-0 pointer-events-none"
+              }`;
+
+              return slide.href ? (
+                <a
+                  key={slide.id}
+                  href={slide.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-hidden={!isActive}
+                  tabIndex={isActive ? 0 : -1}
+                  className={`${layerClass} block group`}
+                >
+                  {media}
+                </a>
+              ) : (
+                <div
+                  key={slide.id}
+                  aria-hidden={!isActive}
+                  className={layerClass}
+                >
+                  {media}
+                </div>
+              );
+            })}
           </div>
 
           {/* Controls Bar */}
-          <div className="mt-3 px-1 flex flex-wrap items-center justify-between gap-3">
+          <div className="mt-3.5 px-1 flex flex-wrap items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-1.5">
               {HERO_BANNERS.map((slide, idx) => (
                 <button
@@ -70,10 +85,10 @@ export function HeroSection() {
                   onClick={() => setActive(idx)}
                   aria-label={`View highlight: ${slide.title}`}
                   aria-current={idx === active ? "true" : undefined}
-                  className={`h-8 px-3 rounded-[10px] text-[12.5px] font-medium border cursor-pointer transition-colors ${
+                  className={`h-8 px-3.5 rounded-full text-[12.5px] font-medium border cursor-pointer transition-all duration-300 ease-out active:scale-[0.97] ${
                     idx === active
-                      ? "bg-[#18260d] text-white border-[#18260d]"
-                      : "bg-white text-[#525252] border-[#e5e5e5] hover:bg-[#edf3e7] hover:text-[#18260d]"
+                      ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
+                      : "bg-white/90 text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d] hover:border-[#ddebc8]"
                   }`}
                 >
                   {slide.title}
@@ -90,7 +105,7 @@ export function HeroSection() {
                   )
                 }
                 aria-label="Previous highlight"
-                className="w-10 h-10 rounded-[12px] bg-[#fafafa] hover:bg-[#eeeeee] border border-[#e5e5e5] text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-colors"
+                className="w-10 h-10 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.08] text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95 shadow-[0_1px_4px_rgba(0,0,0,0.04)]"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -100,7 +115,7 @@ export function HeroSection() {
                   setActive((prev) => (prev + 1) % HERO_BANNERS.length)
                 }
                 aria-label="Next highlight"
-                className="w-10 h-10 rounded-[12px] bg-[#fafafa] hover:bg-[#eeeeee] border border-[#e5e5e5] text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-colors"
+                className="w-10 h-10 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.08] text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95 shadow-[0_1px_4px_rgba(0,0,0,0.04)]"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
