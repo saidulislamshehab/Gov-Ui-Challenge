@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { ArrowDown, ArrowUp, Phone } from "lucide-react";
 import { EMERGENCY_HOTLINES_EN, type HotlineItem } from "@/data/portal-en-data";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
 type CategoryFilter = "all" | HotlineItem["category"];
 
@@ -22,6 +23,7 @@ const BADGE_STYLE: Record<HotlineItem["category"], string> = {
 };
 
 export function EmergencyNumbers() {
+  const { content, digits, t } = useLanguage();
   const [category, setCategory] = useState<CategoryFilter>("all");
   const [expanded, setExpanded] = useState(false);
 
@@ -42,14 +44,13 @@ export function EmergencyNumbers() {
         <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div className="max-w-[640px]">
             <p className="text-[12.5px] font-semibold tracking-[0.1em] uppercase text-[#d01e23] m-0 mb-3">
-              24/7 Public Helplines
+              {t("24/7 Public Helplines")}
             </p>
             <h2 className="font-heading text-[32px] sm:text-[44px] lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.1] text-[#18260d] m-0">
-              Emergency Numbers
+              {t("Emergency Numbers")}
             </h2>
             <p className="text-[15.5px] sm:text-[16.5px] text-[#525252] leading-[1.55] m-0 mt-3">
-              Direct national hotline numbers for emergency response, public
-              information, land, passport, utility, and citizen welfare support.
+              {t("Direct national hotline numbers for emergency response, public information, land, passport, utility, and citizen welfare support.")}
             </p>
           </div>
 
@@ -65,7 +66,7 @@ export function EmergencyNumbers() {
                     : "bg-white text-[#525252] border-[#e5e5e5] hover:bg-[#edf3e7] hover:text-[#18260d]"
                 }`}
               >
-                {f.label}
+                {content(f.label)}
               </button>
             ))}
           </div>
@@ -80,7 +81,7 @@ export function EmergencyNumbers() {
             >
               <div className="min-w-0">
                 <p className="text-[14.5px] font-medium text-[#18260d] leading-[1.35] m-0">
-                  {item.label}
+                  {content(item.label)}
                 </p>
               </div>
               <span
@@ -89,7 +90,7 @@ export function EmergencyNumbers() {
                 }`}
               >
                 <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>{item.number}</span>
+                <span>{digits(item.number)}</span>
               </span>
             </a>
           ))}
@@ -104,12 +105,16 @@ export function EmergencyNumbers() {
             >
               {expanded ? (
                 <>
-                  <span>Show Less</span>
+                  <span>{t("Show Less")}</span>
                   <ArrowUp className="w-4 h-4" aria-hidden="true" />
                 </>
               ) : (
                 <>
-                  <span>Show All {filtered.length} Numbers</span>
+                  <span>
+                    {t("Show All {count} Numbers", {
+                      count: digits(String(filtered.length)),
+                    })}
+                  </span>
                   <ArrowDown className="w-4 h-4" aria-hidden="true" />
                 </>
               )}

@@ -126,6 +126,24 @@
     font-family: var(--font-heading);
     color: var(--text-brand);
   }
+
+  html[lang="bn"],
+  html[lang="bn"] body {
+    font-family: "NotoSansBengali-Regular", var(--font-inter), system-ui, sans-serif;
+    letter-spacing: normal;
+  }
+
+  html[lang="bn"] h1,
+  html[lang="bn"] h2,
+  html[lang="bn"] h3,
+  html[lang="bn"] h4,
+  html[lang="bn"] h5,
+  html[lang="bn"] h6,
+  html[lang="bn"] .font-heading {
+    font-family: "NotoSansBengali-Regular", var(--font-inter), system-ui, sans-serif;
+    letter-spacing: normal;
+    line-height: 1.35;
+  }
 }
 
 /* Signature Beady.ai Buttons */

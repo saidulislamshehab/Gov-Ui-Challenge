@@ -13,19 +13,19 @@ import {
   X,
 } from "lucide-react";
 import { BorderBeam } from "@/components/ui/border-beam-search";
-import { NAV_ITEMS, PORTAL_META, type NavItem } from "@/data/portal-en-data";
+import { NAV_ITEMS, type NavItem } from "@/data/portal-en-data";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
-const PRIMARY_DESKTOP_NAV = NAV_ITEMS;
 const OVERFLOW_DESKTOP_NAV: NavItem[] = [];
 
 export function SiteHeader() {
   const pathname = usePathname();
+  const { locale, setLocale, content, t, portalMeta } = useLanguage();
   const [scrolled, setScrolled] = useState(false);
   const [hideUpper, setHideUpper] = useState(false);
   const [upperHeight, setUpperHeight] = useState(66);
   const [searchValue, setSearchValue] = useState("");
   const [langOpen, setLangOpen] = useState(false);
-  const [langNotice, setLangNotice] = useState<string | null>(null);
   const [openMenuId, setOpenMenuId] = useState<string | null>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
@@ -113,13 +113,21 @@ export function SiteHeader() {
     );
   };
 
-  const handleSelectBn = () => {
+  const handleSelectLanguage = (nextLocale: "en" | "bn") => {
+    setLocale(nextLocale);
     setLangOpen(false);
-    setLangNotice(
-      "This redesign currently presents the English edition. Bengali localization is ready to plug in next."
-    );
-    window.setTimeout(() => setLangNotice(null), 5000);
   };
+
+  const navItems: NavItem[] = NAV_ITEMS.map((item) => ({
+    ...item,
+    label: content(item.label),
+    columns: item.columns?.map((column) =>
+      column.map((subItem) => ({
+        ...subItem,
+        label: content(subItem.label),
+      })),
+    ),
+  }));
 
   const isNavActive = (item: NavItem) => {
     if (item.id === "home") return pathname === "/";
@@ -151,11 +159,11 @@ export function SiteHeader() {
         >
           <img
             src="/images/site/logo.png"
-            alt="Government emblem of Bangladesh"
+            alt={content("Government emblem of Bangladesh")}
             className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
           />
           <span className="font-heading text-[15px] sm:text-[19px] font-bold tracking-[-0.03em] text-[#18260d] leading-[1.15] truncate group-hover:text-[#076cea] transition-colors">
-            {PORTAL_META.siteTitle}
+            {portalMeta.siteTitle}
           </span>
         </Link>
 
@@ -190,8 +198,8 @@ export function SiteHeader() {
                   name="key"
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value)}
-                  placeholder="Search"
-                  aria-label="Search Bangladesh National Portal"
+                  placeholder={t("Search")}
+                  aria-label={t("Search Bangladesh National Portal")}
                   className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
                 />
               </form>
@@ -205,7 +213,7 @@ export function SiteHeader() {
               onClick={() => setLangOpen((prev) => !prev)}
               aria-haspopup="listbox"
               aria-expanded={langOpen}
-              aria-label="Select language"
+              aria-label={t("Select language")}
               className="h-[40px] sm:h-[42px] px-3 sm:px-3.5 rounded-[20px] bg-white hover:bg-[#fafafa] border-0 text-[#18260d] text-[13px] sm:text-[14px] font-semibold tracking-[0.02em] inline-flex items-center gap-1 sm:gap-1.5 cursor-pointer transition-colors"
               style={{
                 boxShadow:
@@ -216,7 +224,7 @@ export function SiteHeader() {
                 className="w-4 h-4 text-[#525252] hidden sm:block"
                 aria-hidden="true"
               />
-              <span>EN</span>
+              <span>{locale === "bn" ? "বাংলা" : "EN"}</span>
               <ChevronDown
                 className={`w-3.5 h-3.5 text-[#525252] transition-transform duration-200 ${langOpen ? "rotate-180" : ""
                   }`}
@@ -227,39 +235,47 @@ export function SiteHeader() {
             {langOpen && (
               <div
                 role="listbox"
-                aria-label="Language options"
+                aria-label={t("Language options")}
                 className="absolute right-0 mt-2 w-[210px] rounded-[16px] bg-white border border-black/8 shadow-[0_12px_32px_-4px_rgba(10,10,10,0.08),0_4px_12px_rgba(10,10,10,0.03)] p-1.5 z-50"
               >
                 <button
                   type="button"
                   role="option"
-                  aria-selected="true"
-                  onClick={() => setLangOpen(false)}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-[10px] bg-[#edf5e5] text-[#18260d] text-[14px] font-medium border-0 cursor-pointer"
+                  aria-selected={locale === "en"}
+                  onClick={() => handleSelectLanguage("en")}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 rounded-[10px] text-[#18260d] text-[14px] font-medium border-0 cursor-pointer ${
+                    locale === "en" ? "bg-[#edf5e5]" : "bg-transparent hover:bg-[#f5f6f4]"
+                  }`}
                 >
                   <span className="flex items-center gap-2">
                     <span className="px-1.5 py-0.5 rounded-[6px] bg-[#abd37a] text-[#18260d] text-[11px] font-bold">
                       EN
                     </span>
-                    <span>English</span>
+                    <span>{t("English")}</span>
                   </span>
-                  <Check className="w-4 h-4 text-[#4f7f22]" aria-hidden="true" />
+                  {locale === "en" && (
+                    <Check className="w-4 h-4 text-[#4f7f22]" aria-hidden="true" />
+                  )}
                 </button>
 
                 <button
                   type="button"
                   role="option"
-                  aria-selected="false"
-                  onClick={handleSelectBn}
-                  className="w-full flex items-center justify-between gap-2 px-3 py-2.5 mt-0.5 rounded-[10px] hover:bg-[#f5f6f4] text-[#18260d] text-[14px] font-medium border-0 bg-transparent cursor-pointer transition-colors"
+                  aria-selected={locale === "bn"}
+                  onClick={() => handleSelectLanguage("bn")}
+                  className={`w-full flex items-center justify-between gap-2 px-3 py-2.5 mt-0.5 rounded-[10px] text-[#18260d] text-[14px] font-medium border-0 cursor-pointer transition-colors ${
+                    locale === "bn" ? "bg-[#edf5e5]" : "bg-transparent hover:bg-[#f5f6f4]"
+                  }`}
                 >
                   <span className="flex items-center gap-2">
                     <span className="px-1.5 py-0.5 rounded-[6px] bg-[#f1f3f5] text-[#525252] text-[11px] font-bold">
-                      BN
+                      বাংলা
                     </span>
                     <span>বাংলা</span>
                   </span>
-                  <span className="text-[11px] text-[#6b7066]">Soon</span>
+                  {locale === "bn" && (
+                    <Check className="w-4 h-4 text-[#4f7f22]" aria-hidden="true" />
+                  )}
                 </button>
               </div>
             )}
@@ -269,7 +285,7 @@ export function SiteHeader() {
           <button
             type="button"
             onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-label={t(mobileOpen ? "Close menu" : "Open menu")}
             aria-expanded={mobileOpen}
             className="lg:hidden h-[40px] w-[40px] sm:h-[46px] sm:w-[46px] rounded-[10px] sm:rounded-[12px] bg-[#fafafa] border border-[#e5e5e5] text-[#18260d] inline-flex items-center justify-center cursor-pointer shrink-0"
           >
@@ -307,33 +323,13 @@ export function SiteHeader() {
               type="search"
               value={searchValue}
               onChange={(e) => setSearchValue(e.target.value)}
-              placeholder="Search"
-              aria-label="Search Bangladesh National Portal"
+              placeholder={t("Search")}
+              aria-label={t("Search Bangladesh National Portal")}
               className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
             />
           </form>
         </BorderBeam>
       </div>
-
-      {/* Honest EN/BN Switch Notice Banner (only shown if user clicks BN) */}
-      {langNotice && (
-        <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pb-2">
-          <div
-            role="status"
-            className="flex items-center justify-between gap-3 px-4 py-2.5 rounded-[12px] bg-[#f6f0e4] border border-[#e8dcc2] text-[13px] text-[#5c4a2a]"
-          >
-            <span>{langNotice}</span>
-            <button
-              type="button"
-              onClick={() => setLangNotice(null)}
-              aria-label="Dismiss notice"
-              className="p-1 rounded-md hover:bg-black/5 border-0 bg-transparent cursor-pointer text-[#5c4a2a]"
-            >
-              <X className="w-3.5 h-3.5" />
-            </button>
-          </div>
-        </div>
-      )}
 
       {/* Level 2: Primary Navigation (Desktop — compact single line with More menu) */}
       <div
@@ -347,11 +343,11 @@ export function SiteHeader() {
       >
         <div className="max-w-[1600px] mx-auto px-8">
           <nav
-            aria-label="Primary navigation"
+            aria-label={t("Primary navigation")}
             className="flex items-center justify-between gap-2 xl:gap-3 min-h-[48px] py-1"
           >
               <ul className="flex items-center flex-wrap gap-0.5 list-none m-0 p-0 min-w-0">
-                {PRIMARY_DESKTOP_NAV.map((item) => {
+                {navItems.map((item) => {
                   const hasDropdown = Boolean(item.columns && item.columns.length > 0);
                   const isOpen = openMenuId === item.id;
                   const active = isNavActive(item);
@@ -387,7 +383,7 @@ export function SiteHeader() {
                       ) : item.isInternal ? (
                         <Link
                           href={item.href}
-                          aria-label={item.id === "home" ? "Home" : undefined}
+                          aria-label={item.id === "home" ? t("Home") : undefined}
                           className={`inline-flex items-center px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none no-underline transition-colors whitespace-nowrap ${active
                             ? "bg-[#edf3e7] text-[#18260d] font-semibold"
                             : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
@@ -465,7 +461,7 @@ export function SiteHeader() {
                         : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
                         }`}
                     >
-                      <span>More</span>
+                      <span>{t("More")}</span>
                       <ChevronDown
                         className={`w-3.5 h-3.5 text-[#6b7066] transition-transform duration-200 ${openMenuId === "more" ? "rotate-180 text-[#076cea]" : ""
                           }`}
@@ -517,7 +513,7 @@ export function SiteHeader() {
                   : "bg-[#f5f6f3] text-[#18260d] hover:bg-[#edf3e7]"
                   }`}
               >
-                Photo Gallery
+                {t("Photo Gallery")}
               </Link>
           </nav>
         </div>
@@ -554,8 +550,8 @@ export function SiteHeader() {
                   type="search"
                   value={searchValue}
                   onChange={(e) => setSearchValue(e.target.value)}
-                  placeholder="Search"
-                  aria-label="Search Bangladesh National Portal"
+                  placeholder={t("Search")}
+                  aria-label={t("Search Bangladesh National Portal")}
                   className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
                 />
               </form>
@@ -563,7 +559,7 @@ export function SiteHeader() {
           </div>
 
           <ul className="flex flex-col gap-1 list-none m-0 p-0">
-            {NAV_ITEMS.map((item) => {
+            {navItems.map((item) => {
               const hasDropdown = Boolean(item.columns && item.columns.length > 0);
               const expanded = mobileExpanded === item.id;
               return (
@@ -632,7 +628,7 @@ export function SiteHeader() {
                 onClick={() => setMobileOpen(false)}
                 className="beady-btn-primary w-full"
               >
-                Photo Gallery
+                {t("Photo Gallery")}
               </Link>
             </li>
           </ul>

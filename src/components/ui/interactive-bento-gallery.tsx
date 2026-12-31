@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { X } from "lucide-react";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
 export interface MediaItemType {
   id: number;
@@ -149,6 +150,7 @@ const GalleryModal = ({
   setSelectedItem,
   mediaItems,
 }: GalleryModalProps) => {
+  const { t } = useLanguage();
   const [dockPosition, setDockPosition] = useState({ x: 0, y: 0 });
 
   useEffect(() => {
@@ -207,7 +209,7 @@ const GalleryModal = ({
         {/* Close Button */}
         <motion.button
           type="button"
-          aria-label="Close gallery preview"
+          aria-label={t("Close gallery preview")}
           className="fixed top-4 right-4 sm:top-6 sm:right-6 z-50 w-10 h-10 rounded-full bg-white/15 hover:bg-white/25 text-white inline-flex items-center justify-center backdrop-blur-md border-0 cursor-pointer"
           onClick={onClose}
           whileHover={{ scale: 1.08 }}
