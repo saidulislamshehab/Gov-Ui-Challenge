@@ -278,6 +278,43 @@ export function SiteHeader() {
         </div>
       </div>
 
+      {/* Mobile Search Bar (always visible directly under navbar on mobile) */}
+      <div className="md:hidden px-4 pb-3">
+        <BorderBeam
+          size="line"
+          theme="light"
+          colorVariant="colorful"
+          duration={3.1}
+          borderRadius={20}
+        >
+          <form
+            onSubmit={handleSearch}
+            role="search"
+            className="relative flex items-center w-full h-[42px] rounded-[20px] px-[13px] gap-[10px]"
+            style={{
+              background: "#ffffff",
+              boxShadow:
+                "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
+              fontFamily: "system-ui, -apple-system, sans-serif",
+            }}
+          >
+            <Search
+              className="w-5 h-5 shrink-0 text-[#6b7066] pointer-events-none"
+              style={{ opacity: 0.7 }}
+              aria-hidden="true"
+            />
+            <input
+              type="search"
+              value={searchValue}
+              onChange={(e) => setSearchValue(e.target.value)}
+              placeholder="Search"
+              aria-label="Search Bangladesh National Portal"
+              className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
+            />
+          </form>
+        </BorderBeam>
+      </div>
+
       {/* Honest EN/BN Switch Notice Banner (only shown if user clicks BN) */}
       {langNotice && (
         <div className="max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 pb-2">

@@ -24,7 +24,7 @@ export function HeroSection() {
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="relative rounded-[28px] overflow-hidden h-[240px] sm:h-[380px] lg:h-[500px]">
+          <div className="relative -mx-4 sm:mx-0 rounded-none sm:rounded-[28px] overflow-hidden aspect-[16/9] sm:aspect-auto sm:h-[400px] lg:h-[520px] bg-white">
             {HERO_BANNERS.map((slide, idx) => {
               const isActive = idx === active;
               const media = (
@@ -32,11 +32,11 @@ export function HeroSection() {
                   <img
                     src={slide.image}
                     alt={slide.alt}
-                    className={`w-full h-full object-cover block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                      isActive ? "scale-100 group-hover:scale-[1.015]" : "scale-[1.03]"
+                    className={`w-full h-full object-contain sm:object-cover block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                      isActive ? "scale-[1.06] sm:scale-100 sm:group-hover:scale-[1.015]" : "scale-[1.08] sm:scale-[1.03]"
                     }`}
                   />
-                  <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md text-[#18260d] text-[13px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 group-hover:bg-[#abd37a]">
+                  <span className="hidden sm:inline-flex absolute right-4 bottom-4 items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md text-[#18260d] text-[13px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 group-hover:bg-[#abd37a]">
                     <span>{slide.title}</span>
                     {slide.href && (
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -74,8 +74,8 @@ export function HeroSection() {
           </div>
 
           {/* Controls Bar */}
-          <div className="mt-3.5 px-1 flex flex-wrap items-center justify-between gap-3">
-            <div className="flex flex-wrap items-center gap-1.5">
+          <div className="mt-3.5 px-1 flex flex-wrap items-center justify-center sm:justify-between gap-3">
+            <div className="hidden sm:flex flex-wrap items-center gap-1.5">
               {HERO_BANNERS.map((slide, idx) => (
                 <button
                   key={slide.id}
@@ -94,7 +94,7 @@ export function HeroSection() {
               ))}
             </div>
 
-            <div className="flex items-center gap-2 shrink-0">
+            <div className="flex items-center gap-3 shrink-0">
               <button
                 type="button"
                 onClick={() =>
@@ -121,29 +121,32 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* 2. Hairline-Divided Key Statistics Strip (directly after banner) */}
+        {/* 2. Key Statistics Strip (cleanly arranged on mobile, hairline-divided on desktop) */}
         <div
           aria-label="Portal statistics"
-          className="mt-10 sm:mt-12 border-t border-[#e1e5dc] pt-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-6 gap-x-2"
+          className="mt-8 sm:mt-12 sm:border-t sm:border-[#e1e5dc] sm:pt-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-y-6 sm:gap-x-2"
         >
-          {SITE_STATS.map((stat, idx) => (
-            <a
-              key={stat.label}
-              href={stat.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`group flex flex-col justify-start px-2 sm:px-4 lg:px-5 min-w-0 no-underline ${
-                idx > 0 ? "lg:border-l border-[#e1e5dc]" : "lg:pl-0"
-              }`}
-            >
-              <span className="font-heading text-[28px] sm:text-[34px] font-bold tracking-[-0.03em] text-[#18260d] group-hover:text-[#076cea] transition-colors leading-none">
-                {stat.count}
-              </span>
-              <span className="mt-2 text-[13px] leading-[1.35] text-[#525252] group-hover:text-[#0a0a0a] transition-colors">
-                {stat.label}
-              </span>
-            </a>
-          ))}
+          {SITE_STATS.map((stat, idx) => {
+            const isLastOdd = idx === SITE_STATS.length - 1;
+            return (
+              <a
+                key={stat.label}
+                href={stat.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`group flex flex-col items-center sm:items-start justify-center sm:justify-start text-center sm:text-left px-3 py-4 sm:py-0 sm:px-4 lg:px-5 rounded-[20px] sm:rounded-none bg-[#f5f6f3] sm:bg-transparent min-w-0 no-underline ${
+                  isLastOdd ? "col-span-2 sm:col-span-1" : ""
+                } ${idx > 0 ? "lg:border-l border-[#e1e5dc]" : "lg:pl-0"}`}
+              >
+                <span className="font-heading text-[26px] sm:text-[34px] font-bold tracking-[-0.03em] text-[#18260d] group-hover:text-[#2e4a17] transition-colors leading-none">
+                  {stat.count}
+                </span>
+                <span className="mt-1.5 sm:mt-2 text-[12.5px] sm:text-[13px] leading-[1.35] text-[#525252] group-hover:text-[#0a0a0a] transition-colors">
+                  {stat.label}
+                </span>
+              </a>
+            );
+          })}
         </div>
 
         {/* 3. Primary Action Buttons */}
