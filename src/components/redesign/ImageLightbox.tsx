@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import type { GalleryPhoto } from "@/data/portal-en-data";
@@ -122,6 +123,16 @@ export function ImageLightbox({
         className="relative max-w-[1160px] w-full mx-auto flex-1 flex items-center justify-center my-4 min-h-0"
         onClick={(e) => e.stopPropagation()}
       >
+        <div className="relative h-full w-[calc(100%-6rem)] sm:w-[calc(100%-8rem)]">
+          <Image
+            fill
+            src={photo.src}
+            alt={content(photo.alt)}
+            sizes="(max-width: 768px) calc(100vw - 6rem), (max-width: 1200px) calc(100vw - 8rem), 1160px"
+            className="rounded-[20px] object-contain shadow-2xl bg-black/20"
+          />
+        </div>
+
         {hasMultiple && (
           <button
             type="button"
@@ -134,12 +145,6 @@ export function ImageLightbox({
             <ChevronLeft className="w-5 h-5" />
           </button>
         )}
-
-        <img
-          src={photo.src}
-          alt={content(photo.alt)}
-          className="max-h-full max-w-[calc(100%-6rem)] sm:max-w-[calc(100%-8rem)] rounded-[20px] object-contain shadow-2xl bg-black/20"
-        />
 
         {hasMultiple && (
           <button
@@ -168,15 +173,17 @@ export function ImageLightbox({
                 index: number(idx + 1),
                 title: content(thumb.alt),
               })}
-              className={`w-16 h-12 rounded-[10px] overflow-hidden border-2 shrink-0 cursor-pointer p-0 transition-all ${
+              className={`relative w-16 h-12 rounded-[10px] overflow-hidden border-2 shrink-0 cursor-pointer p-0 transition-all ${
                 idx === currentIndex
                   ? "border-[#abd37a] opacity-100 scale-105"
                   : "border-transparent opacity-55 hover:opacity-90"
               }`}
             >
-              <img
+              <Image
+                fill
                 src={thumb.src}
                 alt=""
+                sizes="64px"
                 className="w-full h-full object-cover block"
               />
             </button>

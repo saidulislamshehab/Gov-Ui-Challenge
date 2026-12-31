@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useState } from "react";
 import {
   ArrowDown,
@@ -324,9 +325,11 @@ export function NationalPortalsAndLinks() {
                     }`}
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <img
+                      <Image
                         src={link.icon}
                         alt=""
+                        width={28}
+                        height={28}
                         className="w-7 h-7 object-contain shrink-0 transition-transform duration-300 group-hover:scale-110"
                       />
                       <span className="min-w-0 flex-1 whitespace-normal break-words font-heading text-[14px] font-semibold tracking-[-0.015em] text-[#18260d] leading-[1.35]">

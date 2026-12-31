@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -172,9 +173,11 @@ export function SiteHeader() {
           href="/"
           className="flex min-h-11 items-center gap-2.5 sm:gap-3 no-underline min-w-0 flex-1 md:flex-none group focus-visible:rounded-xl"
         >
-          <img
+          <Image
             src="/images/site/logo.png"
             alt={content("Government emblem of Bangladesh")}
+            width={40}
+            height={40}
             className="w-9 h-9 sm:w-10 sm:h-10 object-contain shrink-0"
           />
           <span className="min-w-0 font-heading text-[13px] sm:text-[19px] font-bold tracking-normal sm:tracking-[-0.03em] text-[#18260d] leading-tight sm:leading-[1.15] whitespace-normal sm:whitespace-nowrap group-hover:text-[#076cea] transition-colors">

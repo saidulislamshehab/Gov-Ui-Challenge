@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, PlayCircle, X } from "lucide-react";
@@ -106,9 +107,11 @@ export function HomePhotoGallery() {
                 onClick={() => setVideoId(video.id)}
                 className="group relative rounded-[24px] overflow-hidden bg-black aspect-video border-0 p-0 cursor-pointer"
               >
-                <img
+                <Image
+                  fill
                   src={video.thumbnail}
                   alt={content(video.title)}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 440px"
                   className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/35 transition-colors">

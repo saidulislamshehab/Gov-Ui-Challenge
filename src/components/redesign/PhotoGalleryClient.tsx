@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { BorderBeam } from "@/components/ui/border-beam-search";
 import { useSearchParams } from "next/navigation";
@@ -357,7 +358,7 @@ export function PhotoGalleryClient() {
             </div>
           ) : view === "albums" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-              {paginatedAlbums.map((album) => (
+              {paginatedAlbums.map((album, index) => (
                 <article key={album.id} className="group flex flex-col gap-3">
                   <button
                     type="button"
@@ -369,9 +370,12 @@ export function PhotoGalleryClient() {
                     })}
                   >
                     <div className="relative rounded-[28px] overflow-hidden aspect-[4/3]">
-                      <img
+                      <Image
+                        fill
                         src={album.cover}
                         alt={content(album.title)}
+                        sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1320px) 50vw, 640px"
+                        loading={index === 0 ? "eager" : "lazy"}
                         className="w-full h-full object-cover block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                       />
                       <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/85 backdrop-blur-md text-[#18260d] text-[12px] font-semibold">
@@ -430,10 +434,13 @@ export function PhotoGalleryClient() {
                     title: content(photo.alt),
                   })}
                 >
-                  <div className="rounded-[28px] overflow-hidden aspect-[4/3]">
-                    <img
+                  <div className="relative rounded-[28px] overflow-hidden aspect-[4/3]">
+                    <Image
+                      fill
                       src={photo.src}
                       alt={content(photo.alt)}
+                      sizes="(max-width: 639px) calc(100vw - 2rem), (max-width: 1320px) 50vw, 640px"
+                      loading={idx === 0 ? "eager" : "lazy"}
                       className="w-full h-full object-cover block transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
                     />
                   </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useEffect, useState } from "react";
 import { useReducedMotion } from "motion/react";
 import {
@@ -34,7 +35,7 @@ export function HeroSection() {
   }, [active, focusPaused, paused, prefersReducedMotion, userPaused]);
 
   return (
-    <section className="w-full bg-white pt-6 sm:pt-8 pb-12 sm:pb-16">
+    <section className="w-full bg-white pt-5 sm:pt-6 pb-12 sm:pb-16">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         <div
           onKeyDown={(event) => {
@@ -53,21 +54,25 @@ export function HeroSection() {
             }
           }}
         >
-          <div className="relative -mx-4 sm:mx-0 rounded-none sm:rounded-[28px] overflow-hidden aspect-[4/3] sm:aspect-auto sm:h-[400px] lg:h-[500px] bg-white">
+          <div className="relative -mx-4 sm:mx-0 rounded-none sm:rounded-[28px] overflow-hidden aspect-[14/5] bg-[#edf3e7] ring-1 ring-inset ring-[#18260d]/[0.06] sm:shadow-[0_12px_32px_rgba(24,38,13,0.08)]">
             {HERO_BANNERS.map((slide, idx) => {
               const isActive = idx === active;
               const media = (
-                <div className="w-full h-full flex items-center justify-center">
-                  <img
+                <div className="relative w-full h-full flex items-center justify-center">
+                  <Image
+                    fill
                     src={slide.image}
                     alt={content(slide.alt)}
-                    className={`w-full h-full object-cover object-center block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    sizes="(max-width: 1320px) 100vw, 1320px"
+                    loading={isActive ? "eager" : "lazy"}
+                    fetchPriority={isActive ? "high" : "auto"}
+                    className={`w-full h-full object-contain object-center block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isActive
                         ? "sm:scale-100 sm:group-hover:scale-[1.015]"
                         : "sm:scale-[1.03]"
                     }`}
                   />
-                  <span className="hidden sm:inline-flex absolute right-4 bottom-4 items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md text-[#18260d] text-[13px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 group-hover:bg-[#abd37a]">
+                  <span className="hidden sm:inline-flex absolute right-4 bottom-4 z-20 items-center gap-1.5 px-4 py-2 rounded-full bg-white/90 backdrop-blur-md text-[#18260d] text-[13px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 group-hover:bg-[#abd37a]">
                     <span>{content(slide.title)}</span>
                     {slide.href && (
                       <ExternalLink
@@ -111,7 +116,7 @@ export function HeroSection() {
               type="button"
               onClick={goPrev}
               aria-label={t("Previous highlight")}
-              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-black/10 text-[#18260d] shadow-[0_4px_14px_rgba(0,0,0,0.14)] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
+              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 hidden sm:inline-flex w-11 h-11 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-black/10 text-[#18260d] shadow-[0_4px_14px_rgba(0,0,0,0.14)] items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
             >
               <ChevronLeft className="w-5 h-5" aria-hidden="true" />
             </button>
@@ -119,13 +124,35 @@ export function HeroSection() {
               type="button"
               onClick={goNext}
               aria-label={t("Next highlight")}
-              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-black/10 text-[#18260d] shadow-[0_4px_14px_rgba(0,0,0,0.14)] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
+              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 hidden sm:inline-flex w-11 h-11 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-black/10 text-[#18260d] shadow-[0_4px_14px_rgba(0,0,0,0.14)] items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
             >
               <ChevronRight className="w-5 h-5" aria-hidden="true" />
             </button>
           </div>
 
           <div className="mt-3.5 px-1 flex flex-wrap items-center justify-center sm:justify-between gap-3">
+            <div className="flex min-w-0 items-center gap-2 sm:hidden">
+              <button
+                type="button"
+                onClick={goPrev}
+                aria-label={t("Previous highlight")}
+                className="w-11 h-11 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-colors active:scale-95"
+              >
+                <ChevronLeft className="w-5 h-5" aria-hidden="true" />
+              </button>
+              <span className="max-w-[100px] text-center text-[12px] font-semibold leading-[1.3] text-[#18260d]">
+                {content(HERO_BANNERS[active].title)}
+              </span>
+              <button
+                type="button"
+                onClick={goNext}
+                aria-label={t("Next highlight")}
+                className="w-11 h-11 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-colors active:scale-95"
+              >
+                <ChevronRight className="w-5 h-5" aria-hidden="true" />
+              </button>
+            </div>
+
             <div className="hidden sm:flex flex-wrap items-center gap-1.5">
               {HERO_BANNERS.map((slide, idx) => (
                 <button

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { Calendar } from "lucide-react";
 import { useLanguage } from "@/components/redesign/LanguageProvider";
@@ -14,26 +15,36 @@ export function SiteFooter() {
           aria-hidden="true"
           className="w-full h-[64px] sm:h-[96px] md:h-[116px] flex items-end justify-between gap-2 border-b-[3px] border-[#107c10] mb-10 sm:mb-12 overflow-hidden select-none pointer-events-none"
         >
-          <img
-            src="/images/site/left-footer.png"
-            alt={t("Decorative Left")}
-            className="h-full max-w-[48%] w-auto object-contain object-bottom block"
-          />
-          <img
-            src="/images/site/right-footer.png"
-            alt={t("Decorative Right")}
-            className="h-full max-w-[48%] w-auto object-contain object-bottom block"
-            style={{ transform: "scaleX(-1)" }}
-          />
+          <div className="relative h-full w-[48%] shrink-0">
+            <Image
+              fill
+              src="/images/site/left-footer.png"
+              alt={t("Decorative Left")}
+              sizes="(max-width: 768px) 48vw, 640px"
+              className="object-contain object-bottom"
+            />
+          </div>
+          <div className="relative h-full w-[48%] shrink-0">
+            <Image
+              fill
+              src="/images/site/right-footer.png"
+              alt={t("Decorative Right")}
+              sizes="(max-width: 768px) 48vw, 640px"
+              className="object-contain object-bottom"
+              style={{ transform: "scaleX(-1)" }}
+            />
+          </div>
         </div>
 
         {/* Top Row: Brand Identity + Date Pill */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 mb-12">
           <div className="flex items-center gap-3.5">
             <div className="w-12 h-12 rounded-[14px] bg-[#edf3e7] border border-[#ddebc8] flex items-center justify-center shrink-0">
-              <img
+              <Image
                 src="/images/site/logo.png"
                 alt={t("Government emblem of Bangladesh")}
+                width={36}
+                height={36}
                 className="w-9 h-9 object-contain"
               />
             </div>
@@ -263,9 +274,12 @@ export function SiteFooter() {
             <span className="text-[13px] text-[#525252]">
               {portalMeta.planningCredit}
             </span>
-            <img
+            <Image
               src="/images/site/a2iset.png"
               alt={t("a2i, Cabinet Division, ICT Division, and UNDP")}
+              width={6189}
+              height={1330}
+              sizes="167px"
               className="h-9 max-w-full w-auto object-contain"
             />
           </div>

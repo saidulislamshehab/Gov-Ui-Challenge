@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import { useMemo, useState } from "react";
 import { BorderBeam } from "@/components/ui/border-beam-search";
 import { ArrowDown, ArrowUp, ArrowUpRight, Building2, Search } from "lucide-react";
@@ -191,9 +192,11 @@ export function GovernmentServices() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="w-14 h-14 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
                     {item.icon && (
-                      <img
+                      <Image
                         src={item.icon}
                         alt=""
+                        width={56}
+                        height={56}
                         className="w-full h-full object-contain"
                       />
                     )}
