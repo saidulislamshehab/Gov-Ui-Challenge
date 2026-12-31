@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import type { GalleryPhoto } from "@/data/portal-en-data";
 
@@ -23,6 +23,7 @@ export function ImageLightbox({
 }: ImageLightboxProps) {
   const photo = photos[currentIndex];
   const hasMultiple = photos.length > 1;
+  const touchStartXRef = useRef<number | null>(null);
 
   useEffect(() => {
     const prevOverflow = document.body.style.overflow;
@@ -52,8 +53,24 @@ export function ImageLightbox({
       role="dialog"
       aria-modal="true"
       aria-label={`${photo.albumTitle} photo viewer`}
-      className="fixed inset-0 z-[100] bg-[#071d38]/92 backdrop-blur-sm flex flex-col justify-between p-4 sm:p-6"
+      className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6"
       onClick={onClose}
+      onTouchStart={(e) => {
+        touchStartXRef.current = e.touches[0]?.clientX ?? null;
+      }}
+      onTouchEnd={(e) => {
+        if (!hasMultiple || touchStartXRef.current === null) return;
+        const endX = e.changedTouches[0]?.clientX ?? touchStartXRef.current;
+        const diff = endX - touchStartXRef.current;
+        if (Math.abs(diff) > 50) {
+          onChangeIndex(
+            diff < 0
+              ? (currentIndex + 1) % photos.length
+              : (currentIndex - 1 + photos.length) % photos.length
+          );
+        }
+        touchStartXRef.current = null;
+      }}
     >
       {/* Top Bar */}
       <div
@@ -86,7 +103,7 @@ export function ImageLightbox({
             type="button"
             onClick={onClose}
             aria-label="Close photo viewer"
-            className="w-10 h-10 rounded-[12px] bg-white/15 hover:bg-white/25 text-white border-0 inline-flex items-center justify-center cursor-pointer transition-colors"
+            className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white border-0 inline-flex items-center justify-center cursor-pointer transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -105,7 +122,7 @@ export function ImageLightbox({
               onChangeIndex((currentIndex - 1 + photos.length) % photos.length)
             }
             aria-label="Previous photo"
-            className="absolute left-0 sm:left-2 z-10 w-11 h-11 rounded-[12px] bg-white/15 hover:bg-[#abd37a] hover:text-[#18260d] text-white border border-white/20 inline-flex items-center justify-center cursor-pointer transition-colors"
+            className="absolute left-1 sm:left-2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-[#abd37a] hover:text-[#18260d] text-white border-0 inline-flex items-center justify-center cursor-pointer transition-colors backdrop-blur-sm"
           >
             <ChevronLeft className="w-5 h-5" />
           </button>
@@ -114,7 +131,7 @@ export function ImageLightbox({
         <img
           src={photo.src}
           alt={photo.alt}
-          className="max-h-full max-w-[calc(100%-3rem)] sm:max-w-[calc(100%-8rem)] rounded-[16px] object-contain shadow-2xl bg-black/20"
+          className="max-h-full max-w-[calc(100%-6rem)] sm:max-w-[calc(100%-8rem)] rounded-[20px] object-contain shadow-2xl bg-black/20"
         />
 
         {hasMultiple && (
@@ -122,7 +139,7 @@ export function ImageLightbox({
             type="button"
             onClick={() => onChangeIndex((currentIndex + 1) % photos.length)}
             aria-label="Next photo"
-            className="absolute right-0 sm:right-2 z-10 w-11 h-11 rounded-[12px] bg-white/15 hover:bg-[#abd37a] hover:text-[#18260d] text-white border border-white/20 inline-flex items-center justify-center cursor-pointer transition-colors"
+            className="absolute right-1 sm:right-2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-[#abd37a] hover:text-[#18260d] text-white border-0 inline-flex items-center justify-center cursor-pointer transition-colors backdrop-blur-sm"
           >
             <ChevronRight className="w-5 h-5" />
           </button>

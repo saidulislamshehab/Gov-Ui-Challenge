@@ -9,17 +9,17 @@ export function SiteFooter() {
         {/* Official Bangladesh Heritage Footer Illustration Strip */}
         <div
           aria-hidden="true"
-          className="w-full h-[88px] sm:h-[116px] flex items-end justify-between border-b-[3px] border-[#107c10] mb-12 overflow-hidden select-none pointer-events-none"
+          className="w-full h-[64px] sm:h-[96px] md:h-[116px] flex items-end justify-between gap-2 border-b-[3px] border-[#107c10] mb-10 sm:mb-12 overflow-hidden select-none pointer-events-none"
         >
           <img
             src="/images/site/left-footer.png"
             alt="Decorative Left"
-            className="h-[84px] sm:h-[112px] w-auto object-contain block"
+            className="h-full max-w-[48%] w-auto object-contain object-bottom block"
           />
           <img
             src="/images/site/right-footer.png"
             alt="Decorative Right"
-            className="h-[84px] sm:h-[112px] w-auto object-contain block"
+            className="h-full max-w-[48%] w-auto object-contain object-bottom block"
             style={{ transform: "scaleX(-1)" }}
           />
         </div>
@@ -59,7 +59,7 @@ export function SiteFooter() {
             <h3 className="font-heading text-[19px] font-bold tracking-[-0.02em] text-[#18260d] m-0 mb-4">
               Citizen Services
             </h3>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[14px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-[14px]">
               <a
                 href="https://bangladesh.gov.bd/views/all-eservices-in-bangladesh"
                 target="_blank"
@@ -116,7 +116,7 @@ export function SiteFooter() {
             <h3 className="font-heading text-[19px] font-bold tracking-[-0.02em] text-[#18260d] m-0 mb-4">
               Government & Offices
             </h3>
-            <div className="grid grid-cols-2 gap-x-4 gap-y-2.5 text-[14px]">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2.5 text-[14px]">
               <a
                 href="https://bangabhaban.gov.bd"
                 target="_blank"
@@ -256,14 +256,14 @@ export function SiteFooter() {
             <p className="m-0">{PORTAL_META.lastUpdated}</p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="text-[13px] text-[#525252]">
               {PORTAL_META.planningCredit}
             </span>
             <img
               src="/images/site/a2iset.png"
               alt="a2i, Cabinet Division, ICT Division, and UNDP"
-              className="h-9 w-auto object-contain"
+              className="h-9 max-w-full w-auto object-contain"
             />
           </div>
         </div>

@@ -36,7 +36,7 @@ export function HeroSection() {
                       isActive ? "scale-100 group-hover:scale-[1.015]" : "scale-[1.03]"
                     }`}
                   />
-                  <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md text-[#18260d] text-[13px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] border border-white/80 transition-all duration-300 group-hover:bg-[#abd37a] group-hover:border-[#abd37a]">
+                  <span className="absolute right-4 bottom-4 inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md text-[#18260d] text-[13px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 group-hover:bg-[#abd37a]">
                     <span>{slide.title}</span>
                     {slide.href && (
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
@@ -83,10 +83,10 @@ export function HeroSection() {
                   onClick={() => setActive(idx)}
                   aria-label={`View highlight: ${slide.title}`}
                   aria-current={idx === active ? "true" : undefined}
-                  className={`h-8 px-3.5 rounded-full text-[12.5px] font-medium border cursor-pointer transition-all duration-300 ease-out active:scale-[0.97] ${
+                  className={`h-8 px-3.5 rounded-full text-[12.5px] font-medium border-0 cursor-pointer transition-all duration-300 ease-out active:scale-[0.97] ${
                     idx === active
-                      ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
-                      : "bg-white/90 text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d] hover:border-[#ddebc8]"
+                      ? "bg-[#18260d] text-white shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
+                      : "bg-[#f5f6f3] text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
                   }`}
                 >
                   {slide.title}
@@ -103,7 +103,7 @@ export function HeroSection() {
                   )
                 }
                 aria-label="Previous highlight"
-                className="w-10 h-10 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.08] text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95 shadow-[0_1px_4px_rgba(0,0,0,0.04)]"
+                className="w-10 h-10 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
               >
                 <ChevronLeft className="w-4 h-4" />
               </button>
@@ -113,7 +113,7 @@ export function HeroSection() {
                   setActive((prev) => (prev + 1) % HERO_BANNERS.length)
                 }
                 aria-label="Next highlight"
-                className="w-10 h-10 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.08] text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95 shadow-[0_1px_4px_rgba(0,0,0,0.04)]"
+                className="w-10 h-10 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
               >
                 <ChevronRight className="w-4 h-4" />
               </button>
@@ -124,7 +124,7 @@ export function HeroSection() {
         {/* 2. Hairline-Divided Key Statistics Strip (directly after banner) */}
         <div
           aria-label="Portal statistics"
-          className="mt-10 sm:mt-12 border-t border-[#e1e5dc] pt-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-6"
+          className="mt-10 sm:mt-12 border-t border-[#e1e5dc] pt-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-y-6 gap-x-2"
         >
           {SITE_STATS.map((stat, idx) => (
             <a
@@ -132,7 +132,7 @@ export function HeroSection() {
               href={stat.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={`group flex flex-col justify-start px-4 lg:px-5 no-underline ${
+              className={`group flex flex-col justify-start px-2 sm:px-4 lg:px-5 min-w-0 no-underline ${
                 idx > 0 ? "lg:border-l border-[#e1e5dc]" : "lg:pl-0"
               }`}
             >

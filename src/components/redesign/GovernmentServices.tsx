@@ -81,10 +81,10 @@ export function GovernmentServices() {
                     setActiveTab(tab.id);
                     setExpanded(false);
                   }}
-                  className={`h-10 px-4 rounded-full text-[13.5px] font-medium border cursor-pointer transition-all duration-250 ease-out active:scale-[0.97] ${
+                  className={`h-10 px-4 rounded-full text-[13.5px] font-medium border-0 cursor-pointer transition-all duration-250 ease-out active:scale-[0.97] ${
                     active
-                      ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_4px_14px_-2px_rgba(24,38,13,0.22)]"
-                      : "bg-white text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d] hover:border-[#ddebc8]"
+                      ? "bg-[#18260d] text-white shadow-[0_4px_14px_-2px_rgba(24,38,13,0.22)]"
+                      : "bg-white text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
                   }`}
                 >
                   {tab.label}
@@ -138,7 +138,7 @@ export function GovernmentServices() {
 
         {/* Grid */}
         {visible.length === 0 ? (
-          <div className="rounded-[28px] bg-white border border-black/[0.06] p-12 text-center shadow-[0_2px_12px_rgba(24,38,13,0.03)]">
+          <div className="rounded-[28px] bg-white p-12 text-center shadow-[0_2px_12px_rgba(24,38,13,0.03)]">
             <p className="text-[15px] text-[#525252] m-0">
               No services match &ldquo;{filterQuery}&rdquo; in {currentTab.label}.
             </p>
@@ -151,7 +151,7 @@ export function GovernmentServices() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex items-center justify-between gap-3 px-5 py-4 rounded-[24px] bg-white border border-black/[0.06] shadow-[0_2px_10px_rgba(24,38,13,0.025)] hover:border-[#abd37a] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
+                className="group flex items-center justify-between gap-3 px-5 py-4 rounded-[24px] bg-white shadow-[0_2px_10px_rgba(24,38,13,0.025)] hover:-translate-y-0.5 hover:shadow-[0_14px_30px_-14px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
               >
                 <span className="flex items-center gap-3.5 min-w-0">
                   <Building2
@@ -177,7 +177,7 @@ export function GovernmentServices() {
                 href={item.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="group flex flex-col justify-between gap-5 p-6 rounded-[28px] bg-white border border-black/[0.06] shadow-[0_2px_10px_rgba(24,38,13,0.025)] hover:border-[#abd37a] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-14px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
+                className="group flex flex-col justify-between gap-5 p-6 rounded-[28px] bg-white shadow-[0_2px_10px_rgba(24,38,13,0.025)] hover:-translate-y-0.5 hover:shadow-[0_16px_36px_-14px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div className="w-14 h-14 flex items-center justify-center shrink-0 transition-transform duration-300 group-hover:scale-105">
@@ -209,7 +209,7 @@ export function GovernmentServices() {
             <button
               type="button"
               onClick={() => setExpanded((prev) => !prev)}
-              className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.1] hover:border-[#ddebc8] text-[#18260d] text-[14.5px] font-medium shadow-[0_2px_10px_rgba(24,38,13,0.04)] cursor-pointer transition-all duration-250 ease-out active:scale-[0.97]"
+              className="inline-flex items-center justify-center gap-2 h-11 px-6 rounded-full bg-white hover:bg-[#edf3e7] border-0 text-[#18260d] text-[14.5px] font-medium shadow-[0_2px_10px_rgba(24,38,13,0.04)] cursor-pointer transition-all duration-250 ease-out active:scale-[0.97]"
             >
               {expanded ? (
                 <>

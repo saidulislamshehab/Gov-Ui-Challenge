@@ -230,9 +230,9 @@ const GalleryModal = ({
             y: prev.y + info.offset.y,
           }));
         }}
-        className="fixed z-[60] left-1/2 bottom-5 -translate-x-1/2 touch-none"
+        className="fixed z-[60] left-1/2 bottom-4 sm:bottom-5 -translate-x-1/2 touch-none max-w-[calc(100vw-2rem)]"
       >
-        <div className="relative rounded-full bg-white/15 backdrop-blur-xl shadow-2xl cursor-grab active:cursor-grabbing px-3 py-2">
+        <div className="relative rounded-full bg-white/15 backdrop-blur-xl shadow-2xl cursor-grab active:cursor-grabbing px-3 py-2 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
           <div className="flex items-center -space-x-2">
             {mediaItems.map((item, index) => (
               <motion.div

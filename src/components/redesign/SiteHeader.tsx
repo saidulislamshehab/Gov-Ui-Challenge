@@ -47,6 +47,18 @@ export function SiteHeader() {
   }, []);
 
   useEffect(() => {
+    const prev = document.body.style.overflow;
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = prev;
+    };
+  }, [mobileOpen]);
+
+  useEffect(() => {
     const onScroll = () => {
       const currentY = window.scrollY;
       setScrolled(currentY > 12);
@@ -129,9 +141,8 @@ export function SiteHeader() {
       {/* Level 1: Identity (Left) + Rounded Search & Language Dropdown (Right) */}
       <div
         ref={upperRef}
-        className={`max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4 min-w-0 transition-opacity duration-250 ease-out ${
-          shouldHideUpper ? "lg:opacity-0 lg:pointer-events-none" : "opacity-100"
-        }`}
+        className={`max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-8 py-3 flex items-center justify-between gap-2 sm:gap-4 min-w-0 transition-opacity duration-250 ease-out ${shouldHideUpper ? "lg:opacity-0 lg:pointer-events-none" : "opacity-100"
+          }`}
       >
         {/* Government Identity */}
         <Link
@@ -290,188 +301,187 @@ export function SiteHeader() {
       {/* Level 2: Primary Navigation (Desktop — compact single line with More menu) */}
       <div
         ref={navRef}
-        className={`hidden lg:block transition-[border-color,background-color] duration-300 ${
-          scrolled
+        className={`hidden lg:block transition-[border-color,background-color] duration-300 ${scrolled
             ? shouldHideUpper
               ? "bg-transparent border-t border-transparent"
               : "bg-transparent border-t border-black/[0.06]"
             : "bg-white border-t border-[#eceee8]"
-        }`}
+          }`}
       >
         <div className="max-w-[1600px] mx-auto px-8">
           <nav
             aria-label="Primary navigation"
-            className="flex items-center justify-between gap-3 h-[48px]"
+            className="flex items-center justify-between gap-2 xl:gap-3 min-h-[48px] py-1"
           >
-            <ul className="flex items-center gap-0.5 list-none m-0 p-0 min-w-0">
-              {PRIMARY_DESKTOP_NAV.map((item) => {
-                const hasDropdown = Boolean(item.columns && item.columns.length > 0);
-                const isOpen = openMenuId === item.id;
-                const active = isNavActive(item);
+              <ul className="flex items-center flex-wrap gap-0.5 list-none m-0 p-0 min-w-0">
+                {PRIMARY_DESKTOP_NAV.map((item) => {
+                  const hasDropdown = Boolean(item.columns && item.columns.length > 0);
+                  const isOpen = openMenuId === item.id;
+                  const active = isNavActive(item);
 
-                return (
-                  <li
-                    key={item.id}
-                    className="relative"
-                    onMouseEnter={() => hasDropdown && setOpenMenuId(item.id)}
-                    onMouseLeave={() => hasDropdown && setOpenMenuId(null)}
-                  >
-                    {hasDropdown ? (
-                      <button
-                        type="button"
-                        onClick={() =>
-                          setOpenMenuId((prev) =>
-                            prev === item.id ? null : item.id
-                          )
-                        }
-                        aria-expanded={isOpen}
-                        className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none border-0 bg-transparent cursor-pointer transition-colors whitespace-nowrap ${isOpen
-                          ? "text-[#076cea] bg-[#f5f6f3]"
-                          : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
-                          }`}
-                      >
-                        <span>{item.label}</span>
-                        <ChevronDown
-                          className={`w-3.5 h-3.5 text-[#6b7066] transition-transform duration-200 ${isOpen ? "rotate-180 text-[#076cea]" : ""
+                  return (
+                    <li
+                      key={item.id}
+                      className="relative"
+                      onMouseEnter={() => hasDropdown && setOpenMenuId(item.id)}
+                      onMouseLeave={() => hasDropdown && setOpenMenuId(null)}
+                    >
+                      {hasDropdown ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setOpenMenuId((prev) =>
+                              prev === item.id ? null : item.id
+                            )
+                          }
+                          aria-expanded={isOpen}
+                          className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none border-0 bg-transparent cursor-pointer transition-colors whitespace-nowrap ${isOpen
+                            ? "text-[#076cea] bg-[#f5f6f3]"
+                            : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
                             }`}
-                          aria-hidden="true"
-                        />
-                      </button>
-                    ) : item.isInternal ? (
-                      <Link
-                        href={item.href}
-                        aria-label={item.id === "home" ? "Home" : undefined}
-                        className={`inline-flex items-center px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none no-underline transition-colors whitespace-nowrap ${active
-                          ? "bg-[#edf3e7] text-[#18260d] font-semibold"
-                          : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
-                          }`}
-                      >
-                        {item.id === "home" ? (
-                          <Home className="w-4 h-4" aria-hidden="true" />
-                        ) : (
-                          item.label
-                        )}
-                      </Link>
-                    ) : (
-                      <a
-                        href={item.href}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3] no-underline transition-colors whitespace-nowrap"
-                      >
-                        {item.label}
-                      </a>
-                    )}
+                        >
+                          <span>{item.label}</span>
+                          <ChevronDown
+                            className={`w-3.5 h-3.5 text-[#6b7066] transition-transform duration-200 ${isOpen ? "rotate-180 text-[#076cea]" : ""
+                              }`}
+                            aria-hidden="true"
+                          />
+                        </button>
+                      ) : item.isInternal ? (
+                        <Link
+                          href={item.href}
+                          aria-label={item.id === "home" ? "Home" : undefined}
+                          className={`inline-flex items-center px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none no-underline transition-colors whitespace-nowrap ${active
+                            ? "bg-[#edf3e7] text-[#18260d] font-semibold"
+                            : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
+                            }`}
+                        >
+                          {item.id === "home" ? (
+                            <Home className="w-4 h-4" aria-hidden="true" />
+                          ) : (
+                            item.label
+                          )}
+                        </Link>
+                      ) : (
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3] no-underline transition-colors whitespace-nowrap"
+                        >
+                          {item.label}
+                        </a>
+                      )}
 
-                    {/* Dropdown Panel */}
-                    {hasDropdown && isOpen && item.columns && (
-                      <div
-                        className="absolute left-0 top-full pt-2 z-50"
-                        style={{
-                          minWidth: item.columns.length > 1 ? "480px" : "220px",
-                        }}
-                      >
+                      {/* Dropdown Panel */}
+                      {hasDropdown && isOpen && item.columns && (
                         <div
-                          className="rounded-[16px] bg-white border border-black/8 shadow-[0_12px_32px_-4px_rgba(10,10,10,0.08),0_4px_12px_rgba(10,10,10,0.03)] p-3 grid gap-3"
+                          className="absolute left-0 top-full pt-2 z-50"
                           style={{
-                            gridTemplateColumns:
-                              item.columns.length > 1 ? "1fr 1fr" : "1fr",
+                            minWidth: item.columns.length > 1 ? "480px" : "220px",
                           }}
                         >
-                          {item.columns.map((col, colIdx) => (
-                            <div key={colIdx} className="flex flex-col gap-0.5">
-                              {col.map((sub) => (
-                                <a
-                                  key={sub.label}
-                                  href={sub.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="px-3 py-2 rounded-[10px] text-[13.5px] font-medium text-[#18260d] hover:bg-[#edf3e7] no-underline transition-colors leading-[1.35]"
-                                >
-                                  {sub.label}
-                                </a>
-                              ))}
+                          <div
+                            className="rounded-[16px] bg-white border border-black/8 shadow-[0_12px_32px_-4px_rgba(10,10,10,0.08),0_4px_12px_rgba(10,10,10,0.03)] p-3 grid gap-3"
+                            style={{
+                              gridTemplateColumns:
+                                item.columns.length > 1 ? "1fr 1fr" : "1fr",
+                            }}
+                          >
+                            {item.columns.map((col, colIdx) => (
+                              <div key={colIdx} className="flex flex-col gap-0.5">
+                                {col.map((sub) => (
+                                  <a
+                                    key={sub.label}
+                                    href={sub.href}
+                                    target="_blank"
+                                    rel="noopener noreferrer"
+                                    className="px-3 py-2 rounded-[10px] text-[13.5px] font-medium text-[#18260d] hover:bg-[#edf3e7] no-underline transition-colors leading-[1.35]"
+                                  >
+                                    {sub.label}
+                                  </a>
+                                ))}
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      )}
+                    </li>
+                  );
+                })}
+
+                {/* More Dropdown for remaining official links */}
+                {OVERFLOW_DESKTOP_NAV.length > 0 && (
+                  <li
+                    className="relative"
+                    onMouseEnter={() => setOpenMenuId("more")}
+                    onMouseLeave={() => setOpenMenuId(null)}
+                  >
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setOpenMenuId((prev) => (prev === "more" ? null : "more"))
+                      }
+                      aria-expanded={openMenuId === "more"}
+                      className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none border-0 bg-transparent cursor-pointer transition-colors whitespace-nowrap ${openMenuId === "more"
+                        ? "text-[#076cea] bg-[#f5f6f3]"
+                        : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
+                        }`}
+                    >
+                      <span>More</span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 text-[#6b7066] transition-transform duration-200 ${openMenuId === "more" ? "rotate-180 text-[#076cea]" : ""
+                          }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    {openMenuId === "more" && (
+                      <div className="absolute left-0 top-full pt-2 z-50 min-w-[270px]">
+                        <div className="rounded-[16px] bg-white border border-black/8 shadow-[0_12px_32px_-4px_rgba(10,10,10,0.08),0_4px_12px_rgba(10,10,10,0.03)] p-2 flex flex-col gap-0.5">
+                          {OVERFLOW_DESKTOP_NAV.map((moreItem) => (
+                            <div key={moreItem.id} className="flex flex-col">
+                              <a
+                                href={moreItem.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="px-3 py-2 rounded-[10px] text-[13.5px] font-medium text-[#18260d] hover:bg-[#edf3e7] no-underline transition-colors"
+                              >
+                                {moreItem.label}
+                              </a>
+                              {moreItem.columns && (
+                                <div className="pl-3 flex flex-col gap-0.5">
+                                  {moreItem.columns.flat().map((sub) => (
+                                    <a
+                                      key={sub.label}
+                                      href={sub.href}
+                                      target="_blank"
+                                      rel="noopener noreferrer"
+                                      className="px-3 py-1.5 rounded-[8px] text-[12.5px] text-[#525252] hover:bg-[#f5f6f3] hover:text-[#18260d] no-underline transition-colors"
+                                    >
+                                      {sub.label}
+                                    </a>
+                                  ))}
+                                </div>
+                              )}
                             </div>
                           ))}
                         </div>
                       </div>
                     )}
                   </li>
-                );
-              })}
-
-              {/* More Dropdown for remaining official links */}
-              {OVERFLOW_DESKTOP_NAV.length > 0 && (
-              <li
-                className="relative"
-                onMouseEnter={() => setOpenMenuId("more")}
-                onMouseLeave={() => setOpenMenuId(null)}
-              >
-                <button
-                  type="button"
-                  onClick={() =>
-                    setOpenMenuId((prev) => (prev === "more" ? null : "more"))
-                  }
-                  aria-expanded={openMenuId === "more"}
-                  className={`inline-flex items-center gap-1 px-2.5 py-2 rounded-[10px] text-[13.5px] font-medium leading-none border-0 bg-transparent cursor-pointer transition-colors whitespace-nowrap ${openMenuId === "more"
-                    ? "text-[#076cea] bg-[#f5f6f3]"
-                    : "text-[#0a0a0a] hover:text-[#18260d] hover:bg-[#f5f6f3]"
-                    }`}
-                >
-                  <span>More</span>
-                  <ChevronDown
-                    className={`w-3.5 h-3.5 text-[#6b7066] transition-transform duration-200 ${openMenuId === "more" ? "rotate-180 text-[#076cea]" : ""
-                      }`}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                {openMenuId === "more" && (
-                  <div className="absolute left-0 top-full pt-2 z-50 min-w-[270px]">
-                    <div className="rounded-[16px] bg-white border border-black/8 shadow-[0_12px_32px_-4px_rgba(10,10,10,0.08),0_4px_12px_rgba(10,10,10,0.03)] p-2 flex flex-col gap-0.5">
-                      {OVERFLOW_DESKTOP_NAV.map((moreItem) => (
-                        <div key={moreItem.id} className="flex flex-col">
-                          <a
-                            href={moreItem.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="px-3 py-2 rounded-[10px] text-[13.5px] font-medium text-[#18260d] hover:bg-[#edf3e7] no-underline transition-colors"
-                          >
-                            {moreItem.label}
-                          </a>
-                          {moreItem.columns && (
-                            <div className="pl-3 flex flex-col gap-0.5">
-                              {moreItem.columns.flat().map((sub) => (
-                                <a
-                                  key={sub.label}
-                                  href={sub.href}
-                                  target="_blank"
-                                  rel="noopener noreferrer"
-                                  className="px-3 py-1.5 rounded-[8px] text-[12.5px] text-[#525252] hover:bg-[#f5f6f3] hover:text-[#18260d] no-underline transition-colors"
-                                >
-                                  {sub.label}
-                                </a>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ))}
-                    </div>
-                  </div>
                 )}
-              </li>
-              )}
-            </ul>
+              </ul>
 
-            <Link
-              href="/pages/photo-galleries"
-              className={`inline-flex items-center px-4 py-2 rounded-[20px] text-[13px] font-semibold no-underline transition-colors whitespace-nowrap shrink-0 ${pathname === "/pages/photo-galleries"
-                ? "bg-[#abd37a] text-[#18260d]"
-                : "bg-[#f5f6f3] text-[#18260d] hover:bg-[#edf3e7]"
-                }`}
-            >
-              Photo Gallery
-            </Link>
+              <Link
+                href="/pages/photo-galleries"
+                className={`inline-flex items-center px-4 py-2 rounded-[20px] text-[13px] font-semibold no-underline transition-colors whitespace-nowrap shrink-0 ${pathname === "/pages/photo-galleries"
+                  ? "bg-[#abd37a] text-[#18260d]"
+                  : "bg-[#f5f6f3] text-[#18260d] hover:bg-[#edf3e7]"
+                  }`}
+              >
+                Photo Gallery
+              </Link>
           </nav>
         </div>
       </div>

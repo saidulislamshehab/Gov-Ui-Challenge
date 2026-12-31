@@ -26,7 +26,8 @@ export function PhotoGalleryClient() {
   const [view, setView] = useState<"albums" | "photos">("albums");
   const [search, setSearch] = useState("");
   const [orderBy, setOrderBy] = useState("-1");
-  const [pageSize, setPageSize] = useState("10");
+  const [pageSize, setPageSize] = useState("6");
+  const [currentPage, setCurrentPage] = useState(1);
 
   const [lightboxState, setLightboxState] = useState<{
     photos: GalleryPhoto[];
@@ -50,6 +51,8 @@ export function PhotoGalleryClient() {
     }
   }, [searchParams]);
 
+  const itemsPerPage = Number(pageSize) || 6;
+
   const filteredAlbums = useMemo(() => {
     let list = [...GALLERY_ALBUMS_EN];
     const q = search.trim().toLowerCase();
@@ -59,8 +62,8 @@ export function PhotoGalleryClient() {
     if (orderBy === "title_en") {
       list.sort((a, b) => a.title.localeCompare(b.title, "en"));
     }
-    return list.slice(0, Number(pageSize));
-  }, [search, orderBy, pageSize]);
+    return list;
+  }, [search, orderBy]);
 
   const filteredPhotos = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -76,6 +79,10 @@ export function PhotoGalleryClient() {
     }
     return list;
   }, [search, orderBy]);
+
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [view, search, orderBy, pageSize]);
 
   const openAlbum = (album: GalleryAlbum) => {
     setLightboxState({
@@ -95,6 +102,11 @@ export function PhotoGalleryClient() {
 
   const totalCount =
     view === "albums" ? filteredAlbums.length : filteredPhotos.length;
+  const totalPages = Math.max(1, Math.ceil(totalCount / itemsPerPage));
+  const safePage = Math.min(currentPage, totalPages);
+  const startIdx = (safePage - 1) * itemsPerPage;
+  const paginatedAlbums = filteredAlbums.slice(startIdx, startIdx + itemsPerPage);
+  const paginatedPhotos = filteredPhotos.slice(startIdx, startIdx + itemsPerPage);
 
   return (
     <div className="w-full">
@@ -175,14 +187,14 @@ export function PhotoGalleryClient() {
                 href={stat.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`flex items-baseline justify-center gap-2 px-3 py-1 no-underline group ${
+                className={`flex flex-wrap items-baseline justify-center gap-x-2 gap-y-0.5 px-2.5 py-1.5 min-w-0 text-center no-underline group ${
                   idx > 0 ? "lg:border-l lg:border-black/[0.08]" : ""
                 }`}
               >
-                <span className="font-heading text-[22px] sm:text-[26px] font-bold tracking-[-0.03em] text-[#18260d] group-hover:text-[#2e4a17] transition-colors leading-none">
+                <span className="font-heading text-[20px] sm:text-[24px] font-bold tracking-[-0.03em] text-[#18260d] group-hover:text-[#2e4a17] transition-colors leading-none">
                   {stat.count}
                 </span>
-                <span className="text-[12px] text-[#525252] leading-tight whitespace-nowrap">
+                <span className="text-[11.5px] sm:text-[12px] text-[#525252] leading-tight">
                   {stat.label}
                 </span>
               </a>
@@ -266,10 +278,10 @@ export function PhotoGalleryClient() {
                         "inset 0 0 0 1px rgba(24,38,13,0.12), inset 0 0 50px 0 rgba(0,0,0,0.01)",
                     }}
                   >
+                    <option value="6">6</option>
                     <option value="10">10</option>
                     <option value="20">20</option>
                     <option value="50">50</option>
-                    <option value="100">100</option>
                   </select>
                 </label>
               )}
@@ -285,7 +297,7 @@ export function PhotoGalleryClient() {
             </div>
           ) : view === "albums" ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-              {filteredAlbums.map((album) => (
+              {paginatedAlbums.map((album) => (
                 <article key={album.id} className="group flex flex-col gap-3">
                   <button
                     type="button"
@@ -346,11 +358,11 @@ export function PhotoGalleryClient() {
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8">
-              {filteredPhotos.map((photo, idx) => (
+              {paginatedPhotos.map((photo, idx) => (
                 <button
-                  key={`${photo.src}-${idx}`}
+                  key={`${photo.src}-${startIdx + idx}`}
                   type="button"
-                  onClick={() => openPhoto(idx)}
+                  onClick={() => openPhoto(startIdx + idx)}
                   className="group p-0 border-0 bg-transparent cursor-pointer text-left"
                   aria-label={`View ${photo.alt}`}
                 >
@@ -366,27 +378,66 @@ export function PhotoGalleryClient() {
             </div>
           )}
 
-          {/* Pagination & Entry Count (preserving exact English portal text) */}
+          {/* Pagination & Entry Count */}
           <div className="mt-12 pt-6 border-t border-[#e1e5dc] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <ul className="flex items-center gap-1.5 list-none m-0 p-0">
+            <ul className="flex flex-wrap items-center gap-1.5 list-none m-0 p-0">
               <li>
-                <span
-                  aria-current="page"
-                  className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#18260d] text-white text-[14px] font-semibold"
+                <button
+                  type="button"
+                  disabled={safePage <= 1}
+                  onClick={() => setCurrentPage((p) => Math.max(1, p - 1))}
+                  className={`h-9 px-4 rounded-full text-[13.5px] font-medium border-0 transition-colors ${
+                    safePage <= 1
+                      ? "bg-[#e8ebe4] text-[#9aa195] cursor-not-allowed"
+                      : "bg-white hover:bg-[#edf3e7] text-[#18260d] cursor-pointer"
+                  }`}
                 >
-                  1
-                </span>
+                  Prev
+                </button>
+              </li>
+              {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+                <li key={page}>
+                  <button
+                    type="button"
+                    aria-current={page === safePage ? "page" : undefined}
+                    onClick={() => setCurrentPage(page)}
+                    className={`inline-flex items-center justify-center w-9 h-9 rounded-full text-[14px] font-semibold border-0 cursor-pointer transition-colors ${
+                      page === safePage
+                        ? "bg-[#18260d] text-white"
+                        : "bg-white hover:bg-[#edf3e7] text-[#18260d]"
+                    }`}
+                  >
+                    {page}
+                  </button>
+                </li>
+              ))}
+              <li>
+                <button
+                  type="button"
+                  disabled={safePage >= totalPages}
+                  onClick={() =>
+                    setCurrentPage((p) => Math.min(totalPages, p + 1))
+                  }
+                  className={`h-9 px-4 rounded-full text-[13.5px] font-medium border-0 transition-colors ${
+                    safePage >= totalPages
+                      ? "bg-[#e8ebe4] text-[#9aa195] cursor-not-allowed"
+                      : "bg-white hover:bg-[#edf3e7] text-[#18260d] cursor-pointer"
+                  }`}
+                >
+                  Next
+                </button>
               </li>
             </ul>
 
             <p className="text-[13.5px] text-[#525252] m-0">
-              {search.trim().length > 0
-                ? `Showing ${totalCount > 0 ? 1 : 0} to ${totalCount} matching ${
+              {totalCount === 0
+                ? "Showing 0 entries"
+                : `Showing ${startIdx + 1} to ${Math.min(
+                    startIdx + itemsPerPage,
+                    totalCount
+                  )} of total ${totalCount} ${
                     view === "albums" ? "entries" : "photographs"
-                  }`
-                : view === "albums"
-                ? `Showing ${totalCount > 0 ? 1 : 0} to ${totalCount} of total ${GALLERY_ALBUMS_EN.length} entries`
-                : `Showing ${totalCount > 0 ? 1 : 0} to ${totalCount} of total ${ALL_GALLERY_PHOTOS_EN.length} photographs`}
+                  }`}
             </p>
           </div>
         </div>

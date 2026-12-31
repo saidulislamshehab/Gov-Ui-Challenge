@@ -206,7 +206,7 @@ export function NationalPortalsAndLinks() {
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* Left Panel: All National Portals (Cascading Dropdowns) + Quick Links */}
-          <div className="lg:col-span-5 rounded-[32px] bg-[#f5f6f3] border border-black/[0.06] p-6 sm:p-8 flex flex-col gap-6">
+          <div className="lg:col-span-5 rounded-[32px] bg-[#f5f6f3] p-6 sm:p-8 flex flex-col gap-6">
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-heading text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] leading-[1.12] text-[#18260d] m-0">
@@ -216,7 +216,7 @@ export function NationalPortalsAndLinks() {
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.08] text-[12px] font-medium text-[#525252] hover:text-[#18260d] cursor-pointer transition-colors"
+                    className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-white hover:bg-[#edf3e7] border-0 text-[12px] font-medium text-[#525252] hover:text-[#18260d] cursor-pointer transition-colors"
                   >
                     <RotateCcw className="w-3 h-3" aria-hidden="true" />
                     <span>Reset</span>
@@ -316,7 +316,7 @@ export function NationalPortalsAndLinks() {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`group flex items-center justify-between gap-3 px-4 py-3.5 rounded-[22px] bg-white border border-black/[0.06] shadow-[0_2px_8px_rgba(24,38,13,0.025)] no-underline transition-all duration-300 ease-out hover:border-[#abd37a] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(24,38,13,0.14)] ${
+                    className={`group flex items-center justify-between gap-3 px-4 py-3.5 rounded-[22px] bg-white shadow-[0_2px_8px_rgba(24,38,13,0.025)] no-underline transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(24,38,13,0.14)] ${
                       isLastOdd ? "sm:col-span-2" : ""
                     }`}
                   >
@@ -341,7 +341,7 @@ export function NationalPortalsAndLinks() {
           </div>
 
           {/* Right Panel: Emergency Numbers */}
-          <div className="lg:col-span-7 rounded-[32px] bg-[#f5f6f3] border border-black/[0.06] p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 rounded-[32px] bg-[#f5f6f3] p-6 sm:p-8 flex flex-col justify-between gap-6">
             <div className="flex flex-col gap-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <h2 className="font-heading text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] leading-[1.12] text-[#18260d] m-0">
@@ -359,10 +359,10 @@ export function NationalPortalsAndLinks() {
                           setCategory(f.id);
                           setExpanded(false);
                         }}
-                        className={`h-8 px-3 rounded-full text-[12.5px] font-medium border cursor-pointer transition-all duration-200 active:scale-[0.97] ${
+                        className={`h-8 px-3 rounded-full text-[12.5px] font-medium border-0 cursor-pointer transition-all duration-200 active:scale-[0.97] ${
                           active
-                            ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
-                            : "bg-white text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d] hover:border-[#ddebc8]"
+                            ? "bg-[#18260d] text-white shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
+                            : "bg-white text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
                         }`}
                       >
                         {f.label}
@@ -377,7 +377,7 @@ export function NationalPortalsAndLinks() {
                   <a
                     key={`${item.number}-${item.label}-${idx}`}
                     href={`tel:${item.number}`}
-                    className="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-[22px] bg-white border border-black/[0.06] shadow-[0_2px_8px_rgba(24,38,13,0.025)] hover:border-[#abd37a] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
+                    className="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-[22px] bg-white shadow-[0_2px_8px_rgba(24,38,13,0.025)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
                   >
                     <p className="text-[13.5px] font-medium text-[#18260d] leading-[1.35] m-0 min-w-0">
                       {item.label}
@@ -400,7 +400,7 @@ export function NationalPortalsAndLinks() {
                 <button
                   type="button"
                   onClick={() => setExpanded((prev) => !prev)}
-                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.1] hover:border-[#ddebc8] text-[#18260d] text-[13.5px] font-medium shadow-[0_2px_8px_rgba(24,38,13,0.03)] cursor-pointer transition-all duration-200 active:scale-[0.97]"
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-white hover:bg-[#edf3e7] border-0 text-[#18260d] text-[13.5px] font-medium shadow-[0_2px_8px_rgba(24,38,13,0.03)] cursor-pointer transition-all duration-200 active:scale-[0.97]"
                 >
                   {expanded ? (
                     <>
