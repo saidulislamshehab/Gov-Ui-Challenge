@@ -21,11 +21,10 @@ export function HeroSection() {
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         {/* 1. Official Portal Highlights Carousel (directly after navbar) */}
         <div
-          className="rounded-[32px] border border-[#e5e5e5]/80 bg-[#f5f6f3] p-2.5 sm:p-3.5 shadow-[0_12px_40px_-16px_rgba(24,38,13,0.08)]"
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}
         >
-          <div className="relative rounded-[24px] overflow-hidden bg-white border border-black/[0.05] h-[210px] sm:h-[320px] lg:h-[420px]">
+          <div className="relative rounded-[28px] overflow-hidden h-[240px] sm:h-[380px] lg:h-[500px]">
             {HERO_BANNERS.map((slide, idx) => {
               const isActive = idx === active;
               const media = (
