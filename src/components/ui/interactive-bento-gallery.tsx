@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
 import { X } from "lucide-react";
 import { useLanguage } from "@/components/redesign/LanguageProvider";
@@ -18,9 +19,11 @@ export interface MediaItemType {
 const MediaItem = ({
   item,
   className,
+  sizes = "(max-width: 639px) 100vw, (max-width: 767px) 66vw, (max-width: 1320px) 50vw, 660px",
 }: {
   item: MediaItemType;
   className?: string;
+  sizes?: string;
 }) => {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [isInView, setIsInView] = useState(false);
@@ -107,22 +110,22 @@ const MediaItem = ({
 
   return (
     <div className={`${className ?? ""} relative overflow-hidden`}>
-      <img
+      <Image
+        fill
         src={item.url}
         alt={item.title}
+        sizes={sizes}
         className="w-full h-full object-cover cursor-pointer select-none transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-        loading="lazy"
-        decoding="async"
         draggable={false}
       />
       {item.hoverUrl && (
-        <img
+        <Image
+          fill
           src={item.hoverUrl}
-          alt={item.title}
+          alt=""
           aria-hidden="true"
+          sizes={sizes}
           className="absolute inset-0 w-full h-full object-cover cursor-pointer select-none opacity-0 group-hover:opacity-100 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.03]"
-          loading="lazy"
-          decoding="async"
           draggable={false}
         />
       )}
@@ -207,6 +210,7 @@ const GalleryModal = ({
             <MediaItem
               item={selectedItem}
               className="w-full h-full object-cover"
+              sizes="(max-width: 768px) calc(100vw - 2rem), 896px"
             />
           </motion.div>
         </AnimatePresence>
@@ -289,7 +293,7 @@ const GalleryModal = ({
                       }
                 }
               >
-                <MediaItem item={item} className="w-full h-full" />
+                <MediaItem item={item} className="w-full h-full" sizes="44px" />
               </motion.button>
             ))}
           </div>
