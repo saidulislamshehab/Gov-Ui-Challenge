@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { HERO_BANNERS, SITE_STATS } from "@/data/portal-en-data";
 
@@ -154,9 +153,18 @@ export function HeroSection() {
             <span>Explore e-Services</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
-          <Link href="/pages/photo-galleries" className="beady-btn-secondary">
-            <span>Photo Gallery</span>
-          </Link>
+          <a
+            href="#emergency-numbers"
+            onClick={(e) => {
+              e.preventDefault();
+              document
+                .getElementById("emergency-numbers")
+                ?.scrollIntoView({ behavior: "smooth", block: "start" });
+            }}
+            className="beady-btn-secondary"
+          >
+            <span>Emergency Numbers</span>
+          </a>
         </div>
       </div>
     </section>

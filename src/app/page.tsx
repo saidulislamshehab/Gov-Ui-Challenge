@@ -2,7 +2,6 @@ import { SiteHeader } from "@/components/redesign/SiteHeader";
 import { HeroSection } from "@/components/redesign/HeroSection";
 import { GovernmentServices } from "@/components/redesign/GovernmentServices";
 import { NationalPortalsAndLinks } from "@/components/redesign/NationalPortalsAndLinks";
-import { EmergencyNumbers } from "@/components/redesign/EmergencyNumbers";
 import { HomePhotoGallery } from "@/components/redesign/HomePhotoGallery";
 import { SiteFooter } from "@/components/redesign/SiteFooter";
 import { AccessibilityDrawer } from "@/components/redesign/AccessibilityDrawer";
@@ -21,9 +20,6 @@ export default function HomePage() {
         </MotionReveal>
         <MotionReveal>
           <NationalPortalsAndLinks />
-        </MotionReveal>
-        <MotionReveal>
-          <EmergencyNumbers />
         </MotionReveal>
         <MotionReveal>
           <HomePhotoGallery />

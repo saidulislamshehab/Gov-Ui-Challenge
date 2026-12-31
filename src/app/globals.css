@@ -213,7 +213,15 @@ body.a11y-highlight-headings h4 {
 
 body.a11y-big-cursor,
 body.a11y-big-cursor * {
-  cursor: pointer !important;
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath fill='%2318260d' stroke='%23ffffff' stroke-width='1.6' stroke-linejoin='round' d='M4 2l14 10.5-6.2 1.1L9.5 21 6.7 19.6 9 12.7 4 11z'/%3E%3C/svg%3E") 6 3, auto !important;
+}
+
+body.a11y-big-cursor a,
+body.a11y-big-cursor button,
+body.a11y-big-cursor label,
+body.a11y-big-cursor select,
+body.a11y-big-cursor [role="button"] {
+  cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40' viewBox='0 0 24 24'%3E%3Cpath fill='%23abd37a' stroke='%2318260d' stroke-width='1.6' stroke-linejoin='round' d='M4 2l14 10.5-6.2 1.1L9.5 21 6.7 19.6 9 12.7 4 11z'/%3E%3C/svg%3E") 6 3, pointer !important;
 }
 
 @media (prefers-reduced-motion: reduce) {

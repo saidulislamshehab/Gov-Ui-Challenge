@@ -75,7 +75,7 @@ export function AccessibilityDrawer() {
           <div
             role="dialog"
             aria-label="Accessibility settings"
-            className="w-[280px] rounded-[20px] bg-white border border-[#e5e5e5] shadow-[0_12px_32px_-4px_rgba(10,10,10,0.12)] p-4 mb-1"
+            className="w-[280px] rounded-[28px] bg-white border border-black/[0.08] shadow-[0_16px_40px_-8px_rgba(24,38,13,0.16)] p-5 mb-1"
           >
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#eceee8]">
               <h3 className="font-heading text-[16px] font-bold text-[#18260d] m-0">
@@ -100,7 +100,7 @@ export function AccessibilityDrawer() {
                     fontScale: Math.min(130, s.fontScale + 10),
                   }))
                 }
-                className="h-9 px-2.5 rounded-[10px] bg-[#fafafa] hover:bg-[#edf3e7] border border-[#e5e5e5] text-[12.5px] font-medium text-[#18260d] cursor-pointer"
+                className="h-9 px-2.5 rounded-full bg-[#fafafa] hover:bg-[#edf3e7] border border-black/[0.08] text-[12.5px] font-medium text-[#18260d] cursor-pointer transition-colors"
               >
                 Font Increase
               </button>
@@ -112,7 +112,7 @@ export function AccessibilityDrawer() {
                     fontScale: Math.max(85, s.fontScale - 10),
                   }))
                 }
-                className="h-9 px-2.5 rounded-[10px] bg-[#fafafa] hover:bg-[#edf3e7] border border-[#e5e5e5] text-[12.5px] font-medium text-[#18260d] cursor-pointer"
+                className="h-9 px-2.5 rounded-full bg-[#fafafa] hover:bg-[#edf3e7] border border-black/[0.08] text-[12.5px] font-medium text-[#18260d] cursor-pointer transition-colors"
               >
                 Font Decrease
               </button>
@@ -131,7 +131,7 @@ export function AccessibilityDrawer() {
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center gap-2.5 px-2.5 py-1.5 rounded-[8px] hover:bg-[#f5f6f3] cursor-pointer select-none"
+                  className="flex items-center gap-2.5 px-3 py-1.5 rounded-[14px] hover:bg-[#f5f6f3] cursor-pointer select-none transition-colors"
                 >
                   <input
                     type="checkbox"
@@ -149,7 +149,7 @@ export function AccessibilityDrawer() {
             <button
               type="button"
               onClick={() => setState(DEFAULT_STATE)}
-              className="w-full h-9 rounded-[10px] bg-[#abd37a] hover:bg-[#e7f2d5] text-[#18260d] text-[13px] font-medium border-0 inline-flex items-center justify-center gap-1.5 cursor-pointer mb-2"
+              className="w-full h-10 rounded-full bg-[#abd37a] hover:bg-[#cfe6b0] text-[#18260d] text-[13px] font-medium border-0 inline-flex items-center justify-center gap-1.5 cursor-pointer mb-2.5 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>Reset</span>
@@ -173,7 +173,7 @@ export function AccessibilityDrawer() {
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
               aria-label="Go to top"
               title="Go to top"
-              className="w-11 h-11 rounded-[12px] bg-[#fafafa] hover:bg-[#eeeeee] border border-[#e5e5e5] text-[#18260d] inline-flex items-center justify-center shadow-[0_4px_12px_rgba(0,0,0,0.06)] cursor-pointer"
+              className="w-11 h-11 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.08] text-[#18260d] inline-flex items-center justify-center shadow-[0_6px_18px_rgba(24,38,13,0.08)] cursor-pointer transition-all active:scale-95"
             >
               <ChevronUp className="w-5 h-5" />
             </button>
@@ -183,7 +183,7 @@ export function AccessibilityDrawer() {
             onClick={() => setOpen((prev) => !prev)}
             aria-label="Accessibility"
             title="Accessibility"
-            className="w-11 h-11 rounded-[12px] bg-[#18260d] hover:bg-[#2e4a17] text-white border-0 inline-flex items-center justify-center shadow-[0_6px_18px_rgba(24,38,13,0.22)] cursor-pointer"
+            className="w-11 h-11 rounded-full bg-[#18260d] hover:bg-[#2a3f18] text-white border-0 inline-flex items-center justify-center shadow-[0_6px_18px_rgba(24,38,13,0.22)] cursor-pointer transition-all active:scale-95"
           >
             <Accessibility className="w-5 h-5" />
           </button>

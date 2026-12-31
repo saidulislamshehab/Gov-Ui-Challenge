@@ -1,35 +1,66 @@
 "use client";
 
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Images, PlayCircle, X } from "lucide-react";
-import { HOME_PREVIEW_ALBUMS_EN, VIDEO_ITEMS_EN } from "@/data/portal-en-data";
+import { ArrowRight, PlayCircle, X } from "lucide-react";
+import InteractiveBentoGallery, {
+  type MediaItemType,
+} from "@/components/ui/interactive-bento-gallery";
+import { ALL_GALLERY_PHOTOS_EN, VIDEO_ITEMS_EN } from "@/data/portal-en-data";
+
+// Mathematically tight 4-column x 4-row bento grid (16/16 cells, zero gaps)
+const BENTO_SPANS = [
+  "md:col-span-1 md:row-span-2 sm:col-span-1 sm:row-span-2",
+  "md:col-span-2 md:row-span-2 sm:col-span-2 sm:row-span-2",
+  "md:col-span-1 md:row-span-2 sm:col-span-1 sm:row-span-2",
+  "md:col-span-2 md:row-span-2 sm:col-span-2 sm:row-span-2",
+  "md:col-span-1 md:row-span-2 sm:col-span-1 sm:row-span-2",
+  "md:col-span-1 md:row-span-1 sm:col-span-1 sm:row-span-1",
+  "md:col-span-1 md:row-span-1 sm:col-span-1 sm:row-span-1",
+];
 
 export function HomePhotoGallery() {
   const [tab, setTab] = useState<"photo" | "video">("photo");
   const [videoId, setVideoId] = useState<string | null>(null);
 
+  const bentoItems: MediaItemType[] = useMemo(() => {
+    const seen = new Set<string>();
+    const uniquePhotos = ALL_GALLERY_PHOTOS_EN.filter((photo) => {
+      if (seen.has(photo.src)) return false;
+      seen.add(photo.src);
+      return true;
+    });
+
+    return uniquePhotos.slice(0, 7).map((photo, index) => {
+      const hoverPhoto = uniquePhotos[index + 7] ?? uniquePhotos[(index + 3) % uniquePhotos.length];
+      return {
+        id: index + 1,
+        type: "image",
+        title: photo.alt || photo.albumTitle,
+        desc: "",
+        url: photo.src,
+        hoverUrl: hoverPhoto && hoverPhoto.src !== photo.src ? hoverPhoto.src : undefined,
+        span: BENTO_SPANS[index] ?? "md:col-span-1 md:row-span-1",
+      };
+    });
+  }, []);
+
   return (
     <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10">
-          <div>
-            <p className="text-[12.5px] font-semibold tracking-[0.1em] uppercase text-[#076cea] m-0 mb-3">
-              Discover Bangladesh
-            </p>
-            <h2 className="font-heading text-[32px] sm:text-[44px] lg:text-[52px] font-bold tracking-[-0.03em] leading-[1.1] text-[#18260d] m-0">
-              Photo Gallery
-            </h2>
-          </div>
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10">
+          <h2 className="font-heading text-[32px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.03em] leading-[1.1] text-[#18260d] m-0">
+            Photo Gallery
+          </h2>
 
           <div className="flex items-center gap-2">
             <button
               type="button"
               onClick={() => setTab("photo")}
-              className={`h-10 px-5 rounded-[12px] text-[14px] font-medium border cursor-pointer transition-colors ${
+              className={`h-10 px-5 rounded-full text-[14px] font-medium border cursor-pointer transition-all duration-200 ${
                 tab === "photo"
-                  ? "bg-[#18260d] text-white border-[#18260d]"
-                  : "bg-[#fafafa] text-[#525252] border-[#e5e5e5] hover:bg-[#edf3e7] hover:text-[#18260d]"
+                  ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_4px_12px_-2px_rgba(24,38,13,0.2)]"
+                  : "bg-[#fafafa] text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d]"
               }`}
             >
               Photo
@@ -37,10 +68,10 @@ export function HomePhotoGallery() {
             <button
               type="button"
               onClick={() => setTab("video")}
-              className={`h-10 px-5 rounded-[12px] text-[14px] font-medium border cursor-pointer transition-colors ${
+              className={`h-10 px-5 rounded-full text-[14px] font-medium border cursor-pointer transition-all duration-200 ${
                 tab === "video"
-                  ? "bg-[#18260d] text-white border-[#18260d]"
-                  : "bg-[#fafafa] text-[#525252] border-[#e5e5e5] hover:bg-[#edf3e7] hover:text-[#18260d]"
+                  ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_4px_12px_-2px_rgba(24,38,13,0.2)]"
+                  : "bg-[#fafafa] text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d]"
               }`}
             >
               Video
@@ -50,41 +81,7 @@ export function HomePhotoGallery() {
 
         {tab === "photo" ? (
           <>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-              {HOME_PREVIEW_ALBUMS_EN.map((album) => (
-                <Link
-                  key={album.id}
-                  href={`/pages/photo-galleries?album=${album.id}`}
-                  className="group flex flex-col p-3.5 rounded-[24px] bg-white border border-[#eceee8] hover:shadow-[-12px_12px_42px_rgba(132,132,132,0.18)] no-underline transition-all"
-                >
-                  <div className="rounded-[16px] overflow-hidden bg-[#f5f6f3] aspect-[4/3]">
-                    <img
-                      src={album.cover}
-                      alt={album.title}
-                      className="w-full h-full object-cover transition-transform duration-400 group-hover:scale-[1.03]"
-                    />
-                  </div>
-                  <div className="pt-4 px-1 pb-1 flex items-center justify-between gap-2">
-                    <div>
-                      <h3 className="font-heading text-[18px] font-bold tracking-[-0.02em] text-[#18260d] m-0 group-hover:text-[#076cea] transition-colors">
-                        {album.title}
-                      </h3>
-                      <p className="text-[13px] text-[#6b7066] m-0 mt-0.5 inline-flex items-center gap-1.5">
-                        <Images className="w-3.5 h-3.5" aria-hidden="true" />
-                        <span>
-                          {album.photos.length}{" "}
-                          {album.photos.length === 1 ? "photo" : "photos"}
-                        </span>
-                      </p>
-                    </div>
-                    <ArrowRight
-                      className="w-4 h-4 text-[#6b7066] group-hover:text-[#076cea] group-hover:translate-x-0.5 transition-all"
-                      aria-hidden="true"
-                    />
-                  </div>
-                </Link>
-              ))}
-            </div>
+            <InteractiveBentoGallery mediaItems={bentoItems} />
 
             <div className="mt-10 flex justify-center">
               <Link href="/pages/photo-galleries" className="beady-btn-primary">
@@ -100,21 +97,16 @@ export function HomePhotoGallery() {
                 key={video.id}
                 type="button"
                 onClick={() => setVideoId(video.id)}
-                className="group text-left p-3.5 rounded-[24px] bg-white border border-[#eceee8] hover:shadow-[-12px_12px_42px_rgba(132,132,132,0.18)] cursor-pointer transition-all"
+                className="group relative rounded-[24px] overflow-hidden bg-black aspect-video border-0 p-0 cursor-pointer"
               >
-                <div className="relative rounded-[16px] overflow-hidden bg-black aspect-video">
-                  <img
-                    src={video.thumbnail}
-                    alt={video.title}
-                    className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
-                  />
-                  <div className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/40 transition-colors">
-                    <PlayCircle className="w-12 h-12 text-white" aria-hidden="true" />
-                  </div>
+                <img
+                  src={video.thumbnail}
+                  alt={video.title}
+                  className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
+                />
+                <div className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/35 transition-colors">
+                  <PlayCircle className="w-12 h-12 text-white" aria-hidden="true" />
                 </div>
-                <h3 className="font-heading text-[17px] font-bold tracking-[-0.02em] text-[#18260d] m-0 pt-4 px-1 pb-1">
-                  {video.title}
-                </h3>
               </button>
             ))}
           </div>
@@ -130,7 +122,7 @@ export function HomePhotoGallery() {
             onClick={() => setVideoId(null)}
           >
             <div
-              className="relative w-full max-w-[880px] rounded-[20px] overflow-hidden bg-black shadow-2xl"
+              className="relative w-full max-w-[880px] rounded-[24px] overflow-hidden bg-black shadow-2xl"
               onClick={(e) => e.stopPropagation()}
             >
               <button

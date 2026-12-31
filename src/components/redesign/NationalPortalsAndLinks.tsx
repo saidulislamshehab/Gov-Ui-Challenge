@@ -1,126 +1,421 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowUpRight, Compass } from "lucide-react";
-import { OFFICE_TYPES_EN, QUICK_LINKS_EN } from "@/data/portal-en-data";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  ChevronDown,
+  Phone,
+  RotateCcw,
+} from "lucide-react";
+import {
+  EMERGENCY_HOTLINES_EN,
+  OFFICE_TYPES_EN,
+  QUICK_LINKS_EN,
+  type HotlineItem,
+} from "@/data/portal-en-data";
+import {
+  BD_DISTRICTS_BY_DIVISION,
+  BD_DIVISIONS,
+  OFFICE_LEVELS_EN,
+  OFFICE_TYPE_DIRECT_LIST,
+  resolvePortalDirectoryUrl,
+  type OfficeLevelOption,
+} from "@/data/bd-portals-hierarchy";
 
-const TONE_CLASSES: Record<string, string> = {
-  sage: "bg-[#edf3e7] border-[#ddebc8]",
-  sky: "bg-[#e3f0fe] border-[#cce0fb]",
-  sand: "bg-[#f6f0e4] border-[#e8dcc2]",
-  slate: "bg-[#f1f3f5] border-[#dfe4e9]",
+type CategoryFilter = "all" | HotlineItem["category"];
+
+const FILTERS: { id: CategoryFilter; label: string }[] = [
+  { id: "all", label: "All" },
+  { id: "emergency", label: "Emergency" },
+  { id: "civic", label: "Civic" },
+  { id: "welfare", label: "Welfare" },
+  { id: "utility", label: "Utilities" },
+];
+
+const BADGE_STYLE: Record<HotlineItem["category"], string> = {
+  emergency: "bg-[#fbe3e4] text-[#b42318] border-[#f4c6c8]",
+  civic: "bg-[#edf3e7] text-[#18260d] border-[#d3e2c4]",
+  welfare: "bg-[#eaf3dc] text-[#2e4a17] border-[#d0e2b9]",
+  utility: "bg-[#f6f0e4] text-[#7c5308] border-[#e8d9b8]",
 };
+
+const LOCATION_FIRST_TYPES = new Set([
+  "District Portal",
+  "Pourashava Portal",
+  "Upazila Portal",
+  "Union Portal",
+  "Zila Porishod Portal",
+]);
+
+function CascadingSelect({
+  id,
+  label,
+  value,
+  onChange,
+  options,
+  placeholder,
+}: {
+  id: string;
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  options: { value: string; label: string }[];
+  placeholder?: string;
+}) {
+  return (
+    <div className="relative">
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <select
+        id={id}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        className="w-full h-[44px] pl-4 pr-10 appearance-none rounded-full bg-white text-[#18260d] text-[14px] font-medium border-0 focus:outline-none focus-visible:outline-none cursor-pointer transition-shadow duration-200 hover:shadow-[inset_0_0_0_1px_rgba(24,38,13,0.22)]"
+        style={{
+          boxShadow: "inset 0 0 0 1px rgba(24,38,13,0.12)",
+        }}
+      >
+        {placeholder && <option value="">{placeholder}</option>}
+        {options.map((opt) => (
+          <option key={opt.value} value={opt.value}>
+            {opt.label}
+          </option>
+        ))}
+      </select>
+      <ChevronDown
+        className="w-4 h-4 text-[#525252] absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none"
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
+function RevealStep({
+  open,
+  children,
+}: {
+  open: boolean;
+  children: React.ReactNode;
+}) {
+  return (
+    <div
+      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+        open ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0 pointer-events-none"
+      }`}
+    >
+      <div className="overflow-hidden">
+        <div className={open ? "pt-2.5" : ""}>{children}</div>
+      </div>
+    </div>
+  );
+}
 
 export function NationalPortalsAndLinks() {
   const [selectedType, setSelectedType] = useState(OFFICE_TYPES_EN[0]);
-  const isDisabled = selectedType === OFFICE_TYPES_EN[0];
+  const [officeLevel, setOfficeLevel] =
+    useState<OfficeLevelOption["id"]>("select");
+  const [division, setDivision] = useState("");
+  const [district, setDistrict] = useState("");
+  const [directChoice, setDirectChoice] = useState("");
+
+  const [category, setCategory] = useState<CategoryFilter>("all");
+  const [expanded, setExpanded] = useState(false);
+
+  const hasOfficeType = selectedType !== OFFICE_TYPES_EN[0];
+  const directListConfig = OFFICE_TYPE_DIRECT_LIST[selectedType];
+  const isLocationFirst = LOCATION_FIRST_TYPES.has(selectedType);
+
+  const showLevelPicker =
+    hasOfficeType && !directListConfig && !isLocationFirst;
+
+  const needsDivision =
+    hasOfficeType &&
+    !directListConfig &&
+    (isLocationFirst ||
+      (officeLevel !== "select" && officeLevel !== "central"));
+
+  const needsDistrict =
+    needsDivision &&
+    Boolean(division) &&
+    (isLocationFirst ||
+      (officeLevel !== "divisional" &&
+        officeLevel !== "select" &&
+        officeLevel !== "central"));
+
+  const districtOptions = division ? BD_DISTRICTS_BY_DIVISION[division] ?? [] : [];
+
+  const handleTypeChange = (nextType: string) => {
+    setSelectedType(nextType);
+    setOfficeLevel("select");
+    setDivision("");
+    setDistrict("");
+    setDirectChoice("");
+  };
+
+  const handleLevelChange = (nextLevel: string) => {
+    setOfficeLevel(nextLevel as OfficeLevelOption["id"]);
+    setDivision("");
+    setDistrict("");
+  };
+
+  const handleDivisionChange = (nextDivision: string) => {
+    setDivision(nextDivision);
+    setDistrict("");
+  };
+
+  const handleReset = () => {
+    setSelectedType(OFFICE_TYPES_EN[0]);
+    setOfficeLevel("select");
+    setDivision("");
+    setDistrict("");
+    setDirectChoice("");
+  };
 
   const handleOpenDirectory = (e: React.FormEvent) => {
     e.preventDefault();
-    if (isDisabled) return;
-    window.open(
-      "https://bangladesh.gov.bd/views/ministry-and-directorate-list",
-      "_blank",
-      "noopener,noreferrer"
-    );
+    if (!hasOfficeType) return;
+    const url = resolvePortalDirectoryUrl({
+      officeType: selectedType,
+      officeLevel,
+      division,
+      district,
+      directChoice,
+    });
+    window.open(url, "_blank", "noopener,noreferrer");
   };
 
+  const filteredHotlines =
+    category === "all"
+      ? EMERGENCY_HOTLINES_EN
+      : EMERGENCY_HOTLINES_EN.filter((h) => h.category === category);
+
+  const initialCount = 8;
+  const visibleHotlines =
+    expanded || category !== "all"
+      ? filteredHotlines
+      : filteredHotlines.slice(0, initialCount);
+
   return (
-    <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
+    <section
+      id="emergency-numbers"
+      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+    >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-          {/* Left: Dark Navy All National Portals Finder (Beady.ai .cta--dark aesthetic) */}
-          <div className="lg:col-span-5 rounded-[24px] bg-[#071d38] text-white p-7 sm:p-9 flex flex-col justify-between gap-8">
-            <div>
-              <div className="w-11 h-11 rounded-[12px] bg-white/10 border border-white/15 inline-flex items-center justify-center mb-5">
-                <Compass className="w-5 h-5 text-[#abd37a]" aria-hidden="true" />
+          {/* Left Panel: All National Portals (Cascading Dropdowns) + Quick Links */}
+          <div className="lg:col-span-5 rounded-[32px] bg-[#f5f6f3] border border-black/[0.06] p-6 sm:p-8 flex flex-col gap-6">
+            <div className="flex flex-col gap-4">
+              <div className="flex items-center justify-between gap-2">
+                <h2 className="font-heading text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] leading-[1.12] text-[#18260d] m-0">
+                  All National Portals
+                </h2>
+                {hasOfficeType && (
+                  <button
+                    type="button"
+                    onClick={handleReset}
+                    className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.08] text-[12px] font-medium text-[#525252] hover:text-[#18260d] cursor-pointer transition-colors"
+                  >
+                    <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                    <span>Reset</span>
+                  </button>
+                )}
               </div>
-              <p className="text-[12px] font-semibold tracking-[0.1em] uppercase text-[#abd37a] m-0 mb-2">
-                Directory Lookup
-              </p>
-              <h2 className="font-heading text-[28px] sm:text-[34px] font-bold tracking-[-0.025em] leading-[1.12] text-white m-0">
-                All National Portals
-              </h2>
-              <p className="text-[15px] text-white/75 leading-[1.55] m-0 mt-3">
-                Jump directly to ministries, divisions, directorates, boards,
-                districts, upazilas, unions, and field offices across all 36
-                office categories.
-              </p>
-            </div>
 
-            <form onSubmit={handleOpenDirectory} className="flex flex-col gap-3">
-              <label htmlFor="office-type-select" className="sr-only">
-                Select Office Type
-              </label>
-              <select
-                id="office-type-select"
-                value={selectedType}
-                onChange={(e) => setSelectedType(e.target.value)}
-                className="w-full h-[48px] px-4 rounded-[12px] bg-white text-[#18260d] text-[14.5px] font-medium border border-white/20 focus:outline-none"
-              >
-                {OFFICE_TYPES_EN.map((type) => (
-                  <option key={type} value={type}>
-                    {type}
-                  </option>
-                ))}
-              </select>
+              <form onSubmit={handleOpenDirectory} className="flex flex-col">
+                {/* Step 1: Office Type */}
+                <CascadingSelect
+                  id="office-type-select"
+                  label="Select Office Type"
+                  value={selectedType}
+                  onChange={handleTypeChange}
+                  options={OFFICE_TYPES_EN.map((t) => ({ value: t, label: t }))}
+                />
 
-              <button
-                type="submit"
-                disabled={isDisabled}
-                className={`h-[48px] px-5 rounded-[12px] font-medium text-[15px] border-0 transition-colors inline-flex items-center justify-center gap-2 ${
-                  isDisabled
-                    ? "bg-white/20 text-white/60 cursor-not-allowed"
-                    : "bg-[#abd37a] hover:bg-[#cfe6b0] text-[#18260d] cursor-pointer"
-                }`}
-              >
-                <span>Show</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </form>
-          </div>
+                {/* Step 2a: Direct sub-list (Division Portal / City Corporation / Education Board) */}
+                <RevealStep open={Boolean(hasOfficeType && directListConfig)}>
+                  <CascadingSelect
+                    id="direct-portal-select"
+                    label={directListConfig?.label ?? "Select Option"}
+                    value={directChoice}
+                    onChange={setDirectChoice}
+                    placeholder={directListConfig?.label ?? "Select Option"}
+                    options={(directListConfig?.options ?? []).map((opt) => ({
+                      value: opt,
+                      label: opt,
+                    }))}
+                  />
+                </RevealStep>
 
-          {/* Right: 7 Important Quick Links in Pastel Bento Tiles */}
-          <div className="lg:col-span-7 flex flex-col gap-4">
-            <div className="mb-1">
-              <p className="text-[12.5px] font-semibold tracking-[0.1em] uppercase text-[#076cea] m-0 mb-2">
-                Important Links
-              </p>
-              <h2 className="font-heading text-[28px] sm:text-[34px] font-bold tracking-[-0.025em] leading-[1.12] text-[#18260d] m-0">
-                Essential Public Resources
-              </h2>
-            </div>
+                {/* Step 2b: Office Level (for Museum, Ministry, Directorate, etc.) */}
+                <RevealStep open={showLevelPicker}>
+                  <CascadingSelect
+                    id="office-level-select"
+                    label="Select Office Level"
+                    value={officeLevel}
+                    onChange={handleLevelChange}
+                    options={OFFICE_LEVELS_EN.map((lvl) => ({
+                      value: lvl.id,
+                      label: lvl.label,
+                    }))}
+                  />
+                </RevealStep>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5 flex-1">
-              {QUICK_LINKS_EN.map((link) => (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className={`group flex items-center justify-between gap-3 p-4 sm:p-5 rounded-[18px] border no-underline transition-all hover:shadow-[-8px_8px_24px_rgba(132,132,132,0.12)] ${
-                    TONE_CLASSES[link.tone]
+                {/* Step 3: Division (appears for Divisional / District / Upazila / Union / Field) */}
+                <RevealStep open={needsDivision}>
+                  <CascadingSelect
+                    id="division-select"
+                    label="Select Division"
+                    value={division}
+                    onChange={handleDivisionChange}
+                    placeholder="Select Division"
+                    options={BD_DIVISIONS.map((d) => ({ value: d, label: d }))}
+                  />
+                </RevealStep>
+
+                {/* Step 4: District (appears after Division is selected) */}
+                <RevealStep open={needsDistrict}>
+                  <CascadingSelect
+                    id="district-select"
+                    label="Select District"
+                    value={district}
+                    onChange={setDistrict}
+                    placeholder="Select District"
+                    options={districtOptions.map((dist) => ({
+                      value: dist,
+                      label: dist,
+                    }))}
+                  />
+                </RevealStep>
+
+                <button
+                  type="submit"
+                  disabled={!hasOfficeType}
+                  className={`mt-3 h-[44px] px-5 rounded-full font-medium text-[14px] border-0 transition-all duration-200 inline-flex items-center justify-center gap-1.5 ${
+                    !hasOfficeType
+                      ? "bg-[#18260d]/10 text-[#18260d]/40 cursor-not-allowed"
+                      : "bg-[#18260d] hover:bg-[#2a3f18] text-white cursor-pointer active:scale-[0.98] shadow-[0_4px_14px_-2px_rgba(24,38,13,0.22)]"
                   }`}
                 >
-                  <div className="flex items-center gap-3.5 min-w-0">
-                    <div className="w-11 h-11 rounded-[12px] bg-white border border-black/5 flex items-center justify-center shrink-0 p-2">
+                  <span>Show</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </button>
+              </form>
+            </div>
+
+            <div className="border-t border-black/[0.06] pt-6 grid grid-cols-1 sm:grid-cols-2 gap-3 flex-1 content-start">
+              {QUICK_LINKS_EN.map((link, idx) => {
+                const isLastOdd =
+                  QUICK_LINKS_EN.length % 2 === 1 &&
+                  idx === QUICK_LINKS_EN.length - 1;
+                return (
+                  <a
+                    key={link.label}
+                    href={link.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`group flex items-center justify-between gap-3 px-4 py-3.5 rounded-[22px] bg-white border border-black/[0.06] shadow-[0_2px_8px_rgba(24,38,13,0.025)] no-underline transition-all duration-300 ease-out hover:border-[#abd37a] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(24,38,13,0.14)] ${
+                      isLastOdd ? "sm:col-span-2" : ""
+                    }`}
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
                       <img
                         src={link.icon}
                         alt=""
-                        className="w-full h-full object-contain"
+                        className="w-7 h-7 object-contain shrink-0 transition-transform duration-300 group-hover:scale-110"
                       />
+                      <span className="font-heading text-[14px] font-semibold tracking-[-0.015em] text-[#18260d] leading-[1.25] truncate">
+                        {link.label}
+                      </span>
                     </div>
-                    <span className="font-heading text-[15.5px] font-bold tracking-[-0.015em] text-[#18260d] leading-[1.25]">
-                      {link.label}
-                    </span>
-                  </div>
-                  <ArrowUpRight
-                    className="w-4 h-4 text-[#525252] group-hover:text-[#076cea] shrink-0 transition-colors"
-                    aria-hidden="true"
-                  />
-                </a>
-              ))}
+                    <ArrowUpRight
+                      className="w-4 h-4 text-[#999999] group-hover:text-[#18260d] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition-all duration-250"
+                      aria-hidden="true"
+                    />
+                  </a>
+                );
+              })}
             </div>
+          </div>
+
+          {/* Right Panel: Emergency Numbers */}
+          <div className="lg:col-span-7 rounded-[32px] bg-[#f5f6f3] border border-black/[0.06] p-6 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="flex flex-col gap-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <h2 className="font-heading text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] leading-[1.12] text-[#18260d] m-0">
+                  Emergency Numbers
+                </h2>
+
+                <div className="flex flex-wrap items-center gap-1.5">
+                  {FILTERS.map((f) => {
+                    const active = category === f.id;
+                    return (
+                      <button
+                        key={f.id}
+                        type="button"
+                        onClick={() => {
+                          setCategory(f.id);
+                          setExpanded(false);
+                        }}
+                        className={`h-8 px-3 rounded-full text-[12.5px] font-medium border cursor-pointer transition-all duration-200 active:scale-[0.97] ${
+                          active
+                            ? "bg-[#18260d] text-white border-[#18260d] shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
+                            : "bg-white text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d] hover:border-[#ddebc8]"
+                        }`}
+                      >
+                        {f.label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {visibleHotlines.map((item, idx) => (
+                  <a
+                    key={`${item.number}-${item.label}-${idx}`}
+                    href={`tel:${item.number}`}
+                    className="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-[22px] bg-white border border-black/[0.06] shadow-[0_2px_8px_rgba(24,38,13,0.025)] hover:border-[#abd37a] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
+                  >
+                    <p className="text-[13.5px] font-medium text-[#18260d] leading-[1.35] m-0 min-w-0">
+                      {item.label}
+                    </p>
+                    <span
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-heading text-[13.5px] font-bold tracking-[-0.01em] shrink-0 transition-transform duration-200 group-hover:scale-[1.03] ${
+                        BADGE_STYLE[item.category]
+                      }`}
+                    >
+                      <Phone className="w-3.5 h-3.5" aria-hidden="true" />
+                      <span>{item.number}</span>
+                    </span>
+                  </a>
+                ))}
+              </div>
+            </div>
+
+            {category === "all" && filteredHotlines.length > initialCount && (
+              <div className="flex justify-center pt-1">
+                <button
+                  type="button"
+                  onClick={() => setExpanded((prev) => !prev)}
+                  className="inline-flex items-center justify-center gap-2 h-10 px-5 rounded-full bg-white hover:bg-[#edf3e7] border border-black/[0.1] hover:border-[#ddebc8] text-[#18260d] text-[13.5px] font-medium shadow-[0_2px_8px_rgba(24,38,13,0.03)] cursor-pointer transition-all duration-200 active:scale-[0.97]"
+                >
+                  {expanded ? (
+                    <>
+                      <span>Show Less</span>
+                      <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
+                    </>
+                  ) : (
+                    <>
+                      <span>Show All {filteredHotlines.length} Numbers</span>
+                      <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
           </div>
         </div>
       </div>
