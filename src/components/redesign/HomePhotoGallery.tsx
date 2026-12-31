@@ -48,7 +48,7 @@ export function HomePhotoGallery() {
   }, [content]);
 
   return (
-    <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
+    <section className="w-full bg-white py-6 sm:py-8 lg:py-8">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10">
           <h2 className="font-heading text-[32px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.03em] leading-[1.1] text-[#18260d] m-0">

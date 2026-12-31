@@ -54,7 +54,7 @@ export function GovernmentServices() {
   return (
     <section
       id="government-services"
-      className="w-full bg-[#f5f6f3] py-16 sm:py-20 lg:py-24"
+      className="w-full bg-[#f5f6f3] pt-10 pb-6 sm:pt-12 sm:pb-8 lg:pt-12 lg:pb-8"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         {/* Section Heading */}

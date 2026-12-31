@@ -205,7 +205,7 @@ export function NationalPortalsAndLinks() {
   return (
     <section
       id="emergency-numbers"
-      className="w-full bg-white py-16 sm:py-20 lg:py-24"
+      className="w-full bg-white py-6 sm:py-8 lg:py-8"
     >
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
