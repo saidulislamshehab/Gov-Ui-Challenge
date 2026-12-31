@@ -8,23 +8,31 @@ import { useLanguage } from "@/components/redesign/LanguageProvider";
 export function HeroSection() {
   const { content, number, t } = useLanguage();
   const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
 
+  const goPrev = () =>
+    setActive(
+      (prev) => (prev - 1 + HERO_BANNERS.length) % HERO_BANNERS.length
+    );
+  const goNext = () =>
+    setActive((prev) => (prev + 1) % HERO_BANNERS.length);
+
+  // Auto-advance every 4s and reset the countdown on manual slide changes
   useEffect(() => {
-    if (paused) return;
-    const timer = setInterval(() => {
+    const timer = setTimeout(() => {
       setActive((prev) => (prev + 1) % HERO_BANNERS.length);
-    }, 5500);
-    return () => clearInterval(timer);
-  }, [paused]);
+    }, 4000);
+    return () => clearTimeout(timer);
+  }, [active]);
 
   return (
     <section className="w-full bg-white pt-6 sm:pt-8 pb-12 sm:pb-16">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         {/* 1. Official Portal Highlights Carousel (directly after navbar) */}
         <div
-          onMouseEnter={() => setPaused(true)}
-          onMouseLeave={() => setPaused(false)}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft") goPrev();
+            if (e.key === "ArrowRight") goNext();
+          }}
         >
           <div className="relative -mx-4 sm:mx-0 rounded-none sm:rounded-[28px] overflow-hidden aspect-[4/3] sm:aspect-auto sm:h-[400px] lg:h-[500px] bg-white">
             {HERO_BANNERS.map((slide, idx) => {
@@ -72,54 +80,45 @@ export function HeroSection() {
                 </div>
               );
             })}
+
+            {/* Overlay Previous / Next Arrow Buttons */}
+            <button
+              type="button"
+              onClick={goPrev}
+              aria-label={t("Previous highlight")}
+              className="absolute left-2.5 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-black/10 text-[#18260d] shadow-[0_4px_14px_rgba(0,0,0,0.14)] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
+            >
+              <ChevronLeft className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+            </button>
+            <button
+              type="button"
+              onClick={goNext}
+              aria-label={t("Next highlight")}
+              className="absolute right-2.5 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-9 h-9 sm:w-11 sm:h-11 rounded-full bg-white/90 hover:bg-white backdrop-blur-md border border-black/10 text-[#18260d] shadow-[0_4px_14px_rgba(0,0,0,0.14)] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
+            >
+              <ChevronRight className="w-4 h-4 sm:w-5 sm:h-5" aria-hidden="true" />
+            </button>
           </div>
 
-          {/* Controls Bar */}
-          <div className="mt-3.5 px-1 flex flex-wrap items-center justify-center sm:justify-between gap-3">
-            <div className="hidden sm:flex flex-wrap items-center gap-1.5">
-              {HERO_BANNERS.map((slide, idx) => (
-                <button
-                  key={slide.id}
-                  type="button"
-                  onClick={() => setActive(idx)}
-                  aria-label={t("View highlight: {title}", {
-                    title: content(slide.title),
-                  })}
-                  aria-current={idx === active ? "true" : undefined}
-                  className={`h-8 px-3.5 rounded-full text-[12.5px] font-medium border-0 cursor-pointer transition-all duration-300 ease-out active:scale-[0.97] ${idx === active
-                    ? "bg-[#18260d] text-white shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
-                    : "bg-[#f5f6f3] text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
-                    }`}
-                >
-                  {content(slide.title)}
-                </button>
-              ))}
-            </div>
-
-            <div className="flex items-center gap-3 shrink-0">
+          {/* Controls Bar (desktop/tablet slide pills) */}
+          <div className="hidden sm:flex mt-3.5 px-1 flex-wrap items-center justify-center gap-1.5">
+            {HERO_BANNERS.map((slide, idx) => (
               <button
+                key={slide.id}
                 type="button"
-                onClick={() =>
-                  setActive(
-                    (prev) => (prev - 1 + HERO_BANNERS.length) % HERO_BANNERS.length
-                  )
-                }
-                aria-label={t("Previous highlight")}
-                className="w-10 h-10 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
+                onClick={() => setActive(idx)}
+                aria-label={t("View highlight: {title}", {
+                  title: content(slide.title),
+                })}
+                aria-current={idx === active ? "true" : undefined}
+                className={`h-8 px-3.5 rounded-full text-[12.5px] font-medium border-0 cursor-pointer transition-all duration-300 ease-out active:scale-[0.97] ${idx === active
+                  ? "bg-[#18260d] text-white shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
+                  : "bg-[#f5f6f3] text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
+                  }`}
               >
-                <ChevronLeft className="w-4 h-4" />
+                {content(slide.title)}
               </button>
-              <button
-                type="button"
-                onClick={() =>
-                  setActive((prev) => (prev + 1) % HERO_BANNERS.length)
-                }
-                aria-label={t("Next highlight")}
-                className="w-10 h-10 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
-              >
-                <ChevronRight className="w-4 h-4" />
-              </button>
-            </div>
+            ))}
           </div>
         </div>
 
