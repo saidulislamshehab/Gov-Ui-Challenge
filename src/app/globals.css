@@ -156,8 +156,7 @@
 }
 
 .beady-btn-primary:focus-visible {
-  outline: 2px solid var(--accent-green);
-  outline-offset: 2px;
+  outline: none;
 }
 
 .beady-btn-secondary {
@@ -186,14 +185,18 @@
 }
 
 .beady-btn-secondary:focus-visible {
-  outline: 2px solid var(--accent-blue);
-  outline-offset: 2px;
+  outline: none;
 }
 
-/* Global accessible focus ring */
-*:focus-visible:not(input[type="search"]):not(select) {
-  outline: 2px solid var(--accent-green);
-  outline-offset: 2px;
+/* Remove default focus outlines across elements */
+button:focus,
+button:focus-visible,
+a:focus,
+a:focus-visible,
+div:focus,
+div:focus-visible,
+*:focus-visible {
+  outline: none;
 }
 
 /* Accessibility widget helper classes */
