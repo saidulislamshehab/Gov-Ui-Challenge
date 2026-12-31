@@ -3,8 +3,10 @@
 import { useEffect, useState } from "react";
 import { ArrowRight, ChevronLeft, ChevronRight, ExternalLink } from "lucide-react";
 import { HERO_BANNERS, SITE_STATS } from "@/data/portal-en-data";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
 export function HeroSection() {
+  const { content, number, t } = useLanguage();
   const [active, setActive] = useState(0);
   const [paused, setPaused] = useState(false);
 
@@ -31,13 +33,13 @@ export function HeroSection() {
                 <div className="w-full h-full flex items-center justify-center">
                   <img
                     src={slide.image}
-                    alt={slide.alt}
+                    alt={content(slide.alt)}
                     className={`max-w-full max-h-full w-full h-full object-contain sm:object-cover object-center block transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       isActive ? "sm:scale-100 sm:group-hover:scale-[1.015]" : "sm:scale-[1.03]"
                     }`}
                   />
                   <span className="hidden sm:inline-flex absolute right-4 bottom-4 items-center gap-1.5 px-4 py-2 rounded-full bg-white/85 backdrop-blur-md text-[#18260d] text-[13px] font-medium shadow-[0_4px_16px_rgba(0,0,0,0.08)] transition-all duration-300 group-hover:bg-[#abd37a]">
-                    <span>{slide.title}</span>
+                    <span>{content(slide.title)}</span>
                     {slide.href && (
                       <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
                     )}
@@ -80,14 +82,16 @@ export function HeroSection() {
                   key={slide.id}
                   type="button"
                   onClick={() => setActive(idx)}
-                  aria-label={`View highlight: ${slide.title}`}
+                  aria-label={t("View highlight: {title}", {
+                    title: content(slide.title),
+                  })}
                   aria-current={idx === active ? "true" : undefined}
                   className={`h-8 px-3.5 rounded-full text-[12.5px] font-medium border-0 cursor-pointer transition-all duration-300 ease-out active:scale-[0.97] ${idx === active
                     ? "bg-[#18260d] text-white shadow-[0_2px_10px_rgba(24,38,13,0.18)]"
                     : "bg-[#f5f6f3] text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
                     }`}
                 >
-                  {slide.title}
+                  {content(slide.title)}
                 </button>
               ))}
             </div>
@@ -100,7 +104,7 @@ export function HeroSection() {
                     (prev) => (prev - 1 + HERO_BANNERS.length) % HERO_BANNERS.length
                   )
                 }
-                aria-label="Previous highlight"
+                aria-label={t("Previous highlight")}
                 className="w-10 h-10 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
               >
                 <ChevronLeft className="w-4 h-4" />
@@ -110,7 +114,7 @@ export function HeroSection() {
                 onClick={() =>
                   setActive((prev) => (prev + 1) % HERO_BANNERS.length)
                 }
-                aria-label="Next highlight"
+                aria-label={t("Next highlight")}
                 className="w-10 h-10 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[#18260d] inline-flex items-center justify-center cursor-pointer transition-all duration-200 active:scale-95"
               >
                 <ChevronRight className="w-4 h-4" />
@@ -121,7 +125,7 @@ export function HeroSection() {
 
         {/* 2. Key Statistics Strip (cleanly arranged on mobile, hairline-divided on desktop) */}
         <div
-          aria-label="Portal statistics"
+          aria-label={t("Portal statistics")}
           className="mt-8 sm:mt-12 sm:border-t sm:border-[#e1e5dc] sm:pt-8 grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3 sm:gap-y-6 sm:gap-x-2"
         >
           {SITE_STATS.map((stat, idx) => {
@@ -136,10 +140,10 @@ export function HeroSection() {
                   } ${idx > 0 ? "lg:border-l border-[#e1e5dc]" : "lg:pl-0"}`}
               >
                 <span className="font-heading text-[26px] sm:text-[34px] font-bold tracking-[-0.03em] text-[#18260d] group-hover:text-[#2e4a17] transition-colors leading-none">
-                  {stat.count}
+                  {number(Number(stat.count))}
                 </span>
                 <span className="mt-1.5 sm:mt-2 text-[12.5px] sm:text-[13px] leading-[1.35] text-[#525252] group-hover:text-[#0a0a0a] transition-colors">
-                  {stat.label}
+                  {content(stat.label)}
                 </span>
               </a>
             );
@@ -149,7 +153,7 @@ export function HeroSection() {
         {/* 3. Primary Action Buttons */}
         <div className="mt-9 pt-7 border-t border-[#eceee8] flex flex-wrap items-center justify-center gap-3">
           <a href="#government-services" className="beady-btn-primary">
-            <span>Explore e-Services</span>
+            <span>{t("Explore e-Services")}</span>
             <ArrowRight className="w-4 h-4" aria-hidden="true" />
           </a>
           <a
@@ -162,7 +166,7 @@ export function HeroSection() {
             }}
             className="beady-btn-secondary"
           >
-            <span>Emergency Numbers</span>
+            <span>{t("Emergency Numbers")}</span>
           </a>
         </div>
       </div>

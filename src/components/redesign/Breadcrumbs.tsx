@@ -1,5 +1,8 @@
+"use client";
+
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
 interface BreadcrumbItem {
   label: string;
@@ -7,8 +10,9 @@ interface BreadcrumbItem {
 }
 
 export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
+  const { content, t } = useLanguage();
   return (
-    <nav aria-label="Breadcrumb" className="mb-6">
+    <nav aria-label={t("Breadcrumb")} className="mb-6">
       <ol className="flex flex-wrap items-center gap-1.5 list-none m-0 p-0 text-[13.5px] text-[#525252]">
         {items.map((item, idx) => {
           const isLast = idx === items.length - 1;
@@ -25,14 +29,14 @@ export function Breadcrumbs({ items }: { items: BreadcrumbItem[] }) {
                   href={item.href}
                   className="text-[#525252] hover:text-[#18260d] no-underline transition-colors"
                 >
-                  {item.label}
+                  {content(item.label)}
                 </Link>
               ) : (
                 <span
                   aria-current={isLast ? "page" : undefined}
                   className="font-medium text-[#18260d]"
                 >
-                  {item.label}
+                  {content(item.label)}
                 </span>
               )}
             </li>

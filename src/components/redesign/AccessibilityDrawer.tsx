@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Accessibility, ChevronUp, RotateCcw, X } from "lucide-react";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
 interface A11yState {
   fontScale: number;
@@ -24,6 +25,7 @@ const DEFAULT_STATE: A11yState = {
 };
 
 export function AccessibilityDrawer() {
+  const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [state, setState] = useState<A11yState>(DEFAULT_STATE);
   const [guideY, setGuideY] = useState(240);
@@ -74,17 +76,17 @@ export function AccessibilityDrawer() {
         {open && (
           <div
             role="dialog"
-            aria-label="Accessibility settings"
+            aria-label={t("Accessibility settings")}
             className="w-[280px] rounded-[28px] bg-white shadow-[0_16px_40px_-8px_rgba(24,38,13,0.16)] p-5 mb-1"
           >
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#eceee8]">
               <h3 className="font-heading text-[16px] font-bold text-[#18260d] m-0">
-                Accessibility
+                {t("Accessibility")}
               </h3>
               <button
                 type="button"
                 onClick={() => setOpen(false)}
-                aria-label="Close accessibility panel"
+                aria-label={t("Close accessibility panel")}
                 className="w-7 h-7 rounded-full hover:bg-[#f5f6f3] inline-flex items-center justify-center border-0 bg-transparent cursor-pointer text-[#525252]"
               >
                 <X className="w-4 h-4" />
@@ -102,7 +104,7 @@ export function AccessibilityDrawer() {
                 }
                 className="h-9 px-2.5 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[12.5px] font-medium text-[#18260d] cursor-pointer transition-colors"
               >
-                Font Increase
+                {t("Font Increase")}
               </button>
               <button
                 type="button"
@@ -114,19 +116,19 @@ export function AccessibilityDrawer() {
                 }
                 className="h-9 px-2.5 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[12.5px] font-medium text-[#18260d] cursor-pointer transition-colors"
               >
-                Font Decrease
+                {t("Font Decrease")}
               </button>
             </div>
 
             <div className="flex flex-col gap-1.5 mb-3 text-[13.5px] text-[#0a0a0a]">
               {(
                 [
-                  ["monochrome", "Monochrome"],
-                  ["inverted", "Invert"],
-                  ["bigCursor", "Big Cursor"],
-                  ["highlightLinks", "Highlight Links"],
-                  ["highlightHeadings", "Highlight Headings"],
-                  ["readingGuide", "Reading Guide"],
+                  ["monochrome", t("Monochrome")],
+                  ["inverted", t("Invert")],
+                  ["bigCursor", t("Big Cursor")],
+                  ["highlightLinks", t("Highlight Links")],
+                  ["highlightHeadings", t("Highlight Headings")],
+                  ["readingGuide", t("Reading Guide")],
                 ] as const
               ).map(([key, label]) => (
                 <label
@@ -152,7 +154,7 @@ export function AccessibilityDrawer() {
               className="w-full h-10 rounded-full bg-[#abd37a] hover:bg-[#cfe6b0] text-[#18260d] text-[13px] font-medium border-0 inline-flex items-center justify-center gap-1.5 cursor-pointer mb-2.5 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reset</span>
+              <span>{t("Reset")}</span>
             </button>
 
             <a
@@ -161,7 +163,7 @@ export function AccessibilityDrawer() {
               rel="noopener noreferrer"
               className="block text-center text-[12.5px] text-[#076cea] hover:underline no-underline"
             >
-              Download Screen Reader
+              {t("Download Screen Reader")}
             </a>
           </div>
         )}
@@ -171,8 +173,8 @@ export function AccessibilityDrawer() {
             <button
               type="button"
               onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-              aria-label="Go to top"
-              title="Go to top"
+              aria-label={t("Go to top")}
+              title={t("Go to top")}
               className="w-11 h-11 rounded-full bg-white hover:bg-[#edf3e7] border-0 text-[#18260d] inline-flex items-center justify-center shadow-[0_6px_18px_rgba(24,38,13,0.1)] cursor-pointer transition-all active:scale-95"
             >
               <ChevronUp className="w-5 h-5" />
@@ -181,8 +183,8 @@ export function AccessibilityDrawer() {
           <button
             type="button"
             onClick={() => setOpen((prev) => !prev)}
-            aria-label="Accessibility"
-            title="Accessibility"
+            aria-label={t("Accessibility")}
+            title={t("Accessibility")}
             className="w-11 h-11 rounded-full bg-[#18260d] hover:bg-[#2a3f18] text-white border-0 inline-flex items-center justify-center shadow-[0_6px_18px_rgba(24,38,13,0.22)] cursor-pointer transition-all active:scale-95"
           >
             <Accessibility className="w-5 h-5" />

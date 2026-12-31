@@ -11,6 +11,7 @@ import {
   POPULAR_SERVICES_EN,
   type ServiceItem,
 } from "@/data/portal-en-data";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
 type TabId = "popular" | "new" | "mobile" | "office" | "all";
 
@@ -28,6 +29,7 @@ const SERVICE_TABS: {
 ];
 
 export function GovernmentServices() {
+  const { content, digits, t } = useLanguage();
   const [activeTab, setActiveTab] = useState<TabId>("popular");
   const [expanded, setExpanded] = useState(false);
   const [filterQuery, setFilterQuery] = useState("");
@@ -38,9 +40,9 @@ export function GovernmentServices() {
     const q = filterQuery.trim().toLowerCase();
     if (!q) return currentTab.items;
     return currentTab.items.filter((item) =>
-      item.title.toLowerCase().includes(q)
+      content(item.title).toLowerCase().includes(q)
     );
-  }, [currentTab, filterQuery]);
+  }, [content, currentTab, filterQuery]);
 
   const isSearching = filterQuery.trim().length > 0;
   const visible =
@@ -58,7 +60,7 @@ export function GovernmentServices() {
         {/* Section Heading */}
         <div className="mb-7">
           <h2 className="font-heading text-[32px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.03em] leading-[1.1] text-[#18260d] m-0">
-            Government Services
+            {t("Government Services")}
           </h2>
         </div>
 
@@ -66,7 +68,7 @@ export function GovernmentServices() {
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-9">
           <div
             role="tablist"
-            aria-label="Government service categories"
+            aria-label={t("Government service categories")}
             className="flex flex-wrap items-center gap-2"
           >
             {SERVICE_TABS.map((tab) => {
@@ -87,13 +89,13 @@ export function GovernmentServices() {
                       : "bg-white text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
                   }`}
                 >
-                  {tab.label}
+                  {content(tab.label)}
                   <span
                     className={`ml-2 text-[12px] ${
                       active ? "text-[#abd37a]" : "text-[#6b7066]"
                     }`}
                   >
-                    {tab.items.length}
+                    {digits(String(tab.items.length))}
                   </span>
                 </button>
               );
@@ -127,8 +129,12 @@ export function GovernmentServices() {
                   type="search"
                   value={filterQuery}
                   onChange={(e) => setFilterQuery(e.target.value)}
-                  placeholder={`Filter ${currentTab.label.toLowerCase()}...`}
-                  aria-label={`Filter ${currentTab.label}`}
+                  placeholder={t("Filter {label}...", {
+                    label: content(currentTab.label).toLowerCase(),
+                  })}
+                  aria-label={t("Filter {label}", {
+                    label: content(currentTab.label),
+                  })}
                   className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
                 />
               </div>
@@ -140,7 +146,10 @@ export function GovernmentServices() {
         {visible.length === 0 ? (
           <div className="rounded-[28px] bg-white p-12 text-center shadow-[0_2px_12px_rgba(24,38,13,0.03)]">
             <p className="text-[15px] text-[#525252] m-0">
-              No services match &ldquo;{filterQuery}&rdquo; in {currentTab.label}.
+              {t("No services match “{query}” in {tab}.", {
+                query: filterQuery,
+                tab: content(currentTab.label),
+              })}
             </p>
           </div>
         ) : isOfficeTab ? (
@@ -159,7 +168,7 @@ export function GovernmentServices() {
                     aria-hidden="true"
                   />
                   <span className="text-[14.5px] font-medium text-[#18260d] leading-[1.35]">
-                    {item.title}
+                    {content(item.title)}
                   </span>
                 </span>
                 <ArrowUpRight
@@ -196,7 +205,7 @@ export function GovernmentServices() {
                 </div>
 
                 <h3 className="font-heading text-[16.5px] font-bold tracking-[-0.02em] leading-[1.25] text-[#18260d] m-0 group-hover:text-[#076cea] transition-colors duration-200">
-                  {item.title}
+                  {content(item.title)}
                 </h3>
               </a>
             ))}
@@ -213,12 +222,18 @@ export function GovernmentServices() {
             >
               {expanded ? (
                 <>
-                  <span>See Less</span>
+                  <span>{t("See Less")}</span>
                   <ArrowUp className="w-4 h-4" aria-hidden="true" />
                 </>
               ) : (
                 <>
-                  <span>See More ({filtered.length - currentTab.initialCount} more)</span>
+                  <span>
+                    {t("See More ({count} more)", {
+                      count: digits(
+                        String(filtered.length - currentTab.initialCount),
+                      ),
+                    })}
+                  </span>
                   <ArrowDown className="w-4 h-4" aria-hidden="true" />
                 </>
               )}

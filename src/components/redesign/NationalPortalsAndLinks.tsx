@@ -16,13 +16,18 @@ import {
   type HotlineItem,
 } from "@/data/portal-en-data";
 import {
-  BD_DISTRICTS_BY_DIVISION,
-  BD_DIVISIONS,
   OFFICE_LEVELS_EN,
   OFFICE_TYPE_DIRECT_LIST,
   resolvePortalDirectoryUrl,
   type OfficeLevelOption,
 } from "@/data/bd-portals-hierarchy";
+import {
+  getDirectPortalOptions,
+  getDistrictOptions,
+  getDivisionOptions,
+  getOfficeTypeOptions,
+} from "@/lib/i18n";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
 type CategoryFilter = "all" | HotlineItem["category"];
 
@@ -114,6 +119,7 @@ function RevealStep({
 }
 
 export function NationalPortalsAndLinks() {
+  const { locale, content, digits, t } = useLanguage();
   const [selectedType, setSelectedType] = useState(OFFICE_TYPES_EN[0]);
   const [officeLevel, setOfficeLevel] =
     useState<OfficeLevelOption["id"]>("select");
@@ -144,8 +150,6 @@ export function NationalPortalsAndLinks() {
       (officeLevel !== "divisional" &&
         officeLevel !== "select" &&
         officeLevel !== "central"));
-
-  const districtOptions = division ? BD_DISTRICTS_BY_DIVISION[division] ?? [] : [];
 
   const handleTypeChange = (nextType: string) => {
     setSelectedType(nextType);
@@ -210,7 +214,7 @@ export function NationalPortalsAndLinks() {
             <div className="flex flex-col gap-4">
               <div className="flex items-center justify-between gap-2">
                 <h2 className="font-heading text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] leading-[1.12] text-[#18260d] m-0">
-                  All National Portals
+                  {t("All National Portals")}
                 </h2>
                 {hasOfficeType && (
                   <button
@@ -219,7 +223,7 @@ export function NationalPortalsAndLinks() {
                     className="inline-flex items-center gap-1 h-8 px-3 rounded-full bg-white hover:bg-[#edf3e7] border-0 text-[12px] font-medium text-[#525252] hover:text-[#18260d] cursor-pointer transition-colors"
                   >
                     <RotateCcw className="w-3 h-3" aria-hidden="true" />
-                    <span>Reset</span>
+                    <span>{t("Reset")}</span>
                   </button>
                 )}
               </div>
@@ -228,24 +232,26 @@ export function NationalPortalsAndLinks() {
                 {/* Step 1: Office Type */}
                 <CascadingSelect
                   id="office-type-select"
-                  label="Select Office Type"
+                  label={t("Select Office Type")}
                   value={selectedType}
                   onChange={handleTypeChange}
-                  options={OFFICE_TYPES_EN.map((t) => ({ value: t, label: t }))}
+                  options={getOfficeTypeOptions(locale)}
                 />
 
                 {/* Step 2a: Direct sub-list (Division Portal / City Corporation / Education Board) */}
                 <RevealStep open={Boolean(hasOfficeType && directListConfig)}>
                   <CascadingSelect
                     id="direct-portal-select"
-                    label={directListConfig?.label ?? "Select Option"}
+                    label={content(directListConfig?.label ?? "Select Option")}
                     value={directChoice}
                     onChange={setDirectChoice}
-                    placeholder={directListConfig?.label ?? "Select Option"}
-                    options={(directListConfig?.options ?? []).map((opt) => ({
-                      value: opt,
-                      label: opt,
-                    }))}
+                    placeholder={content(
+                      directListConfig?.label ?? "Select Option",
+                    )}
+                    options={getDirectPortalOptions(
+                      locale,
+                      directListConfig?.options ?? [],
+                    )}
                   />
                 </RevealStep>
 
@@ -253,12 +259,12 @@ export function NationalPortalsAndLinks() {
                 <RevealStep open={showLevelPicker}>
                   <CascadingSelect
                     id="office-level-select"
-                    label="Select Office Level"
+                    label={t("Select Office Level")}
                     value={officeLevel}
                     onChange={handleLevelChange}
                     options={OFFICE_LEVELS_EN.map((lvl) => ({
                       value: lvl.id,
-                      label: lvl.label,
+                      label: content(lvl.label),
                     }))}
                   />
                 </RevealStep>
@@ -267,11 +273,11 @@ export function NationalPortalsAndLinks() {
                 <RevealStep open={needsDivision}>
                   <CascadingSelect
                     id="division-select"
-                    label="Select Division"
+                    label={t("Select Division")}
                     value={division}
                     onChange={handleDivisionChange}
-                    placeholder="Select Division"
-                    options={BD_DIVISIONS.map((d) => ({ value: d, label: d }))}
+                    placeholder={t("Select Division")}
+                    options={getDivisionOptions(locale)}
                   />
                 </RevealStep>
 
@@ -279,14 +285,11 @@ export function NationalPortalsAndLinks() {
                 <RevealStep open={needsDistrict}>
                   <CascadingSelect
                     id="district-select"
-                    label="Select District"
+                    label={t("Select District")}
                     value={district}
                     onChange={setDistrict}
-                    placeholder="Select District"
-                    options={districtOptions.map((dist) => ({
-                      value: dist,
-                      label: dist,
-                    }))}
+                    placeholder={t("Select District")}
+                    options={getDistrictOptions(locale, division)}
                   />
                 </RevealStep>
 
@@ -299,7 +302,7 @@ export function NationalPortalsAndLinks() {
                       : "bg-[#18260d] hover:bg-[#2a3f18] text-white cursor-pointer active:scale-[0.98] shadow-[0_4px_14px_-2px_rgba(24,38,13,0.22)]"
                   }`}
                 >
-                  <span>Show</span>
+                  <span>{t("Show")}</span>
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </button>
               </form>
@@ -327,7 +330,7 @@ export function NationalPortalsAndLinks() {
                         className="w-7 h-7 object-contain shrink-0 transition-transform duration-300 group-hover:scale-110"
                       />
                       <span className="font-heading text-[14px] font-semibold tracking-[-0.015em] text-[#18260d] leading-[1.25] truncate">
-                        {link.label}
+                        {content(link.label)}
                       </span>
                     </div>
                     <ArrowUpRight
@@ -345,7 +348,7 @@ export function NationalPortalsAndLinks() {
             <div className="flex flex-col gap-5">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <h2 className="font-heading text-[26px] sm:text-[30px] font-bold tracking-[-0.03em] leading-[1.12] text-[#18260d] m-0">
-                  Emergency Numbers
+                  {t("Emergency Numbers")}
                 </h2>
 
                 <div className="flex flex-wrap items-center gap-1.5">
@@ -365,7 +368,7 @@ export function NationalPortalsAndLinks() {
                             : "bg-white text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
                         }`}
                       >
-                        {f.label}
+                        {content(f.label)}
                       </button>
                     );
                   })}
@@ -380,7 +383,7 @@ export function NationalPortalsAndLinks() {
                     className="group flex items-center justify-between gap-3 px-4 py-3.5 rounded-[22px] bg-white shadow-[0_2px_8px_rgba(24,38,13,0.025)] hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-12px_rgba(24,38,13,0.14)] no-underline transition-all duration-300 ease-out"
                   >
                     <p className="text-[13.5px] font-medium text-[#18260d] leading-[1.35] m-0 min-w-0">
-                      {item.label}
+                      {content(item.label)}
                     </p>
                     <span
                       className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border font-heading text-[13.5px] font-bold tracking-[-0.01em] shrink-0 transition-transform duration-200 group-hover:scale-[1.03] ${
@@ -388,7 +391,7 @@ export function NationalPortalsAndLinks() {
                       }`}
                     >
                       <Phone className="w-3.5 h-3.5" aria-hidden="true" />
-                      <span>{item.number}</span>
+                      <span>{digits(item.number)}</span>
                     </span>
                   </a>
                 ))}
@@ -404,12 +407,16 @@ export function NationalPortalsAndLinks() {
                 >
                   {expanded ? (
                     <>
-                      <span>Show Less</span>
+                      <span>{t("Show Less")}</span>
                       <ArrowUp className="w-3.5 h-3.5" aria-hidden="true" />
                     </>
                   ) : (
                     <>
-                      <span>Show All {filteredHotlines.length} Numbers</span>
+                      <span>
+                        {t("Show All {count} Numbers", {
+                          count: digits(String(filteredHotlines.length)),
+                        })}
+                      </span>
                       <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
                     </>
                   )}

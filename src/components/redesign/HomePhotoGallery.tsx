@@ -7,6 +7,7 @@ import InteractiveBentoGallery, {
   type MediaItemType,
 } from "@/components/ui/interactive-bento-gallery";
 import { ALL_GALLERY_PHOTOS_EN, VIDEO_ITEMS_EN } from "@/data/portal-en-data";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
 // Mathematically tight 4-column x 4-row bento grid (16/16 cells, zero gaps)
 const BENTO_SPANS = [
@@ -20,6 +21,7 @@ const BENTO_SPANS = [
 ];
 
 export function HomePhotoGallery() {
+  const { content, locale, t } = useLanguage();
   const [tab, setTab] = useState<"photo" | "video">("photo");
   const [videoId, setVideoId] = useState<string | null>(null);
 
@@ -36,21 +38,21 @@ export function HomePhotoGallery() {
       return {
         id: index + 1,
         type: "image",
-        title: photo.alt || photo.albumTitle,
+        title: content(photo.alt || photo.albumTitle),
         desc: "",
         url: photo.src,
         hoverUrl: hoverPhoto && hoverPhoto.src !== photo.src ? hoverPhoto.src : undefined,
         span: BENTO_SPANS[index] ?? "md:col-span-1 md:row-span-1",
       };
     });
-  }, []);
+  }, [content]);
 
   return (
     <section className="w-full bg-white py-16 sm:py-20 lg:py-24">
       <div className="max-w-[1320px] mx-auto px-4 sm:px-6 lg:px-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-6 mb-10">
           <h2 className="font-heading text-[32px] sm:text-[42px] lg:text-[48px] font-bold tracking-[-0.03em] leading-[1.1] text-[#18260d] m-0">
-            Photo Gallery
+            {t("Photo Gallery")}
           </h2>
 
           <div className="flex items-center gap-2">
@@ -63,7 +65,7 @@ export function HomePhotoGallery() {
                   : "bg-[#fafafa] text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d]"
               }`}
             >
-              Photo
+              {t("Photo")}
             </button>
             <button
               type="button"
@@ -74,18 +76,21 @@ export function HomePhotoGallery() {
                   : "bg-[#fafafa] text-[#525252] border-black/[0.08] hover:bg-[#edf3e7] hover:text-[#18260d]"
               }`}
             >
-              Video
+              {t("Video")}
             </button>
           </div>
         </div>
 
         {tab === "photo" ? (
           <>
-            <InteractiveBentoGallery mediaItems={bentoItems} />
+            <InteractiveBentoGallery
+              key={locale}
+              mediaItems={bentoItems}
+            />
 
             <div className="mt-10 flex justify-center">
               <Link href="/pages/photo-galleries" className="beady-btn-primary">
-                <span>All Photo Gallery</span>
+                <span>{t("All Photo Gallery")}</span>
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
             </div>
@@ -101,7 +106,7 @@ export function HomePhotoGallery() {
               >
                 <img
                   src={video.thumbnail}
-                  alt={video.title}
+                  alt={content(video.title)}
                   className="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-[1.03] transition-all duration-300"
                 />
                 <div className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/35 transition-colors">
@@ -117,7 +122,7 @@ export function HomePhotoGallery() {
           <div
             role="dialog"
             aria-modal="true"
-            aria-label="Video player"
+            aria-label={t("Video player")}
             className="fixed inset-0 z-[100] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4"
             onClick={() => setVideoId(null)}
           >
@@ -128,7 +133,7 @@ export function HomePhotoGallery() {
               <button
                 type="button"
                 onClick={() => setVideoId(null)}
-                aria-label="Close video"
+                aria-label={t("Close video")}
                 className="absolute right-3 top-3 z-10 w-10 h-10 rounded-full bg-black/70 hover:bg-black text-white border-0 inline-flex items-center justify-center cursor-pointer"
               >
                 <X className="w-5 h-5" />
@@ -136,7 +141,7 @@ export function HomePhotoGallery() {
               <div className="aspect-video w-full">
                 <iframe
                   src={`https://www.youtube.com/embed/${videoId}?autoplay=1`}
-                  title="Beautiful Bangladesh - Land Of Stories"
+                  title={content("Beautiful Bangladesh - Land Of Stories")}
                   allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
                   allowFullScreen
                   className="w-full h-full border-0"

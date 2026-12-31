@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { ChevronLeft, ChevronRight, ExternalLink, X } from "lucide-react";
 import type { GalleryPhoto } from "@/data/portal-en-data";
+import { useLanguage } from "@/components/redesign/LanguageProvider";
 
 interface ImageLightboxProps {
   photos: GalleryPhoto[];
@@ -21,6 +22,7 @@ export function ImageLightbox({
   onClose,
   onChangeIndex,
 }: ImageLightboxProps) {
+  const { content, date, number, t } = useLanguage();
   const photo = photos[currentIndex];
   const hasMultiple = photos.length > 1;
   const touchStartXRef = useRef<number | null>(null);
@@ -52,7 +54,7 @@ export function ImageLightbox({
     <div
       role="dialog"
       aria-modal="true"
-      aria-label={`${photo.albumTitle} photo viewer`}
+      aria-label={`${content(photo.albumTitle)} ${t("Photo viewer")}`}
       className="fixed inset-0 z-[100] bg-black/85 backdrop-blur-md flex flex-col justify-between p-3 sm:p-6"
       onClick={onClose}
       onTouchStart={(e) => {
@@ -79,11 +81,16 @@ export function ImageLightbox({
       >
         <div className="min-w-0">
           <p className="font-heading text-[18px] sm:text-[20px] font-bold tracking-[-0.02em] m-0 truncate !text-white">
-            {photo.albumTitle}
+            {content(photo.albumTitle)}
           </p>
           <p className="text-[13px] text-white/80 m-0 mt-0.5">
-            Photo {currentIndex + 1} of {photos.length}
-            {lastUpdated ? ` · Updated ${lastUpdated}` : ""}
+            {t("Photo {index} of {count}", {
+              index: number(currentIndex + 1),
+              count: number(photos.length),
+            })}
+            {lastUpdated
+              ? ` · ${t("Updated {date}", { date: date(lastUpdated) })}`
+              : ""}
           </p>
         </div>
 
@@ -95,14 +102,14 @@ export function ImageLightbox({
               rel="noopener noreferrer"
               className="hidden sm:inline-flex items-center gap-1.5 h-10 px-3.5 rounded-[12px] bg-white/10 hover:bg-white/20 text-white text-[13px] font-medium no-underline transition-colors"
             >
-              <span>Original Page</span>
+              <span>{t("Original Page")}</span>
               <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
             </a>
           )}
           <button
             type="button"
             onClick={onClose}
-            aria-label="Close photo viewer"
+            aria-label={t("Close photo viewer")}
             className="w-11 h-11 rounded-full bg-white/15 hover:bg-white/25 text-white border-0 inline-flex items-center justify-center cursor-pointer transition-colors"
           >
             <X className="w-5 h-5" />
@@ -121,7 +128,7 @@ export function ImageLightbox({
             onClick={() =>
               onChangeIndex((currentIndex - 1 + photos.length) % photos.length)
             }
-            aria-label="Previous photo"
+            aria-label={t("Previous photo")}
             className="absolute left-1 sm:left-2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-[#abd37a] hover:text-[#18260d] text-white border-0 inline-flex items-center justify-center cursor-pointer transition-colors backdrop-blur-sm"
           >
             <ChevronLeft className="w-5 h-5" />
@@ -130,7 +137,7 @@ export function ImageLightbox({
 
         <img
           src={photo.src}
-          alt={photo.alt}
+          alt={content(photo.alt)}
           className="max-h-full max-w-[calc(100%-6rem)] sm:max-w-[calc(100%-8rem)] rounded-[20px] object-contain shadow-2xl bg-black/20"
         />
 
@@ -138,7 +145,7 @@ export function ImageLightbox({
           <button
             type="button"
             onClick={() => onChangeIndex((currentIndex + 1) % photos.length)}
-            aria-label="Next photo"
+            aria-label={t("Next photo")}
             className="absolute right-1 sm:right-2 z-10 w-11 h-11 rounded-full bg-white/15 hover:bg-[#abd37a] hover:text-[#18260d] text-white border-0 inline-flex items-center justify-center cursor-pointer transition-colors backdrop-blur-sm"
           >
             <ChevronRight className="w-5 h-5" />
@@ -157,7 +164,10 @@ export function ImageLightbox({
               key={`${thumb.src}-${idx}`}
               type="button"
               onClick={() => onChangeIndex(idx)}
-              aria-label={`View photo ${idx + 1}: ${thumb.alt}`}
+              aria-label={t("View photo {index}: {title}", {
+                index: number(idx + 1),
+                title: content(thumb.alt),
+              })}
               className={`w-16 h-12 rounded-[10px] overflow-hidden border-2 shrink-0 cursor-pointer p-0 transition-all ${
                 idx === currentIndex
                   ? "border-[#abd37a] opacity-100 scale-105"

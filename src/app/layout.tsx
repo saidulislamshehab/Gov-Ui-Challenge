@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import { LanguageProvider } from "@/components/redesign/LanguageProvider";
 import "./globals.css";
 
 const inter = Inter({
@@ -10,9 +11,6 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Home | Bangladesh National Portal",
-  description:
-    "Bangladesh National Portal — official gateway to government services, ministries, directorates, districts, emergency numbers, and public resources.",
   icons: {
     icon: [
       { url: "/images/site/favicon.ico", type: "image/x-icon" },
@@ -40,7 +38,7 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-white text-[#0a0a0a]">
-        {children}
+        <LanguageProvider>{children}</LanguageProvider>
       </body>
     </html>
   );
