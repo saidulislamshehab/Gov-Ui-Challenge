@@ -77,7 +77,7 @@ export function AccessibilityDrawer() {
           <div
             role="dialog"
             aria-label={t("Accessibility settings")}
-            className="w-[280px] rounded-[28px] bg-white shadow-[0_16px_40px_-8px_rgba(24,38,13,0.16)] p-5 mb-1"
+            className="w-[min(280px,calc(100vw-2rem))] max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-[28px] bg-white shadow-[0_16px_40px_-8px_rgba(24,38,13,0.16)] p-5 mb-1"
           >
             <div className="flex items-center justify-between pb-3 mb-3 border-b border-[#eceee8]">
               <h3 className="font-heading text-[16px] font-bold text-[#18260d] m-0">
@@ -87,7 +87,7 @@ export function AccessibilityDrawer() {
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label={t("Close accessibility panel")}
-                className="w-7 h-7 rounded-full hover:bg-[#f5f6f3] inline-flex items-center justify-center border-0 bg-transparent cursor-pointer text-[#525252]"
+                className="w-11 h-11 rounded-full hover:bg-[#f5f6f3] inline-flex items-center justify-center border-0 bg-transparent cursor-pointer text-[#525252]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -102,7 +102,7 @@ export function AccessibilityDrawer() {
                     fontScale: Math.min(130, s.fontScale + 10),
                   }))
                 }
-                className="h-9 px-2.5 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[12.5px] font-medium text-[#18260d] cursor-pointer transition-colors"
+                className="min-h-11 px-2.5 py-2 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[12.5px] font-medium text-[#18260d] cursor-pointer transition-colors"
               >
                 {t("Font Increase")}
               </button>
@@ -114,7 +114,7 @@ export function AccessibilityDrawer() {
                     fontScale: Math.max(85, s.fontScale - 10),
                   }))
                 }
-                className="h-9 px-2.5 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[12.5px] font-medium text-[#18260d] cursor-pointer transition-colors"
+                className="min-h-11 px-2.5 py-2 rounded-full bg-[#f5f6f3] hover:bg-[#edf3e7] border-0 text-[12.5px] font-medium text-[#18260d] cursor-pointer transition-colors"
               >
                 {t("Font Decrease")}
               </button>
@@ -133,7 +133,7 @@ export function AccessibilityDrawer() {
               ).map(([key, label]) => (
                 <label
                   key={key}
-                  className="flex items-center gap-2.5 px-3 py-1.5 rounded-[14px] hover:bg-[#f5f6f3] cursor-pointer select-none transition-colors"
+                  className="flex min-h-11 items-center gap-2.5 px-3 py-1.5 rounded-[14px] hover:bg-[#f5f6f3] cursor-pointer select-none transition-colors"
                 >
                   <input
                     type="checkbox"
@@ -151,7 +151,7 @@ export function AccessibilityDrawer() {
             <button
               type="button"
               onClick={() => setState(DEFAULT_STATE)}
-              className="w-full h-10 rounded-full bg-[#abd37a] hover:bg-[#cfe6b0] text-[#18260d] text-[13px] font-medium border-0 inline-flex items-center justify-center gap-1.5 cursor-pointer mb-2.5 transition-colors"
+              className="w-full min-h-11 rounded-full bg-[#abd37a] hover:bg-[#cfe6b0] text-[#18260d] text-[13px] font-medium border-0 inline-flex items-center justify-center gap-1.5 cursor-pointer mb-2.5 transition-colors"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
               <span>{t("Reset")}</span>
@@ -161,7 +161,7 @@ export function AccessibilityDrawer() {
               href="https://www.nvaccess.org/files/nvda/releases/2020.4/nvda_2020.4.exe"
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-center text-[12.5px] text-[#076cea] hover:underline no-underline"
+              className="flex min-h-11 items-center justify-center px-2 text-center text-[12.5px] text-[#076cea] hover:underline no-underline"
             >
               {t("Download Screen Reader")}
             </a>

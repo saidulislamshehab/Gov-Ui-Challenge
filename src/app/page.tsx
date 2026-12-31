@@ -10,10 +10,10 @@ import { ScrollProgressBar } from "@/components/redesign/ScrollProgressBar";
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen flex flex-col bg-white">
+    <div className="min-h-dvh flex flex-col bg-white">
       <ScrollProgressBar />
       <SiteHeader />
-      <main className="flex-1 w-full">
+      <main id="main-content" className="flex-1 w-full">
         <HeroSection />
         <MotionReveal>
           <GovernmentServices />

@@ -83,7 +83,7 @@ export function GovernmentServices() {
                     setActiveTab(tab.id);
                     setExpanded(false);
                   }}
-                  className={`h-10 px-4 rounded-full text-[13.5px] font-medium border-0 cursor-pointer transition-all duration-250 ease-out active:scale-[0.97] ${
+                  className={`min-h-11 px-4 py-2 rounded-full text-[13.5px] font-medium border-0 cursor-pointer transition-all duration-250 ease-out active:scale-[0.97] ${
                     active
                       ? "bg-[#18260d] text-white shadow-[0_4px_14px_-2px_rgba(24,38,13,0.22)]"
                       : "bg-white text-[#525252] hover:bg-[#edf3e7] hover:text-[#18260d]"
@@ -112,7 +112,7 @@ export function GovernmentServices() {
               borderRadius={20}
             >
               <div
-                className="relative flex items-center w-full h-[42px] rounded-[20px] px-[13px] gap-[10px]"
+                className="relative flex items-center w-full h-11 rounded-[20px] px-[13px] gap-[10px]"
                 style={{
                   background: "#ffffff",
                   boxShadow:
@@ -135,7 +135,7 @@ export function GovernmentServices() {
                   aria-label={t("Filter {label}", {
                     label: content(currentTab.label),
                   })}
-                  className="w-full h-full bg-transparent border-0 text-[15px] leading-[18px] text-[#18260d] placeholder:text-[#6b7066] focus:outline-none focus-visible:outline-none"
+                  className="w-full h-full bg-transparent border-0 text-[16px] leading-[20px] text-[#18260d] placeholder:text-[#6b7066]"
                 />
               </div>
             </BorderBeam>
